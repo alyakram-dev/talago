@@ -1,16 +1,46 @@
 import { ArrowLeft, Check, Clock3, MapPin, Star, X } from 'lucide-react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { BookingWidget } from '@/components/booking-widget';
+import { ReviewList } from '@/components/review-list';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getExperienceDetail } from '@/lib/data/catalog';
+import { listPublishedReviews } from '@/lib/data/reviews';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const locale = await getLocale();
+  const experience = await getExperienceDetail(locale, slug);
+  if (!experience) return {};
+
+  return {
+    title: experience.title,
+    description: experience.summary || experience.description.slice(0, 160),
+    alternates: { canonical: `/${locale}/experiences/${slug}` },
+    openGraph: {
+      title: experience.title,
+      description: experience.summary || experience.description.slice(0, 160),
+      images: [{ url: experience.image }],
+    },
+  };
+}
 
 export default async function ExperiencePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [locale, t] = await Promise.all([getLocale(), getTranslations('Experience')]);
+  const [locale, t, tr] = await Promise.all([
+    getLocale(),
+    getTranslations('Experience'),
+    getTranslations('Reviews'),
+  ]);
   const experience = await getExperienceDetail(locale, slug);
   if (!experience) notFound();
+  const reviews = await listPublishedReviews(experience.id);
 
   const options = experience.options
     .map((option) => {
@@ -61,13 +91,13 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
               <span className="flex items-center gap-2">
                 <Clock3 size={16} /> {experience.duration} {t('hours')}
               </span>
-              <span className="flex items-center gap-1 text-[var(--ink)]">
-                <Star size={15} fill="currentColor" className="text-[#f7aa43]" />{' '}
-                {experience.rating.toFixed(1)}
-                {experience.ratingCount > 0 ? (
+              {experience.ratingCount > 0 ? (
+                <span className="flex items-center gap-1 text-[var(--ink)]">
+                  <Star size={15} fill="currentColor" className="text-[#f7aa43]" />{' '}
+                  {experience.rating.toFixed(1)}
                   <span className="text-[var(--muted)]">({experience.ratingCount})</span>
-                ) : null}
-              </span>
+                </span>
+              ) : null}
             </div>
             <p className="mt-8 text-lg leading-8 text-[var(--muted)]">{experience.description}</p>
 
@@ -123,6 +153,22 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
             </aside>
           )}
         </div>
+
+        <section className="mt-16 border-t border-[var(--line)] pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="display text-3xl font-bold">{tr('title')}</h2>
+            {experience.ratingCount > 0 ? (
+              <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                <Star size={15} fill="currentColor" className="text-[#f7aa43]" />
+                {tr('summary', {
+                  rating: experience.rating.toFixed(1),
+                  count: experience.ratingCount,
+                })}
+              </p>
+            ) : null}
+          </div>
+          <ReviewList reviews={reviews} locale={locale} empty={tr('empty')} reply={tr('reply')} />
+        </section>
       </div>
     </main>
   );

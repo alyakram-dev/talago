@@ -515,3 +515,60 @@ export async function analyticsSummary(): Promise<AnalyticsSummary> {
     currency: 'EUR',
   };
 }
+
+export type AdminReviewRow = {
+  id: string;
+  rating: number;
+  title: string | null;
+  body: string | null;
+  authorName: string;
+  locale: string;
+  status: 'pending' | 'published' | 'rejected';
+  supplierReply: string | null;
+  createdAt: Date;
+  bookingReference: string;
+  productTitle: string;
+  supplierName: string;
+  productId: string;
+};
+
+export async function listReviews(): Promise<AdminReviewRow[]> {
+  const db = getDb();
+  return db
+    .select({
+      id: reviews.id,
+      rating: reviews.rating,
+      title: reviews.title,
+      body: reviews.body,
+      authorName: reviews.authorName,
+      locale: reviews.locale,
+      status: reviews.status,
+      supplierReply: reviews.supplierReply,
+      createdAt: reviews.createdAt,
+      bookingReference: bookings.reference,
+      productTitle: bookings.productTitleSnapshot,
+      supplierName: suppliers.name,
+      productId: reviews.productId,
+    })
+    .from(reviews)
+    .innerJoin(bookings, eq(bookings.id, reviews.bookingId))
+    .innerJoin(suppliers, eq(suppliers.id, reviews.supplierId))
+    .orderBy(desc(reviews.createdAt))
+    .limit(100);
+}
+
+export async function reviewStats() {
+  const db = getDb();
+  const rows = await db
+    .select({ status: reviews.status, total: count(reviews.id) })
+    .from(reviews)
+    .groupBy(reviews.status);
+
+  const byStatus = new Map(rows.map((row) => [row.status, Number(row.total)]));
+  return {
+    total: rows.reduce((sum, row) => sum + Number(row.total), 0),
+    pending: byStatus.get('pending') ?? 0,
+    published: byStatus.get('published') ?? 0,
+    rejected: byStatus.get('rejected') ?? 0,
+  };
+}

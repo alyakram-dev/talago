@@ -37,13 +37,13 @@ export function ExperienceCard({
             Top rated
           </span>
         ) : null}
-        <span className="absolute bottom-4 right-4 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold">
-          <Star size={12} fill="currentColor" className="text-[#f7aa43]" />{' '}
-          {experience.rating.toFixed(1)}
-          {experience.ratingCount > 0 ? (
+        {experience.ratingCount > 0 ? (
+          <span className="absolute bottom-4 right-4 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold">
+            <Star size={12} fill="currentColor" className="text-[#f7aa43]" />{' '}
+            {experience.rating.toFixed(1)}
             <span className="font-normal text-[var(--muted)]">({experience.ratingCount})</span>
-          ) : null}
-        </span>
+          </span>
+        ) : null}
       </div>
       <div className="p-5">
         <div className="mb-3 flex items-center gap-1.5 text-xs text-[var(--muted)]">

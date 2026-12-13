@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ExperienceCard } from '@/components/experience-card';
@@ -20,6 +21,31 @@ const COUNTRY: Record<string, string> = {
   TR: 'Türkiye',
   AE: 'United Arab Emirates',
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const [locale, t] = await Promise.all([getLocale(), getTranslations('Destinations')]);
+  const destination = await getDestination(locale, slug);
+  if (!destination) return {};
+
+  const description =
+    destination.intro ??
+    `${t('title')} — ${destination.name}. ${destination.productCount} experiences and stays.`;
+  return {
+    title: destination.name,
+    description,
+    alternates: { canonical: `/${locale}/destinations/${slug}` },
+    openGraph: {
+      title: destination.name,
+      description,
+      images: destination.heroImage ? [{ url: destination.heroImage }] : undefined,
+    },
+  };
+}
 
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

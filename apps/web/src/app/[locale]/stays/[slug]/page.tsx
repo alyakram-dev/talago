@@ -1,16 +1,43 @@
 import { ArrowLeft, Check, Clock3, MapPin, Star, X } from 'lucide-react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { ReviewList } from '@/components/review-list';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getExperienceDetail } from '@/lib/data/catalog';
+import { listPublishedReviews } from '@/lib/data/reviews';
 import { formatMoney } from '@/lib/format';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const locale = await getLocale();
+  const stay = await getExperienceDetail(locale, slug);
+  if (!stay) return {};
+
+  const description = stay.summary || stay.description.slice(0, 160);
+  return {
+    title: stay.title,
+    description,
+    alternates: { canonical: `/${locale}/stays/${slug}` },
+    openGraph: { title: stay.title, description, images: [{ url: stay.image }] },
+  };
+}
 
 export default async function StayPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [locale, t] = await Promise.all([getLocale(), getTranslations('Stays')]);
+  const [locale, t, tr] = await Promise.all([
+    getLocale(),
+    getTranslations('Stays'),
+    getTranslations('Reviews'),
+  ]);
   const stay = await getExperienceDetail(locale, slug);
   if (!stay) notFound();
+  const reviews = await listPublishedReviews(stay.id);
 
   const prices = stay.options.flatMap((option) => option.prices);
   const from = prices.length
@@ -37,13 +64,13 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
               <span className="flex items-center gap-2">
                 <MapPin size={16} /> {stay.destinationName}
               </span>
-              <span className="flex items-center gap-1 text-[var(--ink)]">
-                <Star size={15} fill="currentColor" className="text-[#f7aa43]" />{' '}
-                {stay.rating.toFixed(1)}
-                {stay.ratingCount > 0 ? (
+              {stay.ratingCount > 0 ? (
+                <span className="flex items-center gap-1 text-[var(--ink)]">
+                  <Star size={15} fill="currentColor" className="text-[#f7aa43]" />{' '}
+                  {stay.rating.toFixed(1)}
                   <span className="text-[var(--muted)]">({stay.ratingCount})</span>
-                ) : null}
-              </span>
+                </span>
+              ) : null}
               <span className="flex items-center gap-2">
                 <Clock3 size={16} /> {t('checkIn')}
               </span>
@@ -87,6 +114,22 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             </p>
           </aside>
         </div>
+
+        <section className="mt-16 border-t border-[var(--line)] pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="display text-3xl font-bold">{tr('title')}</h2>
+            {stay.ratingCount > 0 ? (
+              <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                <Star size={15} fill="currentColor" className="text-[#f7aa43]" />
+                {tr('summary', {
+                  rating: stay.rating.toFixed(1),
+                  count: stay.ratingCount,
+                })}
+              </p>
+            ) : null}
+          </div>
+          <ReviewList reviews={reviews} locale={locale} empty={tr('empty')} reply={tr('reply')} />
+        </section>
       </div>
     </main>
   );

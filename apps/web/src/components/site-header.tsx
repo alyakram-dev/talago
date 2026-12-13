@@ -1,9 +1,11 @@
-import { Globe2, Menu, UserRound } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { Menu, UserRound } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { getSession } from '@/lib/auth';
+import { LocaleSwitcher } from './locale-switcher';
 
-export function SiteHeader() {
-  const t = useTranslations('Navigation');
+export async function SiteHeader() {
+  const [t, session] = await Promise.all([getTranslations('Navigation'), getSession()]);
   return (
     <header className="absolute inset-x-0 top-0 z-20 border-b border-white/20 text-white">
       <div className="container flex h-[78px] items-center justify-between">
@@ -25,18 +27,13 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="flex items-center gap-4">
-          <button
-            type="button"
-            aria-label="Choose language"
-            className="hidden items-center gap-2 text-sm md:flex"
-          >
-            <Globe2 size={16} /> EN
-          </button>
+          <LocaleSwitcher tone="light" />
           <Link
-            href="/login"
+            href={session ? '/account' : '/login'}
             className="hidden items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm md:flex"
           >
-            <UserRound size={15} /> {t('signIn')}
+            <UserRound size={15} />{' '}
+            {session ? (session.fullName?.split(' ')[0] ?? t('myAccount')) : t('signIn')}
           </Link>
           <button type="button" aria-label="Open menu" className="lg:hidden">
             <Menu />
@@ -47,7 +44,8 @@ export function SiteHeader() {
   );
 }
 
-export function SimpleHeader() {
+export async function SimpleHeader() {
+  const [t, session] = await Promise.all([getTranslations('Navigation'), getSession()]);
   return (
     <header className="border-b border-[var(--line)] bg-white">
       <div className="container flex h-[78px] items-center justify-between">
@@ -55,10 +53,17 @@ export function SimpleHeader() {
           TALAGO<span className="text-[var(--coral)]">.</span>
         </Link>
         <nav className="flex items-center gap-6 text-sm text-[var(--muted)]">
-          <Link href="/experiences">Experiences</Link>
-          <Link href="/destinations">Destinations</Link>
-          <Link href="/login" className="rounded-full bg-[var(--deep)] px-4 py-2 text-white">
-            Sign in
+          <Link href="/experiences">{t('experiences')}</Link>
+          <Link href="/stays">{t('stays')}</Link>
+          <Link href="/destinations" className="hidden sm:inline">
+            {t('destinations')}
+          </Link>
+          <LocaleSwitcher tone="dark" />
+          <Link
+            href={session ? '/account' : '/login'}
+            className="rounded-full bg-[var(--deep)] px-4 py-2 text-white"
+          >
+            {session ? (session.fullName?.split(' ')[0] ?? t('myAccount')) : t('signIn')}
           </Link>
         </nav>
       </div>

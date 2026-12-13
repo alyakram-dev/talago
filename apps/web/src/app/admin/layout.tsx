@@ -3,6 +3,7 @@ import {
   Languages,
   LayoutDashboard,
   LogOut,
+  MessageSquareText,
   PackageSearch,
   Settings2,
   Store,
@@ -43,6 +44,9 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
           </AdminLink>
           <AdminLink href="/admin/bookings" icon={<WalletCards size={17} />}>
             Bookings
+          </AdminLink>
+          <AdminLink href="/admin/reviews" icon={<MessageSquareText size={17} />}>
+            Reviews
           </AdminLink>
           <AdminLink href="/admin/languages" icon={<Languages size={17} />}>
             Languages &amp; AI

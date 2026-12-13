@@ -1,4 +1,5 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
@@ -12,6 +13,15 @@ const FALLBACK_IMAGES: Record<string, string> = {
   'marsa-alam':
     'https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1200&q=85',
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations('Destinations')]);
+  return {
+    title: t('title'),
+    description: t('subtitle'),
+    alternates: { canonical: `/${locale}/destinations` },
+  };
+}
 
 export default async function DestinationsPage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('Destinations')]);

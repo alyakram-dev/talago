@@ -18,7 +18,7 @@ import {
   slotHolds,
   suppliers,
 } from '@talago/db';
-import { and, asc, desc, eq, gte, lte, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, lte, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { loadPaymentProvider } from '@/lib/payments';
 
@@ -653,11 +653,10 @@ export async function getBookingByReference(reference: string) {
 /** قائمة حجوزات العميل: بالمعرّف، أو بالإيميل لو حجز كضيف قبل إنشاء الحساب */
 export async function listCustomerBookings(input: { customerId?: string; email?: string }) {
   const db = getDb();
-  const condition = input.customerId
-    ? eq(bookings.customerId, input.customerId)
-    : input.email
-      ? eq(bookings.customerEmail, input.email.toLowerCase())
-      : sql`false`;
+  const customerId = input.customerId ? eq(bookings.customerId, input.customerId) : undefined;
+  const email = input.email ? eq(bookings.customerEmail, input.email.toLowerCase()) : undefined;
+  const condition =
+    customerId && email ? or(customerId, email) : (customerId ?? email ?? sql`false`);
 
   return db
     .select({

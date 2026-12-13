@@ -167,6 +167,9 @@ export async function listExperiences(
     featuredOnly?: boolean;
     limit?: number;
     type?: 'experience' | 'stay' | 'transfer';
+    search?: string;
+    maxPrice?: number;
+    sort?: 'recommended' | 'price_asc' | 'price_desc' | 'rating';
   } = {},
 ): Promise<CatalogExperience[]> {
   const { rows } = baseSelect(locale);
@@ -177,10 +180,39 @@ export async function listExperiences(
   if (options.destinationSlug) conditions.push(eq(destinations.slug, options.destinationSlug));
   if (options.featuredOnly) conditions.push(eq(products.featured, true));
 
-  let query = rows.where(and(...conditions)).orderBy(asc(products.sortOrder), asc(products.id));
-  if (options.limit) query = query.limit(options.limit) as typeof query;
+  const query = rows.where(and(...conditions)).orderBy(asc(products.sortOrder), asc(products.id));
   const result = await query;
-  return result.map(toCard);
+  let cards = result.map(toCard);
+
+  const needle = options.search?.trim().toLowerCase();
+  if (needle) {
+    cards = cards.filter((card) =>
+      [card.title, card.summary, card.description, card.destinationName, ...card.tags]
+        .join(' ')
+        .toLowerCase()
+        .includes(needle),
+    );
+  }
+  const maxPrice = options.maxPrice;
+  if (typeof maxPrice === 'number' && Number.isFinite(maxPrice)) {
+    cards = cards.filter((card) => card.price <= maxPrice);
+  }
+
+  switch (options.sort) {
+    case 'price_asc':
+      cards.sort((a, b) => a.price - b.price);
+      break;
+    case 'price_desc':
+      cards.sort((a, b) => b.price - a.price);
+      break;
+    case 'rating':
+      cards.sort((a, b) => b.rating - a.rating || b.ratingCount - a.ratingCount);
+      break;
+    default:
+      break;
+  }
+
+  return options.limit ? cards.slice(0, options.limit) : cards;
 }
 
 export async function getExperienceDetail(
@@ -332,6 +364,18 @@ export async function listDestinations(locale: string): Promise<DestinationSumma
 export async function getDestination(locale: string, slug: string) {
   const all = await listDestinations(locale);
   return all.find((d) => d.slug === slug) ?? null;
+}
+
+/** كل المنتجات المنشورة مع نوعها — للـ sitemap */
+export async function publishedProducts(): Promise<
+  Array<{ slug: string; type: 'experience' | 'stay' | 'transfer' }>
+> {
+  const db = getDb();
+  return db
+    .select({ slug: products.slug, type: products.type })
+    .from(products)
+    .where(eq(products.status, 'published'))
+    .orderBy(desc(products.sortOrder));
 }
 
 /** آخر المنتجات المنشورة — للاستخدام في لوحة الأدمن والـ sitemap */

@@ -28,21 +28,26 @@ export default async function HomePage() {
               {t('title')}
             </h1>
             <p className="mt-7 max-w-[500px] text-lg leading-8 text-white/80">{t('subtitle')}</p>
-            <div className="mt-10 flex max-w-[670px] flex-col gap-3 rounded-2xl bg-white p-3 text-[var(--ink)] shadow-soft sm:flex-row">
+            <form
+              action={`/${locale}/experiences`}
+              method="get"
+              className="mt-10 flex max-w-[670px] flex-col gap-3 rounded-2xl bg-white p-3 text-[var(--ink)] shadow-soft sm:flex-row"
+            >
               <div className="flex flex-1 items-center gap-3 rounded-xl bg-[#f7f8f6] px-4 py-3">
                 <Compass size={20} className="text-[var(--coral)]" />
                 <input
+                  name="q"
                   className="w-full bg-transparent outline-none"
                   placeholder={t('searchPlaceholder')}
                 />
               </div>
               <button
-                type="button"
+                type="submit"
                 className="rounded-xl bg-[var(--coral)] px-7 py-3 font-bold text-white transition hover:bg-[#d85e40]"
               >
                 {t('searchButton')} <ArrowRight className="ml-2 inline" size={17} />
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </section>

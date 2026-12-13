@@ -4,7 +4,8 @@
     "stays": "Stays",
     "destinations": "Destinations",
     "suppliers": "List your business",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "myAccount": "My account"
   },
   "Home": {
     "eyebrow": "Travel with meaning",
@@ -144,5 +145,43 @@
     "egypt": "Egypt",
     "turkey": "Türkiye",
     "uae": "United Arab Emirates"
+  },
+  "Explore": {
+    "searchPlaceholder": "Search experiences, places, or activities",
+    "allDestinations": "All destinations",
+    "sort": "Sort",
+    "recommended": "Recommended",
+    "priceLow": "Price: low to high",
+    "priceHigh": "Price: high to low",
+    "rating": "Top rated",
+    "anyPrice": "Any price",
+    "budget": "Under €50",
+    "mid": "Under €100",
+    "premium": "Under €200",
+    "apply": "Show results",
+    "clear": "Clear",
+    "results": "{count} experiences",
+    "noResults": "No experiences match these filters yet.",
+    "noResultsHint": "Try a different destination or clear the filters.",
+    "title": "Things to do"
+  },
+  "Reviews": {
+    "title": "Traveller reviews",
+    "empty": "No reviews yet — be the first to share your experience.",
+    "verified": "Verified booking",
+    "reply": "Response from the local team",
+    "summary": "{rating} out of 5 · {count, plural, one {# review} other {# reviews}}",
+    "leaveTitle": "How was your trip?",
+    "leaveHint": "Reviews open once your trip is completed.",
+    "rating": "Your rating",
+    "reviewTitle": "Title (optional)",
+    "body": "Tell other travellers what stood out",
+    "submit": "Submit review",
+    "submitting": "Sending…",
+    "formHint": "Your review is checked by our team before it appears.",
+    "success": "Thank you! Your review is awaiting moderation.",
+    "error_generic": "We couldn't save your review. Please try again.",
+    "error_not_eligible": "Reviews open once your trip is completed.",
+    "error_exists": "You've already reviewed this trip."
   }
 }

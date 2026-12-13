@@ -1,7 +1,17 @@
+import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ExperienceCard } from '@/components/experience-card';
 import { SimpleHeader } from '@/components/site-header';
 import { listExperiences } from '@/lib/data/catalog';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations('Stays')]);
+  return {
+    title: t('title'),
+    description: t('subtitle'),
+    alternates: { canonical: `/${locale}/stays` },
+  };
+}
 
 export default async function StaysPage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('Stays')]);

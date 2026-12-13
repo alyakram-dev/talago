@@ -5,7 +5,9 @@ import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getSession } from '@/lib/auth';
 import { listCustomerBookings } from '@/lib/data/booking';
+import { listReviewableBookings } from '@/lib/data/reviews';
 import { formatMoney } from '@/lib/format';
+import { ReviewForm } from './review-form';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,10 +18,12 @@ export default async function AccountPage() {
     redirect(`/login?next=${encodeURIComponent(`/${locale}/account`)}`);
   }
 
-  const [t, tb, bookings] = await Promise.all([
+  const [t, tb, tr, bookings, reviewable] = await Promise.all([
     getTranslations('Account'),
     getTranslations('Booking'),
+    getTranslations('Reviews'),
     listCustomerBookings({ customerId: session.id, email: session.email }),
+    listReviewableBookings({ customerId: session.id, email: session.email }),
   ]);
 
   return (
@@ -39,6 +43,30 @@ export default async function AccountPage() {
             {t('browse')}
           </Link>
         </div>
+
+        {reviewable.length > 0 ? (
+          <section className="mt-10">
+            <h2 className="text-xl font-bold">{tr('leaveTitle')}</h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">{tr('leaveHint')}</p>
+            <div className="mt-4 space-y-4">
+              {reviewable.map((trip) => (
+                <div key={trip.id} className="rounded-2xl border border-[var(--line)] bg-white p-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {trip.image ? (
+                      <img src={trip.image} alt="" className="h-14 w-20 rounded-lg object-cover" />
+                    ) : null}
+                    <div>
+                      <div className="text-xs font-bold text-[var(--coral)]">{trip.reference}</div>
+                      <div className="font-bold">{trip.productTitle}</div>
+                      <div className="text-xs text-[var(--muted)]">{trip.serviceDate}</div>
+                    </div>
+                  </div>
+                  <ReviewForm bookingId={trip.id} reference={trip.reference} locale={locale} />
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <h2 className="mt-10 text-xl font-bold">{t('myBookings')}</h2>
 
