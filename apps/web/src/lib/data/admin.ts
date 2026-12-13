@@ -1,0 +1,517 @@
+import 'server-only';
+import {
+  aiProviders,
+  aiUsage,
+  bookings,
+  destinations,
+  getDb,
+  ledgerEntries,
+  locales,
+  payments,
+  products,
+  productTranslations,
+  reviews,
+  settings,
+  suppliers,
+} from '@talago/db';
+import { and, asc, count, desc, eq, gte, sql, sum } from 'drizzle-orm';
+
+export type SupplierRow = {
+  id: string;
+  name: string;
+  slug: string;
+  type: string;
+  status: string;
+  email: string | null;
+  phone: string | null;
+  countryCode: string;
+  currency: string;
+  commissionBps: number;
+  payoutDelayDays: number;
+  productCount: number;
+  createdAt: Date;
+};
+
+export async function listSuppliers(): Promise<SupplierRow[]> {
+  const db = getDb();
+  const rows = await db
+    .select({
+      id: suppliers.id,
+      name: suppliers.name,
+      slug: suppliers.slug,
+      type: suppliers.type,
+      status: suppliers.status,
+      email: suppliers.email,
+      phone: suppliers.phone,
+      countryCode: suppliers.countryCode,
+      currency: suppliers.currency,
+      commissionBps: suppliers.commissionBps,
+      payoutDelayDays: suppliers.payoutDelayDays,
+      productCount: count(products.id),
+      createdAt: suppliers.createdAt,
+    })
+    .from(suppliers)
+    .leftJoin(products, eq(products.supplierId, suppliers.id))
+    .groupBy(suppliers.id)
+    .orderBy(asc(suppliers.createdAt));
+  return rows;
+}
+
+export type AdminProductRow = {
+  id: string;
+  slug: string;
+  title: string;
+  type: string;
+  status: string;
+  destinationName: string;
+  supplierName: string;
+  image: string | null;
+  currency: string;
+  priceMinor: number;
+  translations: number;
+  publishedTranslations: number;
+  updatedAt: Date;
+};
+
+export async function listAllProducts(): Promise<AdminProductRow[]> {
+  const db = getDb();
+  const rows = await db
+    .select({
+      id: products.id,
+      slug: products.slug,
+      title: sql<string>`coalesce(${productTranslations.title}, ${products.slug})`,
+      type: products.type,
+      status: products.status,
+      destinationName: destinations.name,
+      supplierName: suppliers.name,
+      image: sql<string | null>`(
+        select pm.url from product_media pm
+        where pm.product_id = ${products.id} and pm.kind = 'image'
+        order by pm.is_cover desc, pm.sort_order asc limit 1
+      )`,
+      currency: sql<string>`coalesce((
+        select pr.currency from price_rules pr
+        join product_options po on po.id = pr.option_id
+        where po.product_id = ${products.id}
+        order by pr.amount_minor asc limit 1
+      ), 'EUR')`,
+      priceMinor: sql<number>`coalesce((
+        select min(pr.amount_minor) from price_rules pr
+        join product_options po on po.id = pr.option_id
+        where po.product_id = ${products.id} and pr.audience = 'adult'
+      ), 0)`,
+      translations: sql<number>`(
+        select count(*) from product_translations pt where pt.product_id = ${products.id}
+      )`,
+      publishedTranslations: sql<number>`(
+        select count(*) from product_translations pt
+        where pt.product_id = ${products.id} and pt.state = 'published'
+      )`,
+      updatedAt: products.updatedAt,
+    })
+    .from(products)
+    .innerJoin(destinations, eq(destinations.id, products.destinationId))
+    .innerJoin(suppliers, eq(suppliers.id, products.supplierId))
+    .leftJoin(
+      productTranslations,
+      and(eq(productTranslations.productId, products.id), eq(productTranslations.locale, 'en')),
+    )
+    .orderBy(desc(products.updatedAt));
+  return rows.map((row) => ({
+    ...row,
+    priceMinor: Number(row.priceMinor),
+    translations: Number(row.translations),
+    publishedTranslations: Number(row.publishedTranslations),
+  }));
+}
+
+export type BookingRow = {
+  id: string;
+  reference: string;
+  status: string;
+  customerName: string;
+  customerEmail: string;
+  productTitle: string;
+  serviceDate: string;
+  startTime: string | null;
+  currency: string;
+  totalMinor: number;
+  supplierName: string;
+  destinationName: string;
+  createdAt: Date;
+};
+
+export async function listBookings(limit = 50): Promise<BookingRow[]> {
+  const db = getDb();
+  return db
+    .select({
+      id: bookings.id,
+      reference: bookings.reference,
+      status: bookings.status,
+      customerName: bookings.customerName,
+      customerEmail: bookings.customerEmail,
+      productTitle: bookings.productTitleSnapshot,
+      serviceDate: bookings.serviceDate,
+      startTime: bookings.startTime,
+      currency: bookings.currency,
+      totalMinor: bookings.totalMinor,
+      supplierName: suppliers.name,
+      destinationName: destinations.name,
+      createdAt: bookings.createdAt,
+    })
+    .from(bookings)
+    .innerJoin(suppliers, eq(suppliers.id, bookings.supplierId))
+    .innerJoin(destinations, eq(destinations.id, bookings.destinationId))
+    .orderBy(desc(bookings.createdAt))
+    .limit(limit);
+}
+
+export async function bookingStats() {
+  const db = getDb();
+  const [totals] = await db
+    .select({
+      total: count(bookings.id),
+      confirmed: sql<number>`count(*) filter (where ${bookings.status} in ('confirmed','fulfilled'))`,
+      pending: sql<number>`count(*) filter (where ${bookings.status} = 'pending')`,
+    })
+    .from(bookings);
+  return totals ?? { total: 0, confirmed: 0, pending: 0 };
+}
+
+export async function getAdminBookingDetail(reference: string) {
+  const db = getDb();
+  const [booking] = await db
+    .select({
+      id: bookings.id,
+      reference: bookings.reference,
+      status: bookings.status,
+      customerName: bookings.customerName,
+      customerEmail: bookings.customerEmail,
+      customerPhone: bookings.customerPhone,
+      locale: bookings.locale,
+      productTitle: bookings.productTitleSnapshot,
+      optionName: bookings.optionNameSnapshot,
+      serviceDate: bookings.serviceDate,
+      startTime: bookings.startTime,
+      participants: bookings.participants,
+      totalMinor: bookings.totalMinor,
+      commissionMinor: bookings.commissionMinor,
+      supplierAmountMinor: bookings.supplierAmountMinor,
+      currency: bookings.currency,
+      voucherCode: bookings.voucherCode,
+      cancellationPolicy: bookings.cancellationPolicy,
+      cancelledAt: bookings.cancelledAt,
+      cancellationReason: bookings.cancellationReason,
+      fulfilledAt: bookings.fulfilledAt,
+      createdAt: bookings.createdAt,
+      supplierName: suppliers.name,
+      destinationName: destinations.name,
+      supplierId: bookings.supplierId,
+    })
+    .from(bookings)
+    .innerJoin(suppliers, eq(suppliers.id, bookings.supplierId))
+    .innerJoin(destinations, eq(destinations.id, bookings.destinationId))
+    .where(eq(bookings.reference, reference))
+    .limit(1);
+  if (!booking) return null;
+
+  const [paymentRows, ledgerRows] = await Promise.all([
+    db
+      .select({
+        id: payments.id,
+        provider: payments.provider,
+        providerRef: payments.providerRef,
+        status: payments.status,
+        amountMinor: payments.amountMinor,
+        currency: payments.currency,
+        createdAt: payments.createdAt,
+        capturedAt: payments.capturedAt,
+      })
+      .from(payments)
+      .where(eq(payments.bookingId, booking.id))
+      .orderBy(desc(payments.createdAt)),
+    db
+      .select({
+        id: ledgerEntries.id,
+        account: ledgerEntries.account,
+        amountMinor: ledgerEntries.amountMinor,
+        currency: ledgerEntries.currency,
+        description: ledgerEntries.description,
+        createdAt: ledgerEntries.createdAt,
+      })
+      .from(ledgerEntries)
+      .where(eq(ledgerEntries.bookingId, booking.id))
+      .orderBy(asc(ledgerEntries.createdAt)),
+  ]);
+
+  return { booking, payments: paymentRows, ledger: ledgerRows };
+}
+
+export type LocaleRow = {
+  code: string;
+  englishName: string;
+  nativeName: string;
+  direction: string;
+  isActive: boolean;
+  isDefault: boolean;
+  autoPublish: boolean;
+  uiMessages: Record<string, unknown> | null;
+  productTranslations: number;
+};
+
+export async function listLocales(): Promise<LocaleRow[]> {
+  const db = getDb();
+  const rows = await db
+    .select({
+      code: locales.code,
+      englishName: locales.englishName,
+      nativeName: locales.nativeName,
+      direction: locales.direction,
+      isActive: locales.isActive,
+      isDefault: locales.isDefault,
+      autoPublish: locales.autoPublish,
+      uiMessages: locales.uiMessages,
+      productTranslations: sql<number>`(
+        select count(*) from product_translations pt where pt.locale = ${locales.code}
+      )`,
+    })
+    .from(locales)
+    .orderBy(asc(locales.sortOrder), asc(locales.code));
+  return rows;
+}
+
+export type AiProviderRow = {
+  id: string;
+  key: string;
+  label: string;
+  keyLast4: string | null;
+  hasKey: boolean;
+  defaultModel: string | null;
+  purposes: string[];
+  monthlyBudgetUsd: number;
+  isActive: boolean;
+  priority: number;
+  spentThisMonthMicros: number;
+  callsThisMonth: number;
+};
+
+export async function listAiProviders(): Promise<AiProviderRow[]> {
+  const db = getDb();
+  const monthStart = new Date();
+  monthStart.setUTCDate(1);
+  monthStart.setUTCHours(0, 0, 0, 0);
+
+  const providers = await db
+    .select()
+    .from(aiProviders)
+    .orderBy(asc(aiProviders.priority), asc(aiProviders.key));
+
+  const usage = await db
+    .select({
+      providerKey: aiUsage.providerKey,
+      cost: sum(aiUsage.costUsdMicros),
+      calls: count(aiUsage.id),
+    })
+    .from(aiUsage)
+    .where(gte(aiUsage.createdAt, monthStart))
+    .groupBy(aiUsage.providerKey);
+
+  const usageByKey = new Map(usage.map((u) => [u.providerKey, u]));
+
+  return providers.map((p) => {
+    const u = usageByKey.get(p.key);
+    return {
+      id: p.id,
+      key: p.key,
+      label: p.label,
+      keyLast4: p.keyLast4,
+      hasKey: Boolean(p.apiKeyEncrypted),
+      defaultModel: p.defaultModel,
+      purposes: p.purposes,
+      monthlyBudgetUsd: p.monthlyBudgetUsd,
+      isActive: p.isActive,
+      priority: p.priority,
+      spentThisMonthMicros: Number(u?.cost ?? 0),
+      callsThisMonth: Number(u?.calls ?? 0),
+    };
+  });
+}
+
+export type PlatformSettings = {
+  platformName: string;
+  supportEmail: string;
+  defaultLocale: string;
+  defaultCurrency: string;
+  commissionBps: number;
+  legalName: string;
+  registrationNumber: string;
+  taxId: string;
+  tourismLicense: string;
+  address: string;
+  holdMinutes: number;
+  translationEnabled: boolean;
+  autoPublishTranslations: boolean;
+};
+
+export async function getPlatformSettings(): Promise<PlatformSettings> {
+  const db = getDb();
+  const rows = await db.select().from(settings);
+  const map = new Map(rows.map((r) => [r.key, r.value]));
+  const str = (key: string, fallback = '') =>
+    typeof map.get(key) === 'string' ? (map.get(key) as string) : fallback;
+  const num = (key: string, fallback = 0) =>
+    typeof map.get(key) === 'number' ? (map.get(key) as number) : fallback;
+  const bool = (key: string, fallback = false) =>
+    typeof map.get(key) === 'boolean' ? (map.get(key) as boolean) : fallback;
+
+  return {
+    platformName: str('platform.name', 'TALAGO'),
+    supportEmail: str('platform.supportEmail'),
+    defaultLocale: str('platform.defaultLocale', 'en'),
+    defaultCurrency: str('platform.defaultCurrency', 'EUR'),
+    commissionBps: num('platform.commissionBps', 1500),
+    legalName: str('company.legalName'),
+    registrationNumber: str('company.registrationNumber'),
+    taxId: str('company.taxId'),
+    tourismLicense: str('company.tourismLicense'),
+    address: str('company.address'),
+    holdMinutes: num('payments.holdMinutes', 15),
+    translationEnabled: bool('ai.translationEnabled'),
+    autoPublishTranslations: bool('ai.autoPublishTranslations'),
+  };
+}
+
+export async function getSetting(key: string): Promise<unknown> {
+  const db = getDb();
+  const [row] = await db.select().from(settings).where(eq(settings.key, key)).limit(1);
+  return row?.value ?? null;
+}
+
+export type PaymentSettings = {
+  activeProvider: 'tap' | 'paymob' | 'mock';
+  tapPublicKey: string;
+  tapSecretLast4: string | null;
+  tapConfigured: boolean;
+  paymobConfigured: boolean;
+  paymobLast4: string | null;
+};
+
+export async function getPaymentSettings(): Promise<PaymentSettings> {
+  const db = getDb();
+  const rows = await db.select().from(settings);
+  const map = new Map(rows.map((r) => [r.key, r.value]));
+  const str = (key: string) => (typeof map.get(key) === 'string' ? (map.get(key) as string) : '');
+  const providerRaw = str('payments.activeProvider');
+  const activeProvider: PaymentSettings['activeProvider'] =
+    providerRaw === 'tap' || providerRaw === 'paymob' ? providerRaw : 'mock';
+
+  return {
+    activeProvider,
+    tapPublicKey: str('payments.tap.publicKey'),
+    tapSecretLast4: str('payments.tap.secretKeyLast4') || null,
+    tapConfigured: Boolean(str('payments.tap.secretKey')),
+    paymobConfigured: Boolean(str('payments.paymob.apiKey')),
+    paymobLast4: str('payments.paymob.apiKeyLast4') || null,
+  };
+}
+
+export async function adminOverview() {
+  const db = getDb();
+  const [productStats] = await db
+    .select({
+      total: count(products.id),
+      published: sql<number>`count(*) filter (where ${products.status} = 'published')`,
+      draft: sql<number>`count(*) filter (where ${products.status} = 'draft')`,
+    })
+    .from(products);
+  const [supplierStats] = await db
+    .select({
+      total: count(suppliers.id),
+      active: sql<number>`count(*) filter (where ${suppliers.status} = 'active')`,
+    })
+    .from(suppliers);
+  const [localeStats] = await db
+    .select({
+      total: count(locales.code),
+      active: sql<number>`count(*) filter (where ${locales.isActive})`,
+    })
+    .from(locales);
+  const [translated] = await db
+    .select({ total: count(productTranslations.productId) })
+    .from(productTranslations)
+    .where(eq(productTranslations.state, 'published'));
+
+  return {
+    products: productStats ?? { total: 0, published: 0, draft: 0 },
+    suppliers: supplierStats ?? { total: 0, active: 0 },
+    locales: localeStats ?? { total: 0, active: 0 },
+    publishedTranslations: Number(translated?.total ?? 0),
+  };
+}
+
+/** آخر الحجوزات للوحة النظرة العامة */
+export async function recentBookings(limit = 5) {
+  return listBookings(limit);
+}
+
+export async function countPendingReviews() {
+  const db = getDb();
+  const [row] = await db
+    .select({ total: count(reviews.id) })
+    .from(reviews)
+    .where(and(eq(reviews.status, 'pending')));
+  return Number(row?.total ?? 0);
+}
+
+export type AnalyticsSummary = {
+  bookingsByStatus: Array<{ status: string; total: number }>;
+  topProducts: Array<{ title: string; bookings: number; revenue: number }>;
+  monthly: Array<{ month: string; bookings: number; revenue: number }>;
+  currency: string;
+};
+
+export async function analyticsSummary(): Promise<AnalyticsSummary> {
+  const db = getDb();
+
+  const byStatus = await db
+    .select({ status: bookings.status, total: count(bookings.id) })
+    .from(bookings)
+    .groupBy(bookings.status);
+
+  const topProducts = await db
+    .select({
+      title: bookings.productTitleSnapshot,
+      bookings: count(bookings.id),
+      revenue: sum(bookings.totalMinor),
+    })
+    .from(bookings)
+    .groupBy(bookings.productTitleSnapshot)
+    .orderBy(desc(count(bookings.id)))
+    .limit(5);
+
+  const monthly = await db
+    .select({
+      month: sql<string>`to_char(date_trunc('month', ${bookings.createdAt}), 'YYYY-MM')`,
+      bookings: count(bookings.id),
+      revenue: sum(bookings.totalMinor),
+    })
+    .from(bookings)
+    .groupBy(sql`date_trunc('month', ${bookings.createdAt})`)
+    .orderBy(asc(sql`date_trunc('month', ${bookings.createdAt})`))
+    .limit(12);
+
+  return {
+    bookingsByStatus: byStatus.map((r) => ({ status: r.status, total: Number(r.total) })),
+    topProducts: topProducts.map((r) => ({
+      title: r.title,
+      bookings: Number(r.bookings),
+      revenue: Number(r.revenue ?? 0),
+    })),
+    monthly: monthly.map((r) => ({
+      month: r.month,
+      bookings: Number(r.bookings),
+      revenue: Number(r.revenue ?? 0),
+    })),
+    currency: 'EUR',
+  };
+}

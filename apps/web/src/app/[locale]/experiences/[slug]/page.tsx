@@ -1,0 +1,149 @@
+import { ArrowLeft, Check, Clock3, MapPin, Star, X } from 'lucide-react';
+import { notFound } from 'next/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { BookingWidget } from '@/components/booking-widget';
+import { SimpleHeader } from '@/components/site-header';
+import { Link } from '@/i18n/navigation';
+import { getExperienceDetail } from '@/lib/data/catalog';
+
+export default async function ExperiencePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const [locale, t] = await Promise.all([getLocale(), getTranslations('Experience')]);
+  const experience = await getExperienceDetail(locale, slug);
+  if (!experience) notFound();
+
+  const options = experience.options
+    .map((option) => {
+      const adult = option.prices.find((p) => p.audience === 'adult') ?? option.prices[0];
+      const child = option.prices.find((p) => p.audience === 'child');
+      return {
+        id: option.id,
+        name: option.name,
+        adultMinor: adult?.amountMinor ?? 0,
+        childMinor: child?.amountMinor ?? null,
+        currency: adult?.currency ?? experience.currency,
+        durationMinutes: option.durationMinutes,
+      };
+    })
+    .filter((option) => option.adultMinor > 0);
+
+  return (
+    <main>
+      <SimpleHeader />
+      <div className="container py-8">
+        <Link
+          href="/experiences"
+          className="mb-8 inline-flex items-center gap-2 text-sm text-[var(--muted)]"
+        >
+          <ArrowLeft size={16} /> All experiences
+        </Link>
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_.85fr]">
+          <div>
+            <div className="aspect-[1.25] overflow-hidden rounded-[1.5rem] bg-[#dce8e8]">
+              <img
+                src={experience.image}
+                alt={experience.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {experience.highlights.slice(0, 4).map((tag) => (
+                <span key={tag} className="rounded-full bg-[var(--sand)] px-4 py-2 text-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <h1 className="display mt-6 text-4xl font-bold sm:text-5xl">{experience.title}</h1>
+            <div className="mt-4 flex flex-wrap gap-5 text-sm text-[var(--muted)]">
+              <span className="flex items-center gap-2">
+                <MapPin size={16} /> {experience.destinationName}
+              </span>
+              <span className="flex items-center gap-2">
+                <Clock3 size={16} /> {experience.duration} {t('hours')}
+              </span>
+              <span className="flex items-center gap-1 text-[var(--ink)]">
+                <Star size={15} fill="currentColor" className="text-[#f7aa43]" />{' '}
+                {experience.rating.toFixed(1)}
+                {experience.ratingCount > 0 ? (
+                  <span className="text-[var(--muted)]">({experience.ratingCount})</span>
+                ) : null}
+              </span>
+            </div>
+            <p className="mt-8 text-lg leading-8 text-[var(--muted)]">{experience.description}</p>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {experience.included.length > 0 ? (
+                <Info title={t('included')} items={experience.included} />
+              ) : null}
+              {experience.excluded.length > 0 ? (
+                <Info title={t('notIncluded')} items={experience.excluded} negative />
+              ) : null}
+              {experience.whatToBring.length > 0 ? (
+                <Info title={t('bring')} items={experience.whatToBring} />
+              ) : null}
+            </div>
+
+            {experience.meetingPoint ? (
+              <div className="mt-10 rounded-2xl border border-[var(--line)] bg-white p-5">
+                <h2 className="flex items-center gap-2 font-bold">
+                  <MapPin size={17} className="text-[var(--coral)]" /> Meeting point
+                </h2>
+                <p className="mt-2 text-sm text-[var(--muted)]">{experience.meetingPoint}</p>
+              </div>
+            ) : null}
+          </div>
+
+          {options.length > 0 ? (
+            <BookingWidget
+              productSlug={experience.slug}
+              locale={locale}
+              options={options}
+              slots={experience.slots.map((slot) => ({
+                id: slot.id,
+                optionId: slot.optionId,
+                date: slot.date,
+                startTime: slot.startTime,
+                remaining: slot.remaining,
+              }))}
+              maxParticipants={experience.maxParticipants}
+              instantConfirmation={experience.instantConfirmation}
+              freeCancellationHours={experience.freeCancellationHours}
+              labels={{
+                book: t('book'),
+                date: 'Date',
+                guests: t('guests'),
+                adults: t('adults'),
+                children: t('children'),
+                soldOut: 'Sold out',
+              }}
+            />
+          ) : (
+            <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-7 text-sm text-[var(--muted)]">
+              This experience is not bookable online yet. Contact us on WhatsApp to arrange it.
+            </aside>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function Info({ title, items, negative }: { title: string; items: string[]; negative?: boolean }) {
+  return (
+    <div>
+      <h2 className="font-bold">{title}</h2>
+      <ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--muted)]">
+        {items.map((item) => (
+          <li key={item} className="flex gap-2">
+            {negative ? (
+              <X size={16} className="mt-1 shrink-0 text-[var(--muted)]" />
+            ) : (
+              <Check size={16} className="mt-1 shrink-0 text-[var(--coral)]" />
+            )}
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

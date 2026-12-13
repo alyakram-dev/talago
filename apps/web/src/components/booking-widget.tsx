@@ -1,0 +1,272 @@
+'use client';
+
+import { CalendarDays, Check, Minus, Plus, ShieldCheck, Users } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useRouter } from '@/i18n/navigation';
+import { formatMoney } from '@/lib/format';
+
+export type WidgetOption = {
+  id: string;
+  name: string;
+  adultMinor: number;
+  childMinor: number | null;
+  currency: string;
+  durationMinutes: number | null;
+};
+
+export type WidgetSlot = {
+  id: string;
+  optionId: string;
+  date: string;
+  startTime: string | null;
+  remaining: number;
+};
+
+export function BookingWidget({
+  productSlug,
+  locale,
+  options,
+  slots,
+  maxParticipants,
+  instantConfirmation,
+  freeCancellationHours,
+  labels,
+}: {
+  productSlug: string;
+  locale: string;
+  options: WidgetOption[];
+  slots: WidgetSlot[];
+  maxParticipants: number;
+  instantConfirmation: boolean;
+  freeCancellationHours: number;
+  labels: {
+    book: string;
+    date: string;
+    guests: string;
+    adults: string;
+    children: string;
+    soldOut: string;
+  };
+}) {
+  const router = useRouter();
+  const [optionId, setOptionId] = useState(options[0]?.id ?? '');
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
+
+  const optionSlots = useMemo(
+    () => slots.filter((s) => s.optionId === optionId),
+    [slots, optionId],
+  );
+  const dates = useMemo(() => [...new Set(optionSlots.map((s) => s.date))], [optionSlots]);
+  const [date, setDate] = useState(dates[0] ?? '');
+  const times = useMemo(
+    () => optionSlots.filter((s) => s.date === date && s.remaining > 0),
+    [optionSlots, date],
+  );
+  const [slotId, setSlotId] = useState(times[0]?.id ?? '');
+
+  const option = options.find((o) => o.id === optionId) ?? options[0];
+  const currentSlot = times.find((s) => s.id === slotId) ?? times[0];
+  const remaining = currentSlot?.remaining ?? 0;
+  const totalGuests = adults + children;
+
+  const totalMinor = option
+    ? adults * option.adultMinor + children * (option.childMinor ?? option.adultMinor)
+    : 0;
+  const currency = option?.currency ?? 'EUR';
+
+  function changeOption(nextId: string) {
+    setOptionId(nextId);
+    const nextSlots = slots.filter((s) => s.optionId === nextId);
+    const nextDates = [...new Set(nextSlots.map((s) => s.date))];
+    setDate(nextDates[0] ?? '');
+    setSlotId(nextSlots.find((s) => s.date === (nextDates[0] ?? ''))?.id ?? '');
+  }
+
+  function changeDate(nextDate: string) {
+    setDate(nextDate);
+    const nextSlot = optionSlots.find((s) => s.date === nextDate && s.remaining > 0);
+    setSlotId(nextSlot?.id ?? '');
+  }
+
+  const isAvailable = Boolean(currentSlot) && remaining >= totalGuests && totalGuests > 0;
+
+  function continueToCheckout() {
+    if (!currentSlot || !option) return;
+    const params = new URLSearchParams({
+      product: productSlug,
+      option: option.id,
+      slot: currentSlot.id,
+      adults: String(adults),
+      children: String(children),
+    });
+    router.push(`/checkout?${params.toString()}`);
+  }
+
+  return (
+    <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-7 shadow-soft lg:sticky lg:top-8">
+      <div className="flex items-end justify-between">
+        <div>
+          <div className="text-sm text-[var(--muted)]">From</div>
+          <div className="text-3xl font-bold">
+            {option ? formatMoney(option.adultMinor, currency, locale) : '—'}{' '}
+            <span className="text-sm font-normal text-[var(--muted)]">/ person</span>
+          </div>
+        </div>
+      </div>
+
+      {options.length > 1 ? (
+        <label className="mt-6 block text-sm font-bold">
+          Option
+          <select
+            value={optionId}
+            onChange={(e) => changeOption(e.target.value)}
+            className="mt-2 w-full rounded-xl border border-[var(--line)] px-4 py-3 font-normal"
+          >
+            {options.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.name} — {formatMoney(o.adultMinor, o.currency, locale)}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+
+      <label className="mt-5 flex items-center gap-2 text-sm font-bold" htmlFor="bw-date">
+        <CalendarDays size={15} className="text-[var(--coral)]" /> {labels.date}
+      </label>
+      <select
+        id="bw-date"
+        value={date}
+        onChange={(e) => changeDate(e.target.value)}
+        className="mt-2 w-full rounded-xl border border-[var(--line)] px-4 py-3"
+      >
+        {dates.length === 0 ? <option value="">{labels.soldOut}</option> : null}
+        {dates.map((d) => (
+          <option key={d} value={d}>
+            {new Intl.DateTimeFormat(locale, {
+              weekday: 'short',
+              day: 'numeric',
+              month: 'short',
+            }).format(new Date(`${d}T12:00:00Z`))}
+          </option>
+        ))}
+      </select>
+
+      {times.length > 0 ? (
+        <div className="mt-4">
+          <div className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+            Time
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {times.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setSlotId(s.id)}
+                className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
+                  currentSlot?.id === s.id
+                    ? 'border-[var(--deep)] bg-[var(--deep)] text-white'
+                    : 'border-[var(--line)] hover:border-[var(--deep)]'
+                }`}
+              >
+                {s.startTime?.slice(0, 5) ?? '—'}
+                <span className="ml-1 text-[10px] opacity-70">{s.remaining} left</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      <div className="mt-5">
+        <div className="mb-2 flex items-center gap-2 text-sm font-bold">
+          <Users size={15} className="text-[var(--coral)]" /> {labels.guests}
+        </div>
+        <div className="space-y-2">
+          <Quantity
+            label={labels.adults}
+            value={adults}
+            min={1}
+            max={Math.min(maxParticipants, Math.max(1, remaining))}
+            onChange={setAdults}
+          />
+          {option?.childMinor != null ? (
+            <Quantity
+              label={labels.children}
+              value={children}
+              min={0}
+              max={Math.min(maxParticipants, Math.max(0, remaining - adults))}
+              onChange={setChildren}
+            />
+          ) : null}
+        </div>
+      </div>
+
+      <div className="mt-5 flex items-center justify-between rounded-xl bg-[#f7f8f8] px-4 py-3 text-sm">
+        <span className="text-[var(--muted)]">Total</span>
+        <b className="text-lg">{formatMoney(totalMinor, currency, locale)}</b>
+      </div>
+
+      <button
+        type="button"
+        onClick={continueToCheckout}
+        disabled={!isAvailable}
+        className="mt-4 w-full rounded-xl bg-[var(--coral)] py-4 font-bold text-white transition hover:bg-[#d85e40] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {isAvailable ? labels.book : labels.soldOut}
+      </button>
+      <div className="mt-5 space-y-3 text-sm text-[var(--muted)]">
+        {instantConfirmation ? (
+          <p className="flex gap-2">
+            <ShieldCheck size={17} className="shrink-0 text-[var(--coral)]" /> Instant confirmation
+          </p>
+        ) : null}
+        <p className="flex gap-2">
+          <Check size={17} className="shrink-0 text-[var(--coral)]" /> Free cancellation up to{' '}
+          {freeCancellationHours}h before
+        </p>
+      </div>
+    </aside>
+  );
+}
+
+function Quantity({
+  label,
+  value,
+  min,
+  max,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <div className="flex items-center justify-between rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm">
+      <span>{label}</span>
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-label={`Decrease ${label}`}
+          disabled={value <= min}
+          onClick={() => onChange(Math.max(min, value - 1))}
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line)] disabled:opacity-40"
+        >
+          <Minus size={13} />
+        </button>
+        <span className="w-4 text-center font-bold">{value}</span>
+        <button
+          type="button"
+          aria-label={`Increase ${label}`}
+          disabled={value >= max}
+          onClick={() => onChange(Math.min(max, value + 1))}
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line)] disabled:opacity-40"
+        >
+          <Plus size={13} />
+        </button>
+      </div>
+    </div>
+  );
+}
