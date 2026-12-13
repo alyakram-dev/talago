@@ -14,6 +14,7 @@
     "@talago/contracts": "workspace:*",
     "@talago/db": "workspace:*",
     "@talago/i18n": "workspace:*",
+    "@talago/notifications": "workspace:*",
     "@talago/payments": "workspace:*",
     "drizzle-orm": "0.45.4",
     "lucide-react": "1.91.0",

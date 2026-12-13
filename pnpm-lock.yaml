@@ -199,6 +199,9 @@ importers:
       '@talago/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@talago/notifications':
+        specifier: workspace:*
+        version: link:../../packages/notifications
       '@talago/payments':
         specifier: workspace:*
         version: link:../../packages/payments
@@ -288,6 +291,12 @@ importers:
         version: 5.9.3
 
   packages/i18n:
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/notifications:
     devDependencies:
       typescript:
         specifier: 5.9.3

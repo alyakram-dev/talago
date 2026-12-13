@@ -7,6 +7,7 @@ import {
   getDb,
   ledgerEntries,
   locales,
+  notifications,
   payments,
   products,
   productTranslations,
@@ -570,5 +571,57 @@ export async function reviewStats() {
     pending: byStatus.get('pending') ?? 0,
     published: byStatus.get('published') ?? 0,
     rejected: byStatus.get('rejected') ?? 0,
+  };
+}
+
+export type AdminNotificationRow = {
+  id: string;
+  template: string;
+  recipient: string;
+  locale: string;
+  channel: string;
+  attempts: number;
+  sentAt: Date | null;
+  failedReason: string | null;
+  createdAt: Date;
+  bookingReference: string | null;
+};
+
+export async function listNotifications(limit = 50): Promise<AdminNotificationRow[]> {
+  const db = getDb();
+  return db
+    .select({
+      id: notifications.id,
+      template: notifications.template,
+      recipient: notifications.recipient,
+      locale: notifications.locale,
+      channel: notifications.channel,
+      attempts: notifications.attempts,
+      sentAt: notifications.sentAt,
+      failedReason: notifications.failedReason,
+      createdAt: notifications.createdAt,
+      bookingReference: bookings.reference,
+    })
+    .from(notifications)
+    .leftJoin(bookings, eq(bookings.id, notifications.bookingId))
+    .orderBy(desc(notifications.createdAt))
+    .limit(limit);
+}
+
+export async function notificationStats() {
+  const db = getDb();
+  const rows = await db
+    .select({
+      pending: sql<number>`count(*) filter (where ${notifications.sentAt} is null and ${notifications.attempts} < 5)::int`,
+      sent: sql<number>`count(*) filter (where ${notifications.sentAt} is not null)::int`,
+      failed: sql<number>`count(*) filter (where ${notifications.sentAt} is null and ${notifications.attempts} >= 5)::int`,
+    })
+    .from(notifications);
+
+  const row = rows[0];
+  return {
+    pending: Number(row?.pending ?? 0),
+    sent: Number(row?.sent ?? 0),
+    failed: Number(row?.failed ?? 0),
   };
 }

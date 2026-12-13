@@ -63,6 +63,9 @@ const badgeTones: Record<string, string> = {
   direct: 'bg-[#eef1f2] text-slate-600',
   api_feed: 'bg-violet-50 text-violet-700',
   machine: 'bg-amber-50 text-amber-700',
+  queued: 'bg-amber-50 text-amber-700',
+  sent: 'bg-[#e6f6ee] text-emerald-700',
+  failed: 'bg-red-50 text-red-700',
   reviewed: 'bg-sky-50 text-sky-700',
 };
 

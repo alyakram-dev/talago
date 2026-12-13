@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@talago/i18n'],
+  transpilePackages: ['@talago/i18n', '@talago/notifications', '@talago/ai', '@talago/payments'],
   /**
    * PGlite وpostgres لازم يشتغلوا كـ Node packages عادية:
    * PGlite بيحمّل ملفات wasm من node_modules وقت التشغيل،
