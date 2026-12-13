@@ -34,7 +34,10 @@ export async function POST(request: Request, context: { params: Promise<{ provid
   try {
     event = await provider.parseWebhook(rawBody, headers);
   } catch (error) {
-    console.warn(`[webhook:${providerName}] signature rejected`, error);
+    console.warn(
+      `[webhook:${providerName}] signature rejected:`,
+      error instanceof Error ? error.message : String(error),
+    );
     return new Response('Invalid signature', { status: 401 });
   }
 
@@ -101,7 +104,10 @@ export async function POST(request: Request, context: { params: Promise<{ provid
   } catch (error) {
     const message = error instanceof Error ? error.message : 'webhook processing failed';
     await db.update(webhookEvents).set({ error: message }).where(eq(webhookEvents.id, inserted.id));
-    console.error(`[webhook:${providerName}]`, error);
+    console.error(
+      `[webhook:${providerName}]`,
+      error instanceof Error ? error.message : String(error),
+    );
     // نرجّع 200 حتى لا تعيد البوابة المحاولة على خطأ منطقي دائم.
     return Response.json({ ok: false, error: message });
   }
