@@ -9,13 +9,16 @@ import {
   locales,
   notifications,
   payments,
+  priceRules,
+  productMedia,
+  productOptions,
   products,
   productTranslations,
   reviews,
   settings,
   suppliers,
 } from '@talago/db';
-import { and, asc, count, desc, eq, gte, sql, sum } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gte, inArray, sql, sum } from 'drizzle-orm';
 
 export type SupplierRow = {
   id: string;
@@ -624,4 +627,169 @@ export async function notificationStats() {
     sent: Number(row?.sent ?? 0),
     failed: Number(row?.failed ?? 0),
   };
+}
+
+export type AdminProductDetail = {
+  id: string;
+  slug: string;
+  type: string;
+  status: string;
+  destinationId: string;
+  destinationName: string;
+  supplierId: string;
+  supplierName: string;
+  durationMinutes: number | null;
+  minParticipants: number;
+  maxParticipants: number;
+  freeCancellationHours: number;
+  instantConfirmation: boolean;
+  meetingPoint: string | null;
+  featured: boolean;
+  updatedAt: Date;
+  translation: {
+    title: string;
+    summary: string | null;
+    description: string | null;
+    highlights: string[];
+    included: string[];
+    excluded: string[];
+    whatToBring: string[];
+    state: string;
+  } | null;
+  options: Array<{
+    id: string;
+    code: string;
+    name: string;
+    durationMinutes: number | null;
+    isActive: boolean;
+    prices: Array<{
+      id: string;
+      audience: string;
+      amountMinor: number;
+      currency: string;
+      per: string;
+    }>;
+  }>;
+  media: Array<{ id: string; url: string; isCover: boolean; approved: boolean }>;
+  translations: Array<{ locale: string; title: string; state: string; updatedAt: Date }>;
+};
+
+export async function getAdminProduct(id: string): Promise<AdminProductDetail | null> {
+  const db = getDb();
+  const [row] = await db
+    .select({
+      id: products.id,
+      slug: products.slug,
+      type: products.type,
+      status: products.status,
+      destinationId: products.destinationId,
+      destinationName: destinations.name,
+      supplierId: products.supplierId,
+      supplierName: suppliers.name,
+      durationMinutes: products.durationMinutes,
+      minParticipants: products.minParticipants,
+      maxParticipants: products.maxParticipants,
+      freeCancellationHours: products.freeCancellationHours,
+      instantConfirmation: products.instantConfirmation,
+      meetingPoint: products.meetingPoint,
+      featured: products.featured,
+      updatedAt: products.updatedAt,
+    })
+    .from(products)
+    .innerJoin(destinations, eq(destinations.id, products.destinationId))
+    .innerJoin(suppliers, eq(suppliers.id, products.supplierId))
+    .where(eq(products.id, id))
+    .limit(1);
+  if (!row) return null;
+
+  const [translation] = await db
+    .select({
+      title: productTranslations.title,
+      summary: productTranslations.summary,
+      description: productTranslations.description,
+      highlights: productTranslations.highlights,
+      included: productTranslations.included,
+      excluded: productTranslations.excluded,
+      whatToBring: productTranslations.whatToBring,
+      state: productTranslations.state,
+    })
+    .from(productTranslations)
+    .where(and(eq(productTranslations.productId, id), eq(productTranslations.locale, 'en')))
+    .limit(1);
+
+  const optionRows = await db
+    .select({
+      id: productOptions.id,
+      code: productOptions.code,
+      name: productOptions.name,
+      durationMinutes: productOptions.durationMinutes,
+      isActive: productOptions.isActive,
+    })
+    .from(productOptions)
+    .where(eq(productOptions.productId, id))
+    .orderBy(asc(productOptions.sortOrder), asc(productOptions.code));
+
+  const priceRows = optionRows.length
+    ? await db
+        .select({
+          id: priceRules.id,
+          optionId: priceRules.optionId,
+          audience: priceRules.audience,
+          amountMinor: priceRules.amountMinor,
+          currency: priceRules.currency,
+          per: priceRules.per,
+        })
+        .from(priceRules)
+        .where(
+          inArray(
+            priceRules.optionId,
+            optionRows.map((option) => option.id),
+          ),
+        )
+        .orderBy(asc(priceRules.amountMinor))
+    : [];
+
+  const media = await db
+    .select({
+      id: productMedia.id,
+      url: productMedia.url,
+      isCover: productMedia.isCover,
+      approved: productMedia.approved,
+    })
+    .from(productMedia)
+    .where(eq(productMedia.productId, id))
+    .orderBy(desc(productMedia.isCover), asc(productMedia.sortOrder));
+
+  const translations = await db
+    .select({
+      locale: productTranslations.locale,
+      title: productTranslations.title,
+      state: productTranslations.state,
+      updatedAt: productTranslations.updatedAt,
+    })
+    .from(productTranslations)
+    .where(eq(productTranslations.productId, id))
+    .orderBy(asc(productTranslations.locale));
+
+  return {
+    ...row,
+    translation: translation ?? null,
+    options: optionRows.map((option) => ({
+      ...option,
+      prices: priceRows
+        .filter((price) => price.optionId === option.id)
+        .map(({ optionId: _optionId, ...price }) => price),
+    })),
+    media,
+    translations,
+  };
+}
+
+export async function adminDestinations() {
+  const db = getDb();
+  return db
+    .select({ id: destinations.id, name: destinations.name, countryCode: destinations.countryCode })
+    .from(destinations)
+    .where(eq(destinations.status, 'active'))
+    .orderBy(asc(destinations.name));
 }

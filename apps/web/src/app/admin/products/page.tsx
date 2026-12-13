@@ -86,14 +86,24 @@ export default async function AdminProducts() {
                     <td className="px-5 py-4 text-xs text-[var(--muted)]">
                       {relativeDate(item.updatedAt)}
                     </td>
-                    <td className="px-5 py-4 text-end">
-                      <Link
-                        href={`/en/experiences/${item.slug}`}
-                        target="_blank"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[var(--coral)]"
-                      >
-                        Preview <ExternalLink size={13} />
-                      </Link>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center justify-end gap-3">
+                        <Link
+                          href={`/admin/products/${item.id}`}
+                          className="text-xs font-bold text-[var(--deep)]"
+                        >
+                          Edit
+                        </Link>
+                        {item.status === 'published' ? (
+                          <Link
+                            href={`/en/${item.type === 'stay' ? 'stays' : 'experiences'}/${item.slug}`}
+                            target="_blank"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--coral)]"
+                          >
+                            Preview <ExternalLink size={13} />
+                          </Link>
+                        ) : null}
+                      </div>
                     </td>
                   </tr>
                 ))}
