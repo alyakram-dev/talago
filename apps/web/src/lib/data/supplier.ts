@@ -6,6 +6,7 @@ import {
   products,
   productTranslations,
   profiles,
+  reviews,
   suppliers,
 } from '@talago/db';
 import { and, count, desc, eq, gte, sql } from 'drizzle-orm';
@@ -172,4 +173,66 @@ export async function supplierUpcoming(supplierId: string) {
     )
     .orderBy(bookings.serviceDate, bookings.startTime)
     .limit(8);
+}
+
+export type SupplierReviewRow = {
+  id: string;
+  rating: number;
+  title: string | null;
+  body: string | null;
+  authorName: string;
+  locale: string;
+  status: string;
+  supplierReply: string | null;
+  createdAt: Date;
+  bookingReference: string;
+  productTitle: string;
+};
+
+export async function supplierReviews(
+  supplierId: string,
+  limit = 100,
+): Promise<SupplierReviewRow[]> {
+  const db = getDb();
+  return db
+    .select({
+      id: reviews.id,
+      rating: reviews.rating,
+      title: reviews.title,
+      body: reviews.body,
+      authorName: reviews.authorName,
+      locale: reviews.locale,
+      status: reviews.status,
+      supplierReply: reviews.supplierReply,
+      createdAt: reviews.createdAt,
+      bookingReference: bookings.reference,
+      productTitle: bookings.productTitleSnapshot,
+    })
+    .from(reviews)
+    .innerJoin(bookings, eq(bookings.id, reviews.bookingId))
+    .where(eq(reviews.supplierId, supplierId))
+    .orderBy(desc(reviews.createdAt))
+    .limit(limit);
+}
+
+export async function supplierReviewStats(supplierId: string) {
+  const db = getDb();
+  const [row] = await db
+    .select({
+      total: count(reviews.id),
+      pending: sql<number>`count(*) filter (where ${reviews.status} = 'pending')`,
+      published: sql<number>`count(*) filter (where ${reviews.status} = 'published')`,
+      average: sql<
+        number | null
+      >`avg(${reviews.rating}) filter (where ${reviews.status} = 'published')`,
+    })
+    .from(reviews)
+    .where(eq(reviews.supplierId, supplierId));
+
+  return {
+    total: Number(row?.total ?? 0),
+    pending: Number(row?.pending ?? 0),
+    published: Number(row?.published ?? 0),
+    average: row?.average == null ? null : Number(row.average),
+  };
 }

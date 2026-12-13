@@ -470,12 +470,17 @@ export async function countPendingReviews() {
 export type AnalyticsSummary = {
   bookingsByStatus: Array<{ status: string; total: number }>;
   topProducts: Array<{ title: string; bookings: number; revenue: number }>;
+  topDestinations: Array<{ name: string; bookings: number; revenue: number }>;
+  topSuppliers: Array<{ name: string; bookings: number; revenue: number }>;
+  revenueByCurrency: Array<{ currency: string; revenue: number; bookings: number }>;
   monthly: Array<{ month: string; bookings: number; revenue: number }>;
+  paidBookings: number;
   currency: string;
 };
 
 export async function analyticsSummary(): Promise<AnalyticsSummary> {
   const db = getDb();
+  const paid = inArray(bookings.status, ['confirmed', 'fulfilled']);
 
   const byStatus = await db
     .select({ status: bookings.status, total: count(bookings.id) })
@@ -489,9 +494,47 @@ export async function analyticsSummary(): Promise<AnalyticsSummary> {
       revenue: sum(bookings.totalMinor),
     })
     .from(bookings)
+    .where(paid)
     .groupBy(bookings.productTitleSnapshot)
     .orderBy(desc(count(bookings.id)))
     .limit(5);
+
+  const topDestinations = await db
+    .select({
+      name: destinations.name,
+      bookings: count(bookings.id),
+      revenue: sum(bookings.totalMinor),
+    })
+    .from(bookings)
+    .innerJoin(destinations, eq(destinations.id, bookings.destinationId))
+    .where(paid)
+    .groupBy(destinations.name)
+    .orderBy(desc(count(bookings.id)))
+    .limit(5);
+
+  const topSuppliers = await db
+    .select({
+      name: suppliers.name,
+      bookings: count(bookings.id),
+      revenue: sum(bookings.totalMinor),
+    })
+    .from(bookings)
+    .innerJoin(suppliers, eq(suppliers.id, bookings.supplierId))
+    .where(paid)
+    .groupBy(suppliers.name)
+    .orderBy(desc(count(bookings.id)))
+    .limit(5);
+
+  const revenueByCurrency = await db
+    .select({
+      currency: bookings.currency,
+      revenue: sum(bookings.totalMinor),
+      bookings: count(bookings.id),
+    })
+    .from(bookings)
+    .where(paid)
+    .groupBy(bookings.currency)
+    .orderBy(desc(sum(bookings.totalMinor)));
 
   const monthly = await db
     .select({
@@ -500,9 +543,21 @@ export async function analyticsSummary(): Promise<AnalyticsSummary> {
       revenue: sum(bookings.totalMinor),
     })
     .from(bookings)
+    .where(paid)
     .groupBy(sql`date_trunc('month', ${bookings.createdAt})`)
     .orderBy(asc(sql`date_trunc('month', ${bookings.createdAt})`))
     .limit(12);
+
+  const [totals] = await db
+    .select({ bookings: count(bookings.id), revenue: sum(bookings.totalMinor) })
+    .from(bookings)
+    .where(paid);
+
+  const currencies = revenueByCurrency.map((r) => ({
+    currency: r.currency,
+    revenue: Number(r.revenue ?? 0),
+    bookings: Number(r.bookings),
+  }));
 
   return {
     bookingsByStatus: byStatus.map((r) => ({ status: r.status, total: Number(r.total) })),
@@ -511,12 +566,24 @@ export async function analyticsSummary(): Promise<AnalyticsSummary> {
       bookings: Number(r.bookings),
       revenue: Number(r.revenue ?? 0),
     })),
+    topDestinations: topDestinations.map((r) => ({
+      name: r.name,
+      bookings: Number(r.bookings),
+      revenue: Number(r.revenue ?? 0),
+    })),
+    topSuppliers: topSuppliers.map((r) => ({
+      name: r.name,
+      bookings: Number(r.bookings),
+      revenue: Number(r.revenue ?? 0),
+    })),
+    revenueByCurrency: currencies,
     monthly: monthly.map((r) => ({
       month: r.month,
       bookings: Number(r.bookings),
       revenue: Number(r.revenue ?? 0),
     })),
-    currency: 'EUR',
+    paidBookings: Number(totals?.bookings ?? 0),
+    currency: currencies[0]?.currency ?? 'EUR',
   };
 }
 

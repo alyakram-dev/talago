@@ -1,4 +1,11 @@
-import { CalendarCheck2, LayoutDashboard, LogOut, PackageSearch, Store } from 'lucide-react';
+import {
+  CalendarCheck2,
+  LayoutDashboard,
+  LogOut,
+  MessageSquareText,
+  PackageSearch,
+  Store,
+} from 'lucide-react';
 import Link from 'next/link';
 import { logoutAction } from '@/lib/actions/auth';
 import { requireSupplier } from '@/lib/data/supplier';
@@ -29,6 +36,9 @@ export default async function SupplierLayout({
           </SupplierLink>
           <SupplierLink href="/supplier/bookings" icon={<CalendarCheck2 size={17} />}>
             Bookings
+          </SupplierLink>
+          <SupplierLink href="/supplier/reviews" icon={<MessageSquareText size={17} />}>
+            Reviews
           </SupplierLink>
           <div className="my-5 border-t border-white/10" />
           <SupplierLink href="/" icon={<Store size={17} />}>
