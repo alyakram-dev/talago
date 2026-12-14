@@ -11,5 +11,5 @@
     "rootDir": "src",
     "incremental": false
   },
-  "include": ["src/index.ts", "src/client.ts", "src/schema/**/*.ts", "src/seed-data.ts"]
+  "include": ["src/index.ts", "src/client.ts", "src/migrate.ts", "src/seed.ts", "src/schema/**/*.ts", "src/seed-data.ts"]
 }

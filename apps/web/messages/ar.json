@@ -281,5 +281,8 @@
     "error_no_payment": "لا توجد دفعة محصّلة لهذا الحجز.",
     "error_not_found": "لم نجد هذا الحجز.",
     "error_generic": "حدث خطأ ما. حاول مرة أخرى."
+  },
+  "Destinations": {
+    "experiencesCount": "{count} تجربة"
   }
 }

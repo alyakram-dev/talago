@@ -149,5 +149,8 @@
     "error_no_payment": "Не найден оплаченный платёж по брони.",
     "error_not_found": "Бронь не найдена.",
     "error_generic": "Что-то пошло не так. Попробуйте снова."
+  },
+  "Destinations": {
+    "experiencesCount": "{count} впечатлений"
   }
 }

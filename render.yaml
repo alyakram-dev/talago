@@ -1,0 +1,55 @@
+# Render blueprint — TALAGO marketplace
+# Deploy: push the repo to GitHub/GitLab, then in Render choose
+# "New → Blueprint" and point it at this file.
+#
+# Notes:
+# - DATABASE_URL is injected from the managed Postgres below.
+# - SEED_ON_START runs the idempotent demo seed on every boot (safe, but set
+#   it to false once you start adding real inventory).
+# - Set NEXT_PUBLIC_SITE_URL to the public URL Render assigns after the first
+#   deploy (e.g. https://talago.onrender.com).
+
+services:
+  - type: web
+    name: talago
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    startCommand: node scripts/render-start.mjs
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: talago-db
+          property: connectionString
+      - key: APP_SECRET
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SEED_ON_START
+        value: "true"
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: EMAIL_FROM
+        value: TALAGO <bookings@talago.travel>
+      # Optional, add from the Render dashboard when ready:
+      # - key: RESEND_API_KEY
+      #   sync: false
+      # - key: TWILIO_ACCOUNT_SID
+      #   sync: false
+      # - key: TWILIO_AUTH_TOKEN
+      #   sync: false
+
+databases:
+  - name: talago-db
+    plan: free
+    region: frankfurt
+    databaseName: talago
+    user: talago

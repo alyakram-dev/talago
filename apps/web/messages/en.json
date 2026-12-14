@@ -183,7 +183,8 @@
     "empty": "New experiences are on the way.",
     "egypt": "Egypt",
     "turkey": "Türkiye",
-    "uae": "United Arab Emirates"
+    "uae": "United Arab Emirates",
+    "experiencesCount": "{count} experiences"
   },
   "Explore": {
     "searchPlaceholder": "Search experiences, places, or activities",

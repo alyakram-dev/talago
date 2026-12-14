@@ -248,5 +248,8 @@
     "error_no_payment": "Für diese Buchung wurde keine erfasste Zahlung gefunden.",
     "error_not_found": "Buchung nicht gefunden.",
     "error_generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+  },
+  "Destinations": {
+    "experiencesCount": "{count} Erlebnisse"
   }
 }
