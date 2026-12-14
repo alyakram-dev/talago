@@ -1,5 +1,7 @@
 # TALAGO
 
+TALAGO | Explore World – Global Travel Platform
+
 Global travel marketplace for experiences and stays. Built and operated by TALAGO
 Tours & Activities (Hurghada, Egypt), starting with the Red Sea and expanding to
 Türkiye and the UAE.
