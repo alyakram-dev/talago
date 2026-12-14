@@ -17,6 +17,11 @@
     "time": "Heure",
     "spotsLeft": "restant(s)",
     "total": "Total",
-    "freeCancelWidget": "Annulation gratuite jusqu’à {hours} h avant"
+    "freeCancelWidget": "Annulation gratuite jusqu’à {hours} h avant",
+    "notBookableTitle": "La réservation en ligne n’est pas encore disponible",
+    "notBookableText": "Contactez-nous et nous vous aiderons à organiser cette expérience manuellement."
+  },
+  "Explore": {
+    "subtitle": "Des expériences soigneusement sélectionnées en mer Rouge, avec des hôtes locaux qui connaissent chaque recoin."
   }
 }

@@ -17,6 +17,11 @@
     "time": "Ora",
     "spotsLeft": "locuri",
     "total": "Total",
-    "freeCancelWidget": "Anulare gratuită cu până la {hours} ore înainte"
+    "freeCancelWidget": "Anulare gratuită cu până la {hours} ore înainte",
+    "notBookableTitle": "Rezervarea online nu este încă disponibilă",
+    "notBookableText": "Contactează-ne și te ajutăm să organizezi manual această experiență."
+  },
+  "Explore": {
+    "subtitle": "Experiențe alese cu grijă la Marea Roșie, de la gazde locale care cunosc fiecare colț."
   }
 }

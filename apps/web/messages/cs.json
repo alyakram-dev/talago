@@ -17,6 +17,11 @@
     "time": "Čas",
     "spotsLeft": "volných",
     "total": "Celkem",
-    "freeCancelWidget": "Bezplatné zrušení až {hours} h předem"
+    "freeCancelWidget": "Bezplatné zrušení až {hours} h předem",
+    "notBookableTitle": "Online rezervace zatím není dostupná",
+    "notBookableText": "Kontaktujte nás a pomůžeme vám tento zážitek zařídit ručně."
+  },
+  "Explore": {
+    "subtitle": "Pečlivě vybrané zážitky u Rudého moře od místních hostitelů, kteří znají každý kout."
   }
 }

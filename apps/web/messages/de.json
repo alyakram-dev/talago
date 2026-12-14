@@ -72,7 +72,9 @@
     "time": "Uhrzeit",
     "spotsLeft": "frei",
     "total": "Gesamt",
-    "freeCancelWidget": "Kostenlose Stornierung bis {hours} Std. vorher"
+    "freeCancelWidget": "Kostenlose Stornierung bis {hours} Std. vorher",
+    "notBookableTitle": "Online-Buchung ist noch nicht verfügbar",
+    "notBookableText": "Kontaktieren Sie uns, wir helfen Ihnen, dieses Erlebnis manuell zu arrangieren."
   },
   "Footer": {
     "tagline": "Reisen, persönlich gemacht.",
@@ -267,5 +269,8 @@
     "experiencesCount": "{count} Erlebnisse",
     "staysCount": "{count} Unterkünfte",
     "staysEyebrow": "Bleiben Sie etwas länger"
+  },
+  "Explore": {
+    "subtitle": "Handverlesene Erlebnisse am Roten Meer – mit lokalen Gastgebern, die jeden besonderen Ort kennen."
   }
 }

@@ -190,8 +190,12 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
               }}
             />
           ) : (
-            <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-7 text-sm text-[var(--muted)]">
-              This experience is not bookable online yet. Contact us on WhatsApp to arrange it.
+            <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-5 text-sm text-[var(--muted)] shadow-soft sm:p-7 lg:sticky lg:top-8">
+              <h2 className="text-base font-bold text-[var(--ink)]">{t('notBookableTitle')}</h2>
+              <p className="mt-2 leading-6">{t('notBookableText')}</p>
+              <Link href="/experiences" className="btn btn-outline mt-5 w-full sm:w-auto">
+                {t('backToAll')}
+              </Link>
             </aside>
           )}
         </div>

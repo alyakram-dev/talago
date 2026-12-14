@@ -61,7 +61,7 @@ export default async function ExperiencesPage({
           <p className="eyebrow">Hurghada · Sharm El Sheikh · Marsa Alam</p>
           <h1 className="display mt-4 text-[clamp(2rem,6vw,3.2rem)] leading-[1.05]">{t('title')}</h1>
           <p className="mt-4 max-w-xl text-[15px] leading-7 text-[var(--muted)] sm:text-base">
-            Handpicked ways to see the Red Sea, from local hosts who know every hidden corner.
+            {t('subtitle')}
           </p>
         </div>
       </section>

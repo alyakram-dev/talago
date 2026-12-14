@@ -17,6 +17,11 @@
     "time": "Godzina",
     "spotsLeft": "wolnych",
     "total": "Razem",
-    "freeCancelWidget": "Bezpłatna anulacja do {hours} godz. przed"
+    "freeCancelWidget": "Bezpłatna anulacja do {hours} godz. przed",
+    "notBookableTitle": "Rezerwacja online nie jest jeszcze dostępna",
+    "notBookableText": "Skontaktuj się z nami, a pomożemy zorganizować to przeżycie ręcznie."
+  },
+  "Explore": {
+    "subtitle": "Starannie wybrane doświadczenia nad Morzem Czerwonym od lokalnych gospodarzy, którzy znają każdy zakątek."
   }
 }

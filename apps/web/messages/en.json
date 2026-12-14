@@ -73,7 +73,9 @@
     "time": "Time",
     "spotsLeft": "left",
     "total": "Total",
-    "freeCancelWidget": "Free cancellation up to {hours}h before"
+    "freeCancelWidget": "Free cancellation up to {hours}h before",
+    "notBookableTitle": "Online booking is not available yet",
+    "notBookableText": "Contact us and we’ll help you arrange this experience manually."
   },
   "Footer": {
     "tagline": "Travel, made personal.",
@@ -219,7 +221,8 @@
     "results": "{count} experiences",
     "noResults": "No experiences match these filters yet.",
     "noResultsHint": "Try a different destination or clear the filters.",
-    "title": "Things to do"
+    "title": "Things to do",
+    "subtitle": "Handpicked ways to see the Red Sea, from local hosts who know every hidden corner."
   },
   "Reviews": {
     "title": "Traveller reviews",
