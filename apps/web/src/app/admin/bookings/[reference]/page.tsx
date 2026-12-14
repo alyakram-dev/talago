@@ -116,6 +116,16 @@ export default async function AdminBookingDetail({
               <h2 className="font-bold">Money</h2>
             </div>
             <dl className="grid gap-4 px-5 py-4 text-sm sm:grid-cols-3">
+              {booking.discountMinor > 0 ? (
+                <div>
+                  <dt className="text-xs text-[var(--muted)]">
+                    Discount{booking.couponCode ? ` · ${booking.couponCode}` : ''}
+                  </dt>
+                  <dd className="mt-1 font-bold text-emerald-700">
+                    −{formatMoney(booking.discountMinor, booking.currency)}
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt className="text-xs text-[var(--muted)]">Commission</dt>
                 <dd className="mt-1 font-bold">

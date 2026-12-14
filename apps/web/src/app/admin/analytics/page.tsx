@@ -1,11 +1,25 @@
-import { BarChart3, MapPin, Store, TrendingUp, Wallet } from 'lucide-react';
+import { BadgePercent, BarChart3, MapPin, Store, TrendingUp, Wallet } from 'lucide-react';
+import Link from 'next/link';
 import { analyticsSummary } from '@/lib/data/admin';
 import { AdminBar, EmptyState, formatMoney, StatCard } from '../_ui';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminAnalytics() {
-  const summary = await analyticsSummary();
+const RANGES = [
+  { value: '7', label: '7 days' },
+  { value: '30', label: '30 days' },
+  { value: '90', label: '90 days' },
+  { value: 'all', label: 'All time' },
+];
+
+export default async function AdminAnalytics({
+  searchParams,
+}: {
+  searchParams: Promise<{ range?: string }>;
+}) {
+  const { range } = await searchParams;
+  const rangeValue = range === '7' || range === '30' || range === '90' ? range : 'all';
+  const summary = await analyticsSummary(rangeValue === 'all' ? 0 : Number(rangeValue));
   const totalBookings = summary.bookingsByStatus.reduce((s, r) => s + r.total, 0);
   const cancelled = summary.bookingsByStatus.find((r) => r.status === 'cancelled')?.total ?? 0;
   const primary = summary.revenueByCurrency[0];
@@ -21,6 +35,25 @@ export default async function AdminAnalytics() {
         subtitle="Revenue, demand and conversion across the marketplace."
       />
       <div className="space-y-8 p-6 lg:p-10">
+        <div className="flex flex-wrap items-center gap-2">
+          {RANGES.map((item) => (
+            <Link
+              key={item.value}
+              href={`/admin/analytics?range=${item.value}`}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                rangeValue === item.value
+                  ? 'bg-[var(--deep)] text-white'
+                  : 'border border-[var(--line)] bg-white text-[var(--muted)] hover:border-[var(--deep)]'
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <span className="ms-auto text-xs text-[var(--muted)]">
+            {rangeValue === 'all' ? 'All time' : `Last ${rangeValue} days`}
+          </span>
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Bookings" value={String(totalBookings)} icon={BarChart3} />
           <StatCard
@@ -41,6 +74,14 @@ export default async function AdminAnalytics() {
             hint={`${cancelled} cancelled`}
             icon={TrendingUp}
           />
+          <StatCard
+            label="Discounts given"
+            value={
+              summary.discountGiven > 0 ? formatMoney(summary.discountGiven, summary.currency) : '—'
+            }
+            hint={`${summary.topCoupons.reduce((sum, row) => sum + row.redemptions, 0)} redemptions`}
+            icon={BadgePercent}
+          />
         </div>
 
         {summary.revenueByCurrency.length > 1 ? (
@@ -54,6 +95,27 @@ export default async function AdminAnalytics() {
               </span>
             ))}
           </div>
+        ) : null}
+
+        {summary.topCoupons.length > 0 ? (
+          <section className="rounded-2xl border border-[var(--line)] bg-white p-6">
+            <h2 className="flex items-center gap-2 font-bold">
+              <BadgePercent size={16} /> Discount codes
+            </h2>
+            <div className="mt-5 space-y-3">
+              {summary.topCoupons.map((row) => (
+                <div key={row.code} className="flex items-center justify-between text-sm">
+                  <span className="font-mono font-bold">{row.code}</span>
+                  <span className="text-xs text-[var(--muted)]">
+                    {row.redemptions} used ·{' '}
+                    <b className="text-[var(--ink)]">
+                      {formatMoney(row.discount, summary.currency)}
+                    </b>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
         ) : null}
 
         {totalBookings === 0 ? (

@@ -4,6 +4,8 @@ import {
   aiUsage,
   bookings,
   checkoutGroups,
+  couponRedemptions,
+  coupons,
   destinations,
   getDb,
   ledgerEntries,
@@ -235,6 +237,8 @@ export async function getAdminBookingDetail(reference: string) {
       startTime: bookings.startTime,
       participants: bookings.participants,
       totalMinor: bookings.totalMinor,
+      discountMinor: bookings.discountMinor,
+      couponCode: bookings.couponCode,
       commissionMinor: bookings.commissionMinor,
       supplierAmountMinor: bookings.supplierAmountMinor,
       currency: bookings.currency,
@@ -522,17 +526,24 @@ export type AnalyticsSummary = {
   topSuppliers: Array<{ name: string; bookings: number; revenue: number }>;
   revenueByCurrency: Array<{ currency: string; revenue: number; bookings: number }>;
   monthly: Array<{ month: string; bookings: number; revenue: number }>;
+  topCoupons: Array<{ code: string; redemptions: number; discount: number }>;
+  discountGiven: number;
+  rangeDays: number;
   paidBookings: number;
   currency: string;
 };
 
-export async function analyticsSummary(): Promise<AnalyticsSummary> {
+export async function analyticsSummary(rangeDays = 0): Promise<AnalyticsSummary> {
   const db = getDb();
-  const paid = inArray(bookings.status, ['confirmed', 'fulfilled']);
+  const since = rangeDays > 0 ? new Date(Date.now() - rangeDays * 24 * 60 * 60 * 1000) : null;
+  const paid = since
+    ? and(inArray(bookings.status, ['confirmed', 'fulfilled']), gte(bookings.createdAt, since))
+    : inArray(bookings.status, ['confirmed', 'fulfilled']);
 
   const byStatus = await db
     .select({ status: bookings.status, total: count(bookings.id) })
     .from(bookings)
+    .where(since ? gte(bookings.createdAt, since) : undefined)
     .groupBy(bookings.status);
 
   const topProducts = await db
@@ -601,6 +612,24 @@ export async function analyticsSummary(): Promise<AnalyticsSummary> {
     .from(bookings)
     .where(paid);
 
+  const couponRows = await db
+    .select({
+      code: coupons.code,
+      redemptions: count(couponRedemptions.id),
+      discount: sum(couponRedemptions.amountMinor),
+    })
+    .from(couponRedemptions)
+    .innerJoin(coupons, eq(coupons.id, couponRedemptions.couponId))
+    .where(since ? gte(couponRedemptions.createdAt, since) : undefined)
+    .groupBy(coupons.code)
+    .orderBy(desc(count(couponRedemptions.id)))
+    .limit(5);
+
+  const [discountTotals] = await db
+    .select({ discount: sum(couponRedemptions.amountMinor) })
+    .from(couponRedemptions)
+    .where(since ? gte(couponRedemptions.createdAt, since) : undefined);
+
   const currencies = revenueByCurrency.map((r) => ({
     currency: r.currency,
     revenue: Number(r.revenue ?? 0),
@@ -630,6 +659,13 @@ export async function analyticsSummary(): Promise<AnalyticsSummary> {
       bookings: Number(r.bookings),
       revenue: Number(r.revenue ?? 0),
     })),
+    topCoupons: couponRows.map((r) => ({
+      code: r.code,
+      redemptions: Number(r.redemptions),
+      discount: Number(r.discount ?? 0),
+    })),
+    discountGiven: Number(discountTotals?.discount ?? 0),
+    rangeDays,
     paidBookings: Number(totals?.bookings ?? 0),
     currency: currencies[0]?.currency ?? 'EUR',
   };
