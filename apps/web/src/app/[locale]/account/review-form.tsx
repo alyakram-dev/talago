@@ -35,17 +35,17 @@ export function ReviewForm({
         : 'error_generic';
 
   return (
-    <form action={action} className="mt-4 rounded-2xl border border-[var(--line)] bg-[#fbfcfb] p-4">
+    <form action={action} className="mt-4 rounded-2xl border border-[var(--line)] bg-[#fbfcfb] p-4 sm:p-5">
       <input type="hidden" name="bookingId" value={bookingId} />
       <input type="hidden" name="locale" value={locale} />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <span className="text-sm font-bold">{t('rating')}</span>
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {[1, 2, 3, 4, 5].map((value) => (
             <label
               key={value}
-              className="flex cursor-pointer items-center gap-1 rounded-full border border-[var(--line)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--muted)] transition has-[:checked]:border-[var(--coral)] has-[:checked]:bg-[var(--coral)] has-[:checked]:text-white"
+              className="flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-3 py-2 text-xs font-semibold text-[var(--muted)] transition has-[:checked]:border-[var(--coral)] has-[:checked]:bg-[var(--coral)] has-[:checked]:text-white"
             >
               <input
                 type="radio"
@@ -67,7 +67,7 @@ export function ReviewForm({
         name="title"
         maxLength={120}
         placeholder={t('reviewTitle')}
-        className="mt-3 w-full rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm outline-none focus:border-[var(--deep)]"
+        className="mt-4 min-h-[48px] w-full rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm outline-none focus:border-[var(--deep)]"
       />
       <textarea
         name="body"
@@ -76,15 +76,15 @@ export function ReviewForm({
         maxLength={4000}
         rows={3}
         placeholder={t('body')}
-        className="mt-2 w-full rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm outline-none focus:border-[var(--deep)]"
+        className="mt-2 w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none focus:border-[var(--deep)]"
       />
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-[var(--muted)]">{t('formHint')}</p>
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs leading-5 text-[var(--muted)]">{t('formHint')}</p>
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-[var(--deep)] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-60"
+          className="btn btn-dark w-full disabled:opacity-60 sm:w-auto"
         >
           {pending ? t('submitting') : t('submit')}
         </button>

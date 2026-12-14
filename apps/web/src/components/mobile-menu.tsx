@@ -1,7 +1,7 @@
 'use client';
 
 import { Globe2, Menu, UserRound, X } from 'lucide-react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
@@ -36,6 +36,7 @@ export function MobileMenu({
   const [open, setOpen] = useState(false);
   const locale = useLocale();
   const pathname = usePathname();
+  const t = useTranslations('Navigation');
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -107,7 +108,7 @@ export function MobileMenu({
 
             <div className="mt-8 border-t border-[var(--line)] pt-6">
               <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[var(--muted)]">
-                <Globe2 size={14} /> Language
+                <Globe2 size={14} /> {t('language')}
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {routing.locales.map((code) => (

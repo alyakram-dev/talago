@@ -71,7 +71,7 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
           {pending && booking.paymentRedirectUrl ? (
             <a
               href={booking.paymentRedirectUrl}
-              className="mt-7 inline-flex rounded-full bg-[var(--coral)] px-6 py-3 text-sm font-bold text-white"
+              className="btn btn-primary mt-7 w-full sm:w-auto"
             >
               {t('completePayment')}
             </a>

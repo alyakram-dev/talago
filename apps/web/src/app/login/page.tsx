@@ -47,21 +47,22 @@ export default async function LoginPage({
           </p>
         </div>
       </section>
-      <section className="flex items-center justify-center px-5 py-14">
+      <section className="flex items-center justify-center px-5 py-10 sm:py-14">
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
-            <div className="display text-3xl font-bold tracking-[-.08em]">
+            <div className="display text-3xl font-bold tracking-[-.08em] text-[var(--deep)]">
               TALAGO<span className="text-[var(--coral)]">.</span>
             </div>
+            <p className="mt-1 text-xs uppercase tracking-[.2em] text-[var(--muted)]">Tours &amp; Activities</p>
           </div>
-          <h2 className="text-2xl font-bold">Welcome back</h2>
-          <p className="mt-2 mb-8 text-sm text-[var(--muted)]">
+          <h2 className="text-2xl font-bold text-[var(--deep)] sm:text-[1.7rem]">Welcome back</h2>
+          <p className="mt-2 mb-8 text-sm leading-6 text-[var(--muted)]">
             Sign in to the admin &amp; supplier workspace.
           </p>
           <LoginForm next={next} />
           <a
             href="/en"
-            className="mt-8 block text-center text-sm text-[var(--muted)] hover:underline"
+            className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center text-center text-sm font-medium text-[var(--muted)] hover:text-[var(--deep)]"
           >
             ← Back to the storefront
           </a>

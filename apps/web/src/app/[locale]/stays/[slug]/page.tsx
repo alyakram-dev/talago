@@ -151,7 +151,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
               <p className="mt-4 text-sm leading-6 text-[var(--muted)]">{t('enquiryText')}</p>
               <a
                 href="mailto:support@example.com"
-                className="mt-6 block rounded-xl bg-[var(--coral)] py-4 text-center font-bold text-white transition hover:bg-[#d85e40]"
+                className="btn btn-primary btn-lg mt-6 w-full"
               >
                 {t('enquire')}
               </a>

@@ -118,7 +118,8 @@
     "madeIn": "Зарегистрировано в Египте"
   },
   "Navigation": {
-    "skipToContent": "Перейти к содержимому"
+    "skipToContent": "Перейти к содержимому",
+    "language": "Язык"
   },
   "Booking": {
     "discount": "Скидка"

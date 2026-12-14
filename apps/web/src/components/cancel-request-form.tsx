@@ -44,7 +44,7 @@ export function CancelRequestForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] px-4 py-2 text-sm font-semibold text-[var(--deep)] transition hover:border-[var(--deep)]"
+        className="btn btn-outline mt-6 w-full sm:w-auto"
       >
         <Undo2 size={15} /> {t('open')}
       </button>
@@ -87,14 +87,14 @@ export function CancelRequestForm({
       {errorText ? (
         <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{errorText}</p>
       ) : null}
-      <div className="mt-3 flex items-center gap-3">
-        <button type="submit" disabled={pending} className="btn btn-dark disabled:opacity-60">
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button type="submit" disabled={pending} className="btn btn-dark w-full disabled:opacity-60 sm:w-auto">
           {pending ? t('submitting') : t('submit')}
         </button>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-xs font-semibold text-[var(--muted)]"
+          className="inline-flex min-h-[44px] items-center justify-center text-sm font-semibold text-[var(--muted)] hover:text-[var(--deep)]"
         >
           {t('cancel')}
         </button>

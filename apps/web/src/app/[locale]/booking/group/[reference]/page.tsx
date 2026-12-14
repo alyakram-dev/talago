@@ -68,7 +68,7 @@ export default async function GroupBookingPage({
           {pending && group.paymentRedirectUrl ? (
             <a
               href={group.paymentRedirectUrl}
-              className="mt-7 inline-flex rounded-full bg-[var(--coral)] px-6 py-3 text-sm font-bold text-white"
+              className="btn btn-primary mt-7 w-full sm:w-auto"
             >
               {t('completePayment')}
             </a>

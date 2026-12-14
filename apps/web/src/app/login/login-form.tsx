@@ -36,10 +36,10 @@ export function LoginForm({ next }: { next?: string }) {
       {state.error ? (
         <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{state.error}</p>
       ) : null}
-      <button type="submit" disabled={pending} className="btn btn-dark w-full disabled:opacity-60">
+      <button type="submit" disabled={pending} className="btn btn-dark btn-lg w-full disabled:opacity-60">
         {pending ? 'Signing in…' : 'Sign in'}
       </button>
-      <p className="pt-2 text-center text-xs text-[var(--muted)]">
+      <p className="rounded-xl bg-[#f7f8f8] px-4 py-3 text-center text-xs leading-5 text-[var(--muted)]">
         Demo · admin@talago.local / admin · supplier@talago.local / supplier
       </p>
     </form>

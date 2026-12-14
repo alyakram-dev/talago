@@ -42,23 +42,23 @@ export function ReviewList({
       {reviews.map((review) => (
         <article
           key={review.id}
-          className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-[0_8px_30px_rgba(18,36,51,.04)]"
+          className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-[0_8px_30px_rgba(18,36,51,.04)] sm:p-6"
         >
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sand)] text-xs font-bold text-[var(--deep)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--sand)] text-xs font-bold text-[var(--deep)]">
                 {initials(review.authorName)}
               </span>
-              <div>
+              <div className="min-w-0">
                 <div className="text-sm font-bold">{review.authorName}</div>
-                <div className="text-xs text-[var(--muted)]">
+                <div className="text-xs leading-5 text-[var(--muted)]">
                   {[review.authorCountry, formatDate(review.createdAt, locale)]
                     .filter(Boolean)
                     .join(' · ')}
                 </div>
               </div>
             </div>
-            <div role="img" className="flex gap-0.5" aria-label={`${review.rating} / 5`}>
+            <div role="img" className="flex gap-0.5 self-start" aria-label={`${review.rating} / 5`}>
               {[1, 2, 3, 4, 5].map((value) => (
                 <Star
                   key={value}
