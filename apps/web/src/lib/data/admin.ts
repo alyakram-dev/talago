@@ -3,6 +3,7 @@ import {
   aiProviders,
   aiUsage,
   bookings,
+  checkoutGroups,
   destinations,
   getDb,
   ledgerEntries,
@@ -18,7 +19,7 @@ import {
   settings,
   suppliers,
 } from '@talago/db';
-import { and, asc, count, desc, eq, gte, inArray, sql, sum } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gte, inArray, or, sql, sum } from 'drizzle-orm';
 
 export type SupplierRow = {
   id: string;
@@ -211,10 +212,15 @@ export async function getAdminBookingDetail(reference: string) {
       supplierName: suppliers.name,
       destinationName: destinations.name,
       supplierId: bookings.supplierId,
+      checkoutGroupId: bookings.checkoutGroupId,
+      checkoutGroupReference: checkoutGroups.reference,
+      serviceEndDate: bookings.serviceEndDate,
+      nights: bookings.nights,
     })
     .from(bookings)
     .innerJoin(suppliers, eq(suppliers.id, bookings.supplierId))
     .innerJoin(destinations, eq(destinations.id, bookings.destinationId))
+    .leftJoin(checkoutGroups, eq(checkoutGroups.id, bookings.checkoutGroupId))
     .where(eq(bookings.reference, reference))
     .limit(1);
   if (!booking) return null;
@@ -232,7 +238,14 @@ export async function getAdminBookingDetail(reference: string) {
         capturedAt: payments.capturedAt,
       })
       .from(payments)
-      .where(eq(payments.bookingId, booking.id))
+      .where(
+        booking.checkoutGroupId
+          ? or(
+              eq(payments.bookingId, booking.id),
+              eq(payments.checkoutGroupId, booking.checkoutGroupId),
+            )
+          : eq(payments.bookingId, booking.id),
+      )
       .orderBy(desc(payments.createdAt)),
     db
       .select({

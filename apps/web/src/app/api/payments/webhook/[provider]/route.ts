@@ -1,7 +1,8 @@
-import { bookings, getDb, payments, webhookEvents } from '@talago/db';
+import { bookings, checkoutGroups, getDb, payments, webhookEvents } from '@talago/db';
 import type { PaymentProviderName } from '@talago/payments';
 import { eq } from 'drizzle-orm';
 import { confirmBooking } from '@/lib/data/booking';
+import { cancelCheckoutGroup, confirmCheckoutGroup } from '@/lib/data/cart';
 import { getPaymentProviderByName } from '@/lib/payments';
 
 const VALID: PaymentProviderName[] = ['tap', 'paymob', 'mock'];
@@ -60,7 +61,11 @@ export async function POST(request: Request, context: { params: Promise<{ provid
   try {
     if (event.providerRef) {
       const [payment] = await db
-        .select({ id: payments.id, bookingId: payments.bookingId })
+        .select({
+          id: payments.id,
+          bookingId: payments.bookingId,
+          checkoutGroupId: payments.checkoutGroupId,
+        })
         .from(payments)
         .where(eq(payments.providerRef, event.providerRef))
         .limit(1);
@@ -71,26 +76,40 @@ export async function POST(request: Request, context: { params: Promise<{ provid
             .update(payments)
             .set({ status: 'captured', capturedAt: new Date(), updatedAt: new Date() })
             .where(eq(payments.id, payment.id));
-          await confirmBooking(payment.bookingId, payment.id);
+          if (payment.checkoutGroupId) {
+            await confirmCheckoutGroup(payment.checkoutGroupId, payment.id);
+          } else if (payment.bookingId) {
+            await confirmBooking(payment.bookingId, payment.id);
+          }
         } else if (event.status === 'failed') {
           await db
             .update(payments)
             .set({ status: 'failed', updatedAt: new Date() })
             .where(eq(payments.id, payment.id));
+          if (payment.checkoutGroupId) {
+            await db
+              .update(checkoutGroups)
+              .set({ status: 'failed', updatedAt: new Date() })
+              .where(eq(checkoutGroups.id, payment.checkoutGroupId));
+          }
         } else if (event.status === 'refunded') {
           await db
             .update(payments)
             .set({ status: 'refunded', updatedAt: new Date() })
             .where(eq(payments.id, payment.id));
-          await db
-            .update(bookings)
-            .set({
-              status: 'cancelled_by_supplier',
-              cancelledAt: new Date(),
-              cancellationReason: 'refunded via gateway',
-              updatedAt: new Date(),
-            })
-            .where(eq(bookings.id, payment.bookingId));
+          if (payment.checkoutGroupId) {
+            await cancelCheckoutGroup(payment.checkoutGroupId, 'refunded via gateway');
+          } else if (payment.bookingId) {
+            await db
+              .update(bookings)
+              .set({
+                status: 'cancelled_by_supplier',
+                cancelledAt: new Date(),
+                cancellationReason: 'refunded via gateway',
+                updatedAt: new Date(),
+              })
+              .where(eq(bookings.id, payment.bookingId));
+          }
         }
       }
     }

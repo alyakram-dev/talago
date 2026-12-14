@@ -2,6 +2,7 @@ import { Menu, UserRound } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getSession } from '@/lib/auth';
+import { CartBadge } from './cart-badge';
 import { LocaleSwitcher } from './locale-switcher';
 
 export async function SiteHeader() {
@@ -58,6 +59,7 @@ export async function SimpleHeader() {
           <Link href="/destinations" className="hidden sm:inline">
             {t('destinations')}
           </Link>
+          <CartBadge />
           <LocaleSwitcher tone="dark" />
           <Link
             href={session ? '/account' : '/login'}

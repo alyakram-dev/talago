@@ -43,6 +43,14 @@ export const bookingStatusEnum = pgEnum('booking_status', [
   'no_show',
 ]);
 
+export const checkoutStatusEnum = pgEnum('checkout_status', [
+  'pending',
+  'requires_action',
+  'paid',
+  'failed',
+  'cancelled',
+]);
+
 export const paymentStatusEnum = pgEnum('payment_status', [
   'created',
   'requires_action',

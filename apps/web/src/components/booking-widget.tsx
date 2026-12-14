@@ -1,8 +1,10 @@
 'use client';
 
-import { CalendarDays, Check, Minus, Plus, ShieldCheck, Users } from 'lucide-react';
+import { CalendarDays, Check, Minus, Plus, ShieldCheck, ShoppingBag, Users } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
+import { addToCart } from '@/lib/cart';
 import { formatMoney } from '@/lib/format';
 
 export type WidgetOption = {
@@ -24,6 +26,9 @@ export type WidgetSlot = {
 
 export function BookingWidget({
   productSlug,
+  productTitle,
+  destinationName,
+  image,
   locale,
   options,
   slots,
@@ -33,6 +38,9 @@ export function BookingWidget({
   labels,
 }: {
   productSlug: string;
+  productTitle: string;
+  destinationName: string;
+  image: string | null;
   locale: string;
   options: WidgetOption[];
   slots: WidgetSlot[];
@@ -49,6 +57,8 @@ export function BookingWidget({
   };
 }) {
   const router = useRouter();
+  const tCart = useTranslations('Cart');
+  const [added, setAdded] = useState(false);
   const [optionId, setOptionId] = useState(options[0]?.id ?? '');
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
@@ -90,6 +100,32 @@ export function BookingWidget({
   }
 
   const isAvailable = Boolean(currentSlot) && remaining >= totalGuests && totalGuests > 0;
+
+  function addCurrentToCart() {
+    if (!currentSlot || !option) return;
+    addToCart({
+      type: 'experience',
+      productSlug,
+      optionId: option.id,
+      slotId: currentSlot.id,
+      date: currentSlot.date,
+      checkIn: null,
+      checkOut: null,
+      startTime: currentSlot.startTime,
+      adults,
+      children,
+      title: productTitle,
+      optionName: option.name,
+      destinationName,
+      image,
+      unitMinor: option.adultMinor,
+      childMinor: option.childMinor,
+      per: 'person',
+      currency,
+    });
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 2500);
+  }
 
   function continueToCheckout() {
     if (!currentSlot || !option) return;
@@ -214,6 +250,15 @@ export function BookingWidget({
         className="mt-4 w-full rounded-xl bg-[var(--coral)] py-4 font-bold text-white transition hover:bg-[#d85e40] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isAvailable ? labels.book : labels.soldOut}
+      </button>
+      <button
+        type="button"
+        onClick={addCurrentToCart}
+        disabled={!isAvailable}
+        className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--deep)] py-3.5 text-sm font-bold text-[var(--deep)] transition hover:bg-[#f2f7f6] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <ShoppingBag size={16} />
+        {added ? tCart('added') : tCart('addToCart')}
       </button>
       <div className="mt-5 space-y-3 text-sm text-[var(--muted)]">
         {instantConfirmation ? (

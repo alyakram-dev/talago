@@ -23,6 +23,7 @@ import { alias } from 'drizzle-orm/pg-core';
 import { loadPaymentProvider } from '@/lib/payments';
 
 export type CheckoutQuote = {
+  type: 'experience' | 'stay' | 'transfer';
   productId: string;
   optionId: string;
   slotId: string;
@@ -78,6 +79,7 @@ export async function getCheckoutQuote(input: {
 
   const [row] = await db
     .select({
+      type: products.type,
       productId: products.id,
       productSlug: products.slug,
       productTitle: sql<string>`coalesce(${pt.title}, ${pte.title}, ${products.slug})`,
@@ -183,6 +185,7 @@ export async function getCheckoutQuote(input: {
   return {
     ok: true,
     quote: {
+      type: row.type,
       productId: row.productId,
       optionId: option.id,
       slotId: slot.id,

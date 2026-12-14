@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ReviewList } from '@/components/review-list';
 import { SimpleHeader } from '@/components/site-header';
+import { StayBookingPanel } from '@/components/stay-booking-panel';
 import { Link } from '@/i18n/navigation';
 import { getExperienceDetail } from '@/lib/data/catalog';
 import { listPublishedReviews } from '@/lib/data/reviews';
@@ -43,6 +44,20 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
   const from = prices.length
     ? prices.reduce((min, p) => (p.amountMinor < min.amountMinor ? p : min), prices[0]!)
     : null;
+  const bookable = stay.options
+    .map((option) => {
+      const adult = option.prices.find((p) => p.audience === 'adult') ?? option.prices[0];
+      return adult
+        ? {
+            id: option.id,
+            name: option.name,
+            adultMinor: adult.amountMinor,
+            currency: adult.currency,
+          }
+        : null;
+    })
+    .find((option): option is NonNullable<typeof option> => option !== null);
+  const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
 
   return (
     <main>
@@ -96,23 +111,37 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
             ) : null}
           </div>
 
-          <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-7 shadow-soft lg:sticky lg:top-8">
-            <div className="text-sm text-[var(--muted)]">{t('from')}</div>
-            <div className="mt-1 text-3xl font-bold">
-              {from ? formatMoney(from.amountMinor, from.currency, locale) : '—'}{' '}
-              <span className="text-sm font-normal text-[var(--muted)]">/ {t('night')}</span>
-            </div>
-            <p className="mt-4 text-sm leading-6 text-[var(--muted)]">{t('enquiryText')}</p>
-            <a
-              href="mailto:support@example.com"
-              className="mt-6 block rounded-xl bg-[var(--coral)] py-4 text-center font-bold text-white transition hover:bg-[#d85e40]"
-            >
-              {t('enquire')}
-            </a>
-            <p className="mt-4 text-center text-xs leading-5 text-[var(--muted)]">
-              {t('cancelNote', { hours: stay.freeCancellationHours })}
-            </p>
-          </aside>
+          {bookable ? (
+            <StayBookingPanel
+              productSlug={stay.slug}
+              productTitle={stay.title}
+              destinationName={stay.destinationName}
+              image={stay.image}
+              locale={locale}
+              option={bookable}
+              maxParticipants={stay.maxParticipants}
+              freeCancellationHours={stay.freeCancellationHours}
+              checkInDefault={tomorrow}
+            />
+          ) : (
+            <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-7 shadow-soft lg:sticky lg:top-8">
+              <div className="text-sm text-[var(--muted)]">{t('from')}</div>
+              <div className="mt-1 text-3xl font-bold">
+                {from ? formatMoney(from.amountMinor, from.currency, locale) : '—'}{' '}
+                <span className="text-sm font-normal text-[var(--muted)]">/ {t('night')}</span>
+              </div>
+              <p className="mt-4 text-sm leading-6 text-[var(--muted)]">{t('enquiryText')}</p>
+              <a
+                href="mailto:support@example.com"
+                className="mt-6 block rounded-xl bg-[var(--coral)] py-4 text-center font-bold text-white transition hover:bg-[#d85e40]"
+              >
+                {t('enquire')}
+              </a>
+              <p className="mt-4 text-center text-xs leading-5 text-[var(--muted)]">
+                {t('cancelNote', { hours: stay.freeCancellationHours })}
+              </p>
+            </aside>
+          )}
         </div>
 
         <section className="mt-16 border-t border-[var(--line)] pt-10">

@@ -15,6 +15,7 @@ import { profiles } from './auth.js';
 import { destinations, productOptions, products, suppliers } from './catalog.js';
 import {
   bookingStatusEnum,
+  checkoutStatusEnum,
   paymentProviderEnum,
   paymentStatusEnum,
   payoutStatusEnum,
@@ -53,8 +54,15 @@ export const bookings = pgTable(
     supplierId: uuid('supplier_id')
       .notNull()
       .references(() => suppliers.id, { onDelete: 'restrict' }),
+    /** مجموعة السلة إن حُجز أكثر من عنصر في دفعة واحدة */
+    checkoutGroupId: uuid('checkout_group_id').references(() => checkoutGroups.id, {
+      onDelete: 'set null',
+    }),
     slotId: uuid('slot_id'), // قد تكون إقامة بدون موعد محدد
     serviceDate: text('service_date').notNull(), // YYYY-MM-DD
+    /** للإقامة: تاريخ المغادرة وعدد الليالي */
+    serviceEndDate: text('service_end_date'),
+    nights: integer('nights'),
     startTime: text('start_time'),
     /** snapshot الأسعار والبيانات وقت الحجز */
     productTitleSnapshot: text('product_title_snapshot').notNull(),
@@ -103,14 +111,41 @@ export const bookings = pgTable(
   ],
 );
 
-/** محاولات الدفع — قد يكون أكثر من محاولة لحجز واحد */
+/** مجموعة سلة: دفعة واحدة تغطي حجز أكثر من تجربة/إقامة */
+export const checkoutGroups = pgTable(
+  'checkout_groups',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    reference: text('reference').notNull(),
+    customerId: uuid('customer_id').references(() => profiles.id, { onDelete: 'set null' }),
+    customerEmail: text('customer_email').notNull(),
+    customerName: text('customer_name').notNull(),
+    customerPhone: text('customer_phone'),
+    locale: text('locale').notNull().default('en'),
+    status: checkoutStatusEnum('status').notNull().default('pending'),
+    currency: text('currency').notNull(),
+    totalMinor: integer('total_minor').notNull(),
+    idempotencyKey: text('idempotency_key'),
+    specialRequests: text('special_requests'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('checkout_groups_reference_uq').on(t.reference),
+    uniqueIndex('checkout_groups_idempotency_uq').on(t.idempotencyKey),
+    index('checkout_groups_email_idx').on(t.customerEmail),
+  ],
+);
+
+/** محاولات الدفع — قد يكون أكثر من محاولة لحجز واحد أو لسلة كاملة */
 export const payments = pgTable(
   'payments',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    bookingId: uuid('booking_id')
-      .notNull()
-      .references(() => bookings.id, { onDelete: 'cascade' }),
+    bookingId: uuid('booking_id').references(() => bookings.id, { onDelete: 'cascade' }),
+    checkoutGroupId: uuid('checkout_group_id').references(() => checkoutGroups.id, {
+      onDelete: 'cascade',
+    }),
     provider: paymentProviderEnum('provider').notNull(),
     providerRef: text('provider_ref'),
     status: paymentStatusEnum('status').notNull().default('created'),
@@ -272,6 +307,10 @@ export const settings = pgTable('settings', {
 });
 
 export const bookingsRelations = relations(bookings, ({ one, many }) => ({
+  checkoutGroup: one(checkoutGroups, {
+    fields: [bookings.checkoutGroupId],
+    references: [checkoutGroups.id],
+  }),
   product: one(products, { fields: [bookings.productId], references: [products.id] }),
   option: one(productOptions, { fields: [bookings.optionId], references: [productOptions.id] }),
   supplier: one(suppliers, { fields: [bookings.supplierId], references: [suppliers.id] }),
@@ -285,6 +324,10 @@ export const bookingsRelations = relations(bookings, ({ one, many }) => ({
 
 export const paymentsRelations = relations(payments, ({ one, many }) => ({
   booking: one(bookings, { fields: [payments.bookingId], references: [bookings.id] }),
+  checkoutGroup: one(checkoutGroups, {
+    fields: [payments.checkoutGroupId],
+    references: [checkoutGroups.id],
+  }),
   refunds: many(refunds),
 }));
 

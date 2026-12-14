@@ -126,6 +126,9 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
           {options.length > 0 ? (
             <BookingWidget
               productSlug={experience.slug}
+              productTitle={experience.title}
+              destinationName={experience.destinationName}
+              image={experience.image}
               locale={locale}
               options={options}
               slots={experience.slots.map((slot) => ({

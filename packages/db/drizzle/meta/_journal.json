@@ -8,6 +8,13 @@
       "when": 1797119785540,
       "tag": "0000_good_monster_badoon",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797199165636,
+      "tag": "0001_sticky_catseye",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,7 @@ import {
   Clock3,
   Mail,
   MapPin,
+  ShoppingBag,
   Ticket,
   Users,
 } from 'lucide-react';
@@ -69,6 +70,9 @@ export default async function AdminBookingDetail({
               <Item icon={<CalendarDays size={16} />} label="Service date">
                 {booking.serviceDate}
                 {booking.startTime ? ` · ${booking.startTime.slice(0, 5)}` : ''}
+                {booking.serviceEndDate
+                  ? ` → ${booking.serviceEndDate}${booking.nights ? ` (${booking.nights} nights)` : ''}`
+                  : ''}
               </Item>
               <Item icon={<Users size={16} />} label="Guests">
                 {booking.participants
@@ -81,6 +85,11 @@ export default async function AdminBookingDetail({
               <Item icon={<Ticket size={16} />} label="Voucher">
                 {booking.voucherCode ?? 'Issued after confirmation'}
               </Item>
+              {booking.checkoutGroupReference ? (
+                <Item icon={<ShoppingBag size={16} />} label="Basket">
+                  {booking.checkoutGroupReference}
+                </Item>
+              ) : null}
               <Item icon={<Mail size={16} />} label="Traveller">
                 {booking.customerName}
                 <span className="block text-xs text-[var(--muted)]">{booking.customerEmail}</span>
