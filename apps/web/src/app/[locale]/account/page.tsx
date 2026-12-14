@@ -1,6 +1,7 @@
 import { CalendarDays, MapPin, Ticket } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getSession } from '@/lib/auth';
@@ -27,19 +28,16 @@ export default async function AccountPage() {
   ]);
 
   return (
-    <main className="bg-[#f7f8f8]">
+    <main id="main" className="flex min-h-screen flex-col bg-[#faf9f6]">
       <SimpleHeader />
-      <div className="container max-w-5xl py-10 lg:py-14">
+      <div className="container max-w-5xl flex-1 py-12 lg:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[.2em] text-[var(--coral)]">{t('eyebrow')}</p>
+            <p className="eyebrow">{t('eyebrow')}</p>
             <h1 className="display mt-2 text-4xl font-bold">{session.fullName || t('title')}</h1>
             <p className="mt-2 text-sm text-[var(--muted)]">{session.email}</p>
           </div>
-          <Link
-            href="/experiences"
-            className="rounded-full bg-[var(--deep)] px-5 py-2.5 text-sm font-semibold text-white"
-          >
+          <Link href="/experiences" className="btn btn-dark">
             {t('browse')}
           </Link>
         </div>
@@ -50,7 +48,7 @@ export default async function AccountPage() {
             <p className="mt-1 text-sm text-[var(--muted)]">{tr('leaveHint')}</p>
             <div className="mt-4 space-y-4">
               {reviewable.map((trip) => (
-                <div key={trip.id} className="rounded-2xl border border-[var(--line)] bg-white p-5">
+                <div key={trip.id} className="card p-5">
                   <div className="flex flex-wrap items-center gap-3">
                     {trip.image ? (
                       <img src={trip.image} alt="" className="h-14 w-20 rounded-lg object-cover" />
@@ -75,10 +73,7 @@ export default async function AccountPage() {
             <Ticket size={26} className="mx-auto text-[var(--muted)]" />
             <h3 className="mt-4 font-bold">{t('emptyTitle')}</h3>
             <p className="mx-auto mt-1 max-w-sm text-sm text-[var(--muted)]">{t('emptyText')}</p>
-            <Link
-              href="/experiences"
-              className="mt-5 inline-flex rounded-full bg-[var(--coral)] px-5 py-2.5 text-sm font-bold text-white"
-            >
+            <Link href="/experiences" className="btn btn-primary mt-5">
               {t('browse')}
             </Link>
           </div>
@@ -91,7 +86,7 @@ export default async function AccountPage() {
                 <Link
                   key={booking.reference}
                   href={`/booking/${booking.reference}`}
-                  className="flex flex-col gap-4 rounded-2xl border border-[var(--line)] bg-white p-4 transition hover:shadow-soft sm:flex-row sm:items-center"
+                  className="lift card flex flex-col gap-4 p-4 sm:flex-row sm:items-center"
                 >
                   {booking.image ? (
                     <img
@@ -153,6 +148,7 @@ export default async function AccountPage() {
           </div>
         )}
       </div>
+      <SiteFooter />
     </main>
   );
 }

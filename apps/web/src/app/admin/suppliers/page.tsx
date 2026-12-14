@@ -68,7 +68,12 @@ export default async function AdminSuppliers() {
                 className="grid grid-cols-[2.2fr_1fr_1fr_0.7fr_0.9fr] items-center border-b border-[var(--line)] px-5 py-4 text-sm last:border-0"
               >
                 <div className="min-w-0">
-                  <div className="truncate font-bold">{row.name}</div>
+                  <Link
+                    href={`/admin/suppliers/${row.id}`}
+                    className="truncate font-bold transition hover:text-[var(--coral)]"
+                  >
+                    {row.name}
+                  </Link>
                   <div className="mt-0.5 truncate text-xs text-[var(--muted)]">
                     {row.email ?? 'No contact email'} · {row.countryCode} · {row.currency}
                   </div>

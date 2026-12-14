@@ -62,6 +62,41 @@ export async function listSuppliers(): Promise<SupplierRow[]> {
   return rows;
 }
 
+export async function getAdminSupplier(id: string) {
+  const db = getDb();
+  const [row] = await db
+    .select({
+      id: suppliers.id,
+      name: suppliers.name,
+      slug: suppliers.slug,
+      type: suppliers.type,
+      status: suppliers.status,
+      legalName: suppliers.legalName,
+      taxId: suppliers.taxId,
+      email: suppliers.email,
+      phone: suppliers.phone,
+      website: suppliers.website,
+      countryCode: suppliers.countryCode,
+      currency: suppliers.currency,
+      commissionBps: suppliers.commissionBps,
+      payoutDelayDays: suppliers.payoutDelayDays,
+      contractSignedAt: suppliers.contractSignedAt,
+      notes: suppliers.notes,
+      adapterKey: suppliers.adapterKey,
+      createdAt: suppliers.createdAt,
+      productCount: sql<number>`(select count(*) from products p where p.supplier_id = ${suppliers.id})`,
+      bookingCount: sql<number>`(select count(*) from bookings b where b.supplier_id = ${suppliers.id})`,
+      revenueMinor: sql<number>`coalesce((
+        select sum(b.total_minor) from bookings b
+        where b.supplier_id = ${suppliers.id} and b.status in ('confirmed','fulfilled')
+      ), 0)`,
+    })
+    .from(suppliers)
+    .where(eq(suppliers.id, id))
+    .limit(1);
+  return row ?? null;
+}
+
 export type AdminProductRow = {
   id: string;
   slug: string;

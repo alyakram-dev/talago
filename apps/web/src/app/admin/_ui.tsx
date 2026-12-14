@@ -28,7 +28,7 @@ export function StatCard({
   tone = 'default',
 }: {
   label: string;
-  value: string;
+  value: React.ReactNode;
   hint?: string;
   icon: LucideIcon;
   tone?: 'default' | 'warn';

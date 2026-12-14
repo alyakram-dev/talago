@@ -19,7 +19,7 @@ export function LoginForm({ next }: { next?: string }) {
           autoComplete="email"
           required
           defaultValue="admin@talago.local"
-          className="w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[var(--deep)]"
+          className="field text-sm"
         />
       </label>
       <label className="block text-sm font-medium">
@@ -30,17 +30,13 @@ export function LoginForm({ next }: { next?: string }) {
           autoComplete="current-password"
           required
           defaultValue="admin"
-          className="w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[var(--deep)]"
+          className="field text-sm"
         />
       </label>
       {state.error ? (
         <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{state.error}</p>
       ) : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full rounded-xl bg-[var(--deep)] px-4 py-3.5 text-sm font-bold text-white transition hover:bg-[#0a4767] disabled:opacity-60"
-      >
+      <button type="submit" disabled={pending} className="btn btn-dark w-full disabled:opacity-60">
         {pending ? 'Signing in…' : 'Sign in'}
       </button>
       <p className="pt-2 text-center text-xs text-[var(--muted)]">
