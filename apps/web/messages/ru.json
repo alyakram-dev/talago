@@ -119,5 +119,8 @@
   },
   "Navigation": {
     "skipToContent": "Перейти к содержимому"
+  },
+  "Booking": {
+    "discount": "Скидка"
   }
 }

@@ -128,7 +128,8 @@
     "freeUntil": "Kostenlose Stornierung bis {date}",
     "nonRefundable": "Nach der kostenlosen Stornofrist nicht erstattungsfähig.",
     "support": "Brauchen Sie Hilfe? Kontaktieren Sie unser Team per WhatsApp.",
-    "notFound": "Diese Buchung wurde nicht gefunden."
+    "notFound": "Diese Buchung wurde nicht gefunden.",
+    "discount": "Rabatt"
   },
   "Cart": {
     "title": "Ihr Warenkorb",

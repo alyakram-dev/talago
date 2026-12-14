@@ -38,10 +38,7 @@ export default async function CheckoutPage({
           <div className="max-w-md rounded-2xl border border-[var(--line)] bg-white p-8 text-center shadow-soft">
             <Ticket size={36} className="mx-auto text-[var(--coral)]" />
             <h1 className="display mt-4 text-2xl font-bold">{message}</h1>
-            <Link
-              href={`/experiences/${productSlug}`}
-              className="mt-6 inline-flex rounded-full bg-[var(--deep)] px-6 py-3 text-sm font-semibold text-white"
-            >
+            <Link href={`/experiences/${productSlug}`} className="btn btn-dark mt-6">
               {t('summary')}
             </Link>
           </div>
@@ -59,12 +56,12 @@ export default async function CheckoutPage({
   }).format(new Date(`${quote.serviceDate}T12:00:00Z`));
 
   return (
-    <main className="bg-[#f7f8f8]">
+    <main id="main" className="bg-[#faf9f6]">
       <SimpleHeader />
       <div className="container py-10 lg:py-14">
         <h1 className="display text-4xl font-bold">{t('title')}</h1>
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_.85fr]">
-          <section className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-soft sm:p-8">
+          <section className="card p-6 shadow-[var(--shadow-sm)] sm:p-8">
             <div className="flex items-start gap-4 rounded-xl bg-[#f7f8f8] p-4">
               {quote.image ? (
                 <img
@@ -92,7 +89,7 @@ export default async function CheckoutPage({
             />
           </section>
 
-          <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-6 shadow-soft sm:p-8">
+          <aside className="card h-fit p-6 shadow-[var(--shadow-sm)] sm:p-8">
             <h2 className="text-lg font-bold">{t('summary')}</h2>
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex items-start justify-between gap-4">

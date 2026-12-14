@@ -60,7 +60,7 @@ export function CheckoutForm({
           minLength={2}
           maxLength={120}
           autoComplete="name"
-          className="rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
+          className="field font-normal"
         />
       </label>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -71,7 +71,7 @@ export function CheckoutForm({
             type="email"
             required
             autoComplete="email"
-            className="rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
+            className="field font-normal"
           />
         </label>
         <label className="grid gap-2 text-sm font-semibold">
@@ -81,18 +81,13 @@ export function CheckoutForm({
             type="tel"
             autoComplete="tel"
             dir="ltr"
-            className="rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
+            className="field font-normal"
           />
         </label>
       </div>
       <label className="grid gap-2 text-sm font-semibold">
         {t('requests')}
-        <textarea
-          name="specialRequests"
-          rows={3}
-          maxLength={1000}
-          className="rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
-        />
+        <textarea name="specialRequests" rows={3} maxLength={1000} className="field font-normal" />
       </label>
 
       {errorText ? (
@@ -104,7 +99,7 @@ export function CheckoutForm({
       <button
         type="submit"
         disabled={pending}
-        className="flex items-center justify-center gap-2 rounded-xl bg-[var(--coral)] py-4 font-bold text-white transition hover:bg-[#d85e40] disabled:cursor-wait disabled:opacity-60"
+        className="btn btn-primary btn-lg disabled:cursor-wait disabled:opacity-60"
       >
         <LockKeyhole size={17} />
         {pending ? t('paying') : t('pay')}

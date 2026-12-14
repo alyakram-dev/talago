@@ -105,6 +105,10 @@ export function renderNotification(
   const voucher = str(payload, 'voucherCode');
   const date = tripDate(payload);
   const total = money(payload);
+  const discount =
+    typeof payload.discountMinor === 'number' && payload.discountMinor > 0
+      ? money({ totalMinor: payload.discountMinor, currency: payload.currency })
+      : null;
   const accountUrl = `${base}/${locale}/account`;
   const bookingUrl = reference
     ? `${base}/${locale}/booking/${encodeURIComponent(reference)}`
@@ -200,6 +204,7 @@ export function renderNotification(
           `Experience: ${productTitle}`,
           date ? `Date: ${date}` : '',
           voucher ? `Voucher: ${voucher}` : '',
+          discount ? `Discount: ${discount} (${str(payload, 'couponCode')})` : '',
           total ? `Total paid: ${total}` : '',
           `View your booking: ${bookingUrl}`,
         ]),
@@ -213,6 +218,11 @@ export function renderNotification(
             ['Experience', productTitle],
             ['Date', date],
             ['Voucher', voucher],
+            ...(discount
+              ? ([['Discount', `${discount} (${str(payload, 'couponCode')})`]] as Array<
+                  [string, string]
+                >)
+              : []),
             ['Total paid', total ?? ''],
           ],
           body: 'Please arrive a few minutes before the start time and bring the voucher on your phone. Free cancellation terms are shown on your booking page.',

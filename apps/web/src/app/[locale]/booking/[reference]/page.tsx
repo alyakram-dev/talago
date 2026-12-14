@@ -1,6 +1,7 @@
 import { CalendarDays, CheckCircle2, Clock3, Mail, MapPin, Ticket, XCircle } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getBookingByReference } from '@/lib/data/booking';
@@ -38,7 +39,7 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
         : t('status_pending');
 
   return (
-    <main className="bg-[#f7f8f8]">
+    <main id="main" className="flex min-h-screen flex-col bg-[#faf9f6]">
       <SimpleHeader />
       <div className="container max-w-4xl py-10 lg:py-16">
         <div className="rounded-[1.5rem] border border-[var(--line)] bg-white p-7 shadow-soft sm:p-10">
@@ -140,6 +141,15 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
                     </span>
                   </li>
                 ))}
+                {booking.discountMinor > 0 ? (
+                  <li className="flex justify-between gap-4 text-emerald-700">
+                    <span>
+                      {t('discount')}
+                      {booking.couponCode ? ` · ${booking.couponCode}` : ''}
+                    </span>
+                    <span>−{formatMoney(booking.discountMinor, booking.currency, locale)}</span>
+                  </li>
+                ) : null}
                 <li className="flex justify-between gap-4 border-t border-[var(--line)] pt-2 text-base font-bold text-[var(--ink)]">
                   <span>{t('total')}</span>
                   <span>{formatMoney(booking.totalMinor, booking.currency, locale)}</span>
@@ -169,6 +179,7 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
           </div>
         </div>
       </div>
+      <SiteFooter />
     </main>
   );
 }

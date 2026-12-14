@@ -129,7 +129,8 @@
     "freeUntil": "Free cancellation until {date}",
     "nonRefundable": "Non-refundable after the free cancellation window.",
     "support": "Need help? Contact our team on WhatsApp.",
-    "notFound": "We couldn't find this booking."
+    "notFound": "We couldn't find this booking.",
+    "discount": "Discount"
   },
   "Account": {
     "eyebrow": "Your journeys",

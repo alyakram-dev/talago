@@ -102,6 +102,14 @@ export default async function GroupBookingPage({
             </div>
           </div>
 
+          {group.discountMinor > 0 ? (
+            <p className="mt-4 rounded-xl bg-[#eef7f1] px-4 py-3 text-sm font-semibold text-emerald-800">
+              {t('discount')}
+              {group.couponCode ? ` · ${group.couponCode}` : ''} · −
+              {formatMoney(group.discountMinor, group.currency, locale)}
+            </p>
+          ) : null}
+
           <div className="mt-8 space-y-4">
             {group.bookings.map((booking) => (
               <div
