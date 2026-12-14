@@ -8,6 +8,7 @@ import {
   Mail,
   MessageSquareText,
   PackageSearch,
+  Receipt,
   Settings2,
   Store,
   WalletCards,
@@ -53,6 +54,9 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
           </AdminLink>
           <AdminLink href="/admin/payouts" icon={<Banknote size={17} />}>
             Payouts
+          </AdminLink>
+          <AdminLink href="/admin/finance" icon={<Receipt size={17} />}>
+            Finance
           </AdminLink>
           <AdminLink href="/admin/reviews" icon={<MessageSquareText size={17} />}>
             Reviews
