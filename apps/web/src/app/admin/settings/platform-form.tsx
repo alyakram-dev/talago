@@ -148,6 +148,27 @@ export function PlatformSettingsForm({ defaults }: { defaults: PlatformSettings 
 
       <div>
         <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-[var(--muted)]">
+          Notifications
+        </h3>
+        <label className="flex items-start gap-3 rounded-xl border border-[var(--line)] p-4 text-sm">
+          <input
+            type="checkbox"
+            name="whatsappEnabled"
+            defaultChecked={defaults.whatsappEnabled}
+            className="mt-0.5 h-4 w-4"
+          />
+          <span>
+            <b className="block">Send WhatsApp confirmations</b>
+            <span className="text-xs text-[var(--muted)]">
+              When a traveller adds a phone number, queue a WhatsApp message alongside the email.
+              Requires Twilio credentials in production.
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div>
+        <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-[var(--muted)]">
           AI translation
         </h3>
         <div className="space-y-3">

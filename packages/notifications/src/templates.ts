@@ -233,3 +233,40 @@ export function renderNotification(
       };
   }
 }
+
+const SHORT_INTROS: Record<string, string> = {
+  en: 'is confirmed',
+  ar: 'تم تأكيده',
+  de: 'ist bestätigt',
+  ru: 'подтверждено',
+  fr: 'est confirmé',
+  it: 'è confermato',
+  pl: 'jest potwierdzona',
+  cs: 'je potvrzena',
+  ro: 'este confirmată',
+  bg: 'е потвърдена',
+  hy: 'հաստատված է',
+};
+
+/** رسالة قصيرة لواتساب أو SMS — نفس بيانات الحجز في سطور قليلة. */
+export function renderShortMessage(
+  payload: NotificationPayload,
+  locale: string,
+  siteUrl: string,
+): { body: string } {
+  const base = siteBase(siteUrl);
+  const reference = str(payload, 'reference');
+  const productTitle = str(payload, 'productTitle', 'TALAGO');
+  const date = tripDate(payload);
+  const voucher = str(payload, 'voucherCode');
+  const url = reference ? `${base}/${locale}/booking/${encodeURIComponent(reference)}` : base;
+  const language = SHORT_INTROS[locale.slice(0, 2)] ? locale.slice(0, 2) : 'en';
+
+  const lines = [
+    `TALAGO — ${productTitle} ${SHORT_INTROS[language]}${reference ? ` (${reference})` : ''}.`,
+    date ? `${date}` : '',
+    voucher ? `Voucher: ${voucher}` : '',
+    url,
+  ];
+  return { body: lines.filter(Boolean).join('\n') };
+}

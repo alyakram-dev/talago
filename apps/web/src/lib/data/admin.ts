@@ -407,6 +407,7 @@ export type PlatformSettings = {
   holdMinutes: number;
   translationEnabled: boolean;
   autoPublishTranslations: boolean;
+  whatsappEnabled: boolean;
 };
 
 export async function getPlatformSettings(): Promise<PlatformSettings> {
@@ -434,6 +435,7 @@ export async function getPlatformSettings(): Promise<PlatformSettings> {
     holdMinutes: num('payments.holdMinutes', 15),
     translationEnabled: bool('ai.translationEnabled'),
     autoPublishTranslations: bool('ai.autoPublishTranslations'),
+    whatsappEnabled: bool('notifications.whatsappEnabled'),
   };
 }
 

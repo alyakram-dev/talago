@@ -79,6 +79,10 @@ export async function savePlatformSettingsAction(
         key: 'ai.autoPublishTranslations',
         value: formData.get('autoPublishTranslations') === 'on',
       },
+      {
+        key: 'notifications.whatsappEnabled',
+        value: formData.get('whatsappEnabled') === 'on',
+      },
     ],
     actor.id,
   );

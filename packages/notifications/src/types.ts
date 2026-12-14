@@ -23,3 +23,11 @@ export type EmailTransportConfig = {
   replyTo?: string;
   allowConsole?: boolean;
 };
+
+export type MessagingChannel = 'whatsapp' | 'sms';
+
+export type MessagingMessage = {
+  channel: MessagingChannel;
+  to: string;
+  body: string;
+};

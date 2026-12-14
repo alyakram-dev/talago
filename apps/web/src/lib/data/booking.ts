@@ -469,6 +469,13 @@ async function readNumberSetting(key: string, fallback: number): Promise<number>
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 }
 
+async function readBooleanSetting(key: string, fallback: boolean): Promise<boolean> {
+  const db = getDb();
+  const [row] = await db.select().from(settings).where(eq(settings.key, key)).limit(1);
+  const value = row?.value;
+  return typeof value === 'boolean' ? value : fallback;
+}
+
 /** تأكيد الحجز بعد الدفع: المقعد + القيود + الطلب في الـ outbox */
 export async function confirmBooking(bookingId: string, paymentId: string) {
   const db = getDb();
@@ -476,6 +483,11 @@ export async function confirmBooking(bookingId: string, paymentId: string) {
   if (!booking || booking.status === 'confirmed' || booking.status === 'fulfilled') return;
 
   const voucherCode = `V-${booking.reference}`;
+  const whatsappEnabled = booking.customerPhone
+    ? await readBooleanSetting('notifications.whatsappEnabled', false)
+    : false;
+  const bookingUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/${booking.locale}/booking/${booking.reference}`;
+
   await db.transaction(async (tx) => {
     const transactionId = randomUUID();
     await tx
@@ -551,7 +563,7 @@ export async function confirmBooking(bookingId: string, paymentId: string) {
       .where(eq(suppliers.id, booking.supplierId))
       .limit(1);
 
-    await tx.insert(notifications).values([
+    const outbox: Array<typeof notifications.$inferInsert> = [
       {
         bookingId,
         channel: 'email',
@@ -584,7 +596,27 @@ export async function confirmBooking(bookingId: string, paymentId: string) {
           participants: booking.participants,
         },
       },
-    ]);
+    ];
+
+    if (whatsappEnabled && booking.customerPhone) {
+      outbox.push({
+        bookingId,
+        channel: 'whatsapp',
+        template: 'booking_confirmed_whatsapp',
+        recipient: booking.customerPhone,
+        locale: booking.locale,
+        payload: {
+          reference: booking.reference,
+          voucherCode,
+          productTitle: booking.productTitleSnapshot,
+          serviceDate: booking.serviceDate,
+          startTime: booking.startTime,
+          bookingUrl,
+        },
+      });
+    }
+
+    await tx.insert(notifications).values(outbox);
   });
 }
 

@@ -1,6 +1,11 @@
 import 'server-only';
 import { getDb, notifications } from '@talago/db';
-import { createEmailTransport, renderNotification } from '@talago/notifications';
+import {
+  createEmailTransport,
+  createMessagingTransport,
+  renderNotification,
+  renderShortMessage,
+} from '@talago/notifications';
 import { and, asc, eq, gte, isNull, lt, sql } from 'drizzle-orm';
 
 const MAX_ATTEMPTS = 5;
@@ -32,16 +37,17 @@ export async function processNotificationQueue(limit = 25): Promise<QueueResult>
   const db = getDb();
   const config = transportConfig();
   const transport = createEmailTransport(config);
+  const messaging = createMessagingTransport({
+    accountSid: process.env.TWILIO_ACCOUNT_SID || undefined,
+    authToken: process.env.TWILIO_AUTH_TOKEN || undefined,
+    smsFrom: process.env.TWILIO_SMS_FROM || undefined,
+    whatsappFrom: process.env.TWILIO_WHATSAPP_FROM || undefined,
+    allowConsole: process.env.NODE_ENV !== 'production',
+  });
   const rows = await db
     .select()
     .from(notifications)
-    .where(
-      and(
-        isNull(notifications.sentAt),
-        eq(notifications.channel, 'email'),
-        lt(notifications.attempts, MAX_ATTEMPTS),
-      ),
-    )
+    .where(and(isNull(notifications.sentAt), lt(notifications.attempts, MAX_ATTEMPTS)))
     .orderBy(asc(notifications.createdAt))
     .limit(Math.min(Math.max(limit, 1), 100));
 
@@ -50,7 +56,7 @@ export async function processNotificationQueue(limit = 25): Promise<QueueResult>
     sent: 0,
     failed: 0,
     skipped: 0,
-    transport: transport.name,
+    transport: messaging ? `${transport.name} + ${messaging.name}` : transport.name,
     errors: [],
   };
 
@@ -58,13 +64,23 @@ export async function processNotificationQueue(limit = 25): Promise<QueueResult>
 
   for (const row of rows) {
     try {
-      const email = renderNotification(row.template, row.payload, row.locale, siteUrl);
-      await transport.send({
-        to: row.recipient,
-        from: config.from,
-        replyTo: config.replyTo,
-        ...email,
-      });
+      if (row.channel === 'email') {
+        const email = renderNotification(row.template, row.payload, row.locale, siteUrl);
+        await transport.send({
+          to: row.recipient,
+          from: config.from,
+          replyTo: config.replyTo,
+          ...email,
+        });
+      } else {
+        if (!messaging) throw new Error('Messaging transport not configured');
+        const { body } = renderShortMessage(row.payload, row.locale, siteUrl);
+        await messaging.send({
+          channel: row.channel === 'sms' ? 'sms' : 'whatsapp',
+          to: row.recipient,
+          body,
+        });
+      }
 
       await db
         .update(notifications)
@@ -98,13 +114,7 @@ export async function retryFailedNotifications(): Promise<number> {
   const updated = await db
     .update(notifications)
     .set({ attempts: 0, failedReason: null })
-    .where(
-      and(
-        isNull(notifications.sentAt),
-        eq(notifications.channel, 'email'),
-        gte(notifications.attempts, MAX_ATTEMPTS),
-      ),
-    )
+    .where(and(isNull(notifications.sentAt), gte(notifications.attempts, MAX_ATTEMPTS)))
     .returning();
   return updated.length;
 }

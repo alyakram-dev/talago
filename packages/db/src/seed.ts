@@ -305,6 +305,8 @@ async function seed() {
     { key: 'company.tourismLicense', value: '' },
     { key: 'company.address', value: '' },
     { key: 'payments.holdMinutes', value: 15 },
+    { key: 'notifications.whatsappEnabled', value: false },
+    { key: 'notifications.smsEnabled', value: false },
     { key: 'ai.translationEnabled', value: false },
     { key: 'ai.autoPublishTranslations', value: false },
   ];
