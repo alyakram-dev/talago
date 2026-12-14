@@ -55,6 +55,8 @@ const badgeTones: Record<string, string> = {
   expired: 'bg-slate-100 text-slate-500',
   no_show: 'bg-slate-100 text-slate-500',
   pending: 'bg-amber-50 text-amber-700',
+  paid: 'bg-[#e6f6ee] text-emerald-700',
+  in_transit: 'bg-sky-50 text-sky-700',
   draft: 'bg-slate-100 text-slate-600',
   paused: 'bg-amber-50 text-amber-700',
   suspended: 'bg-red-50 text-red-700',

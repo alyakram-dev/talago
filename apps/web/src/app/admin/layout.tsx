@@ -1,5 +1,6 @@
 import {
   BadgePercent,
+  Banknote,
   BarChart3,
   Languages,
   LayoutDashboard,
@@ -49,6 +50,9 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
           </AdminLink>
           <AdminLink href="/admin/coupons" icon={<BadgePercent size={17} />}>
             Discount codes
+          </AdminLink>
+          <AdminLink href="/admin/payouts" icon={<Banknote size={17} />}>
+            Payouts
           </AdminLink>
           <AdminLink href="/admin/reviews" icon={<MessageSquareText size={17} />}>
             Reviews
