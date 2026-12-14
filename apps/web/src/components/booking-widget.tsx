@@ -200,14 +200,14 @@ export function BookingWidget({
                 key={s.id}
                 type="button"
                 onClick={() => setSlotId(s.id)}
-                className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
+                className={`min-h-[44px] rounded-lg border px-3 py-2 text-sm font-semibold transition ${
                   currentSlot?.id === s.id
                     ? 'border-[var(--deep)] bg-[var(--deep)] text-white'
                     : 'border-[var(--line)] hover:border-[var(--deep)]'
                 }`}
               >
                 {s.startTime?.slice(0, 5) ?? '—'}
-                <span className="ml-1 text-[10px] opacity-70">{s.remaining} left</span>
+                <span className="ms-1 text-[10px] opacity-70">{s.remaining} left</span>
               </button>
             ))}
           </div>
@@ -292,27 +292,27 @@ function Quantity({
   onChange: (value: number) => void;
 }) {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm">
-      <span>{label}</span>
-      <div className="flex items-center gap-3">
+    <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--line)] px-4 py-3 text-sm">
+      <span className="min-w-0">{label}</span>
+      <div className="flex shrink-0 items-center gap-3">
         <button
           type="button"
           aria-label={`Decrease ${label}`}
           disabled={value <= min}
           onClick={() => onChange(Math.max(min, value - 1))}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line)] disabled:opacity-40"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] transition hover:border-[var(--deep)] disabled:opacity-40"
         >
-          <Minus size={13} />
+          <Minus size={14} />
         </button>
-        <span className="w-4 text-center font-bold">{value}</span>
+        <span className="w-5 text-center font-bold tabular-nums">{value}</span>
         <button
           type="button"
           aria-label={`Increase ${label}`}
           disabled={value >= max}
           onClick={() => onChange(Math.min(max, value + 1))}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line)] disabled:opacity-40"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] transition hover:border-[var(--deep)] disabled:opacity-40"
         >
-          <Plus size={13} />
+          <Plus size={14} />
         </button>
       </div>
     </div>

@@ -26,6 +26,15 @@ export function MobileMenu({
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   return (
     <>
       <button
@@ -33,13 +42,13 @@ export function MobileMenu({
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className={`flex h-10 w-10 items-center justify-center rounded-full border transition lg:hidden ${
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition lg:hidden ${
           tone === 'light'
-            ? 'border-white/35 text-white'
-            : 'border-[var(--line)] text-[var(--deep)]'
+            ? 'border-white/35 text-white hover:bg-white/10'
+            : 'border-[var(--line)] text-[var(--deep)] hover:bg-[var(--sand)]'
         }`}
       >
-        {open ? <X size={18} /> : <Menu size={18} />}
+        {open ? <X size={20} /> : <Menu size={20} />}
       </button>
 
       {open ? (
@@ -50,8 +59,8 @@ export function MobileMenu({
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-[rgba(7,52,77,0.55)] backdrop-blur-sm"
           />
-          <nav className="absolute inset-y-0 end-0 flex w-[86%] max-w-sm flex-col bg-[var(--paper)] p-6 shadow-lg">
-            <div className="flex items-center justify-between">
+          <nav className="absolute inset-y-0 end-0 flex w-[min(86vw,24rem)] max-w-full flex-col overflow-y-auto bg-[var(--paper)] p-5 shadow-lg sm:p-6">
+            <div className="flex items-center justify-between gap-4">
               <span className="display text-2xl font-bold text-[var(--deep)]">
                 TALAGO<span className="text-[var(--coral)]">.</span>
               </span>
@@ -59,9 +68,9 @@ export function MobileMenu({
                 type="button"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--deep)]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-[var(--deep)]"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
@@ -71,7 +80,7 @@ export function MobileMenu({
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="border-b border-[var(--line)] py-4 text-xl font-semibold text-[var(--ink)]"
+                  className="border-b border-[var(--line)] py-4 text-lg font-semibold text-[var(--ink)] transition hover:text-[var(--coral)] sm:text-xl"
                 >
                   {item.label}
                 </Link>

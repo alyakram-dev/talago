@@ -98,7 +98,7 @@ export function CartCheckout({ locale }: { locale: string }) {
     : null;
 
   return (
-    <form action={formAction} className="mt-8 grid gap-8 lg:grid-cols-[1fr_.75fr]">
+    <form action={formAction} className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,.75fr)] lg:items-start">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
       <input type="hidden" name="sessionId" value={sessionId} />
@@ -123,8 +123,8 @@ export function CartCheckout({ locale }: { locale: string }) {
         )}
       />
 
-      <section className="space-y-6">
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-6 shadow-soft sm:p-8">
+      <section className="min-w-0 space-y-6">
+        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-soft sm:p-8">
           <h2 className="text-lg font-bold">{t('traveller')}</h2>
           <div className="mt-5 grid gap-4">
             <label className="grid gap-2 text-sm font-semibold">
@@ -133,7 +133,7 @@ export function CartCheckout({ locale }: { locale: string }) {
                 name="customerName"
                 required
                 autoComplete="name"
-                className="rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
+                className="min-h-[48px] rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
               />
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -144,7 +144,7 @@ export function CartCheckout({ locale }: { locale: string }) {
                   name="customerEmail"
                   required
                   autoComplete="email"
-                  className="rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
+                  className="min-h-[48px] rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
                 />
               </label>
               <label className="grid gap-2 text-sm font-semibold">
@@ -152,7 +152,7 @@ export function CartCheckout({ locale }: { locale: string }) {
                 <input
                   name="customerPhone"
                   autoComplete="tel"
-                  className="rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
+                  className="min-h-[48px] rounded-xl border border-[var(--line)] px-4 py-3 font-normal outline-none focus:border-[var(--deep)]"
                 />
               </label>
             </div>
@@ -184,7 +184,7 @@ export function CartCheckout({ locale }: { locale: string }) {
         ) : null}
       </section>
 
-      <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-6 shadow-soft sm:p-8 lg:sticky lg:top-6">
+      <aside className="h-fit min-w-0 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-soft sm:p-8 lg:sticky lg:top-6">
         <h2 className="text-lg font-bold">{t('summary')}</h2>
         <ul className="mt-5 space-y-3 text-sm">
           {items.map((item) => (
@@ -220,18 +220,18 @@ export function CartCheckout({ locale }: { locale: string }) {
                 type="button"
                 aria-label={t('removeCoupon')}
                 onClick={() => setCouponCleared(true)}
-                className="text-[var(--muted)] hover:text-red-500"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--muted)] hover:bg-red-50 hover:text-red-500"
               >
-                <X size={14} />
+                <X size={15} />
               </button>
             </span>
           </div>
         ) : (
-          <div className="mb-4 flex gap-2">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row">
             <input
               name="couponInput"
               placeholder={t('couponPlaceholder')}
-              className="field text-sm uppercase"
+              className="field min-w-0 text-sm uppercase"
               autoComplete="off"
             />
             <button
@@ -239,7 +239,7 @@ export function CartCheckout({ locale }: { locale: string }) {
               name="intent"
               value="coupon"
               disabled={pending}
-              className="btn btn-outline shrink-0 disabled:opacity-60"
+              className="btn btn-outline w-full shrink-0 disabled:opacity-60 sm:w-auto"
             >
               {t('applyCoupon')}
             </button>

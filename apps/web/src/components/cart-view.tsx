@@ -74,8 +74,8 @@ export function CartView({ locale }: { locale: string }) {
   }
 
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_.75fr]">
-      <div className="space-y-8">
+    <div className="mt-8 grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,.75fr)] lg:items-start">
+      <div className="min-w-0 space-y-6 sm:space-y-8">
         {experiences.length > 0 ? (
           <CartGroup
             title={t('experiencesTitle')}
@@ -101,7 +101,7 @@ export function CartView({ locale }: { locale: string }) {
         ) : null}
       </div>
 
-      <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-6 shadow-soft lg:sticky lg:top-6">
+      <aside className="h-fit min-w-0 rounded-2xl border border-[var(--line)] bg-white p-5 shadow-soft sm:p-6 lg:sticky lg:top-6">
         <h2 className="text-lg font-bold">{t('summary')}</h2>
         <dl className="mt-5 space-y-3 text-sm">
           <div className="flex items-center justify-between gap-4">
@@ -122,7 +122,7 @@ export function CartView({ locale }: { locale: string }) {
         <button
           type="button"
           onClick={() => router.push('/checkout/cart')}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--coral)] py-4 font-bold text-white transition hover:bg-[#d85e40]"
+          className="btn btn-primary btn-lg mt-5 w-full"
         >
           {t('checkout')} <ArrowRight size={16} />
         </button>
@@ -195,9 +195,9 @@ function CartRow({
             type="button"
             onClick={() => onRemove(item.key)}
             aria-label={t('remove')}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-[var(--muted)] transition hover:border-red-300 hover:text-red-500"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-[var(--muted)] transition hover:border-red-300 hover:text-red-500"
           >
-            <Trash2 size={14} />
+            <Trash2 size={15} />
           </button>
         </div>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted)]">
