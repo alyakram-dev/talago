@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { LegalPage } from '@/components/legal-page';
+import { languageAlternates } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('Legal');
-  return { title: t('termsTitle'), description: t('termsIntro') };
+  const [t, locale] = await Promise.all([getTranslations('Legal'), getLocale()]);
+  return {
+    title: t('termsTitle'),
+    description: t('termsIntro'),
+    alternates: languageAlternates('/terms', locale),
+  };
 }
 
 export default function TermsPage() {

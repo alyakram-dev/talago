@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { listDestinations } from '@/lib/data/catalog';
+import { languageAlternates } from '@/lib/seo';
 
 const FALLBACK_IMAGES: Record<string, string> = {
   hurghada:
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t('title'),
     description: t('subtitle'),
-    alternates: { canonical: `/${locale}/destinations` },
+    alternates: languageAlternates('/destinations', locale),
   };
 }
 

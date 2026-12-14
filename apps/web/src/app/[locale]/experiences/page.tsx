@@ -6,6 +6,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { listDestinations, listExperiences } from '@/lib/data/catalog';
+import { languageAlternates } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getTranslations('Explore'), getLocale()]);
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t('title'),
     description:
       'Book handpicked Hurghada experiences — diving, desert safaris, boat trips and more.',
-    alternates: { canonical: `/${locale}/experiences` },
+    alternates: languageAlternates('/experiences', locale),
   };
 }
 

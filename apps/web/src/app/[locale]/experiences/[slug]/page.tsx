@@ -9,6 +9,7 @@ import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getExperienceDetail } from '@/lib/data/catalog';
 import { listPublishedReviews } from '@/lib/data/reviews';
+import { languageAlternates, productJsonLd, siteUrl } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -23,7 +24,7 @@ export async function generateMetadata({
   return {
     title: experience.title,
     description: experience.summary || experience.description.slice(0, 160),
-    alternates: { canonical: `/${locale}/experiences/${slug}` },
+    alternates: languageAlternates(`/experiences/${slug}`, locale),
     openGraph: {
       title: experience.title,
       description: experience.summary || experience.description.slice(0, 160),
@@ -58,8 +59,24 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
     })
     .filter((option) => option.adultMinor > 0);
 
+  const jsonLd = productJsonLd({
+    name: experience.title,
+    description: experience.summary || experience.description.slice(0, 160),
+    image: experience.image,
+    url: `${siteUrl()}/${locale}/experiences/${slug}`,
+    priceMinor: experience.price * 100,
+    currency: experience.currency,
+    rating: experience.rating,
+    ratingCount: experience.ratingCount,
+    type: 'experience',
+  });
+
   return (
     <main id="main" className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SimpleHeader />
       <div className="container py-8">
         <Link

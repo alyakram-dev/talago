@@ -10,6 +10,7 @@ import { Link } from '@/i18n/navigation';
 import { getExperienceDetail } from '@/lib/data/catalog';
 import { listPublishedReviews } from '@/lib/data/reviews';
 import { formatMoney } from '@/lib/format';
+import { languageAlternates, productJsonLd, siteUrl } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -25,7 +26,7 @@ export async function generateMetadata({
   return {
     title: stay.title,
     description,
-    alternates: { canonical: `/${locale}/stays/${slug}` },
+    alternates: languageAlternates(`/stays/${slug}`, locale),
     openGraph: { title: stay.title, description, images: [{ url: stay.image }] },
   };
 }
@@ -60,8 +61,24 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
     .find((option): option is NonNullable<typeof option> => option !== null);
   const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
 
+  const jsonLd = productJsonLd({
+    name: stay.title,
+    description: stay.summary || stay.description.slice(0, 160),
+    image: stay.image,
+    url: `${siteUrl()}/${locale}/stays/${slug}`,
+    priceMinor: from ? from.amountMinor : stay.price * 100,
+    currency: from ? from.currency : stay.currency,
+    rating: stay.rating,
+    ratingCount: stay.ratingCount,
+    type: 'stay',
+  });
+
   return (
     <main id="main" className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SimpleHeader />
       <div className="container py-8">
         <Link

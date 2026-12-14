@@ -1,10 +1,20 @@
 import { ArrowRight, Compass, HeartHandshake, Search, ShieldCheck, Sparkles } from 'lucide-react';
+import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ExperienceCard } from '@/components/experience-card';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { listDestinations, listExperiences } from '@/lib/data/catalog';
+import { languageAlternates } from '@/lib/seo';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations('Home')]);
+  return {
+    description: t('subtitle'),
+    alternates: languageAlternates('/', locale),
+  };
+}
 
 export default async function HomePage() {
   const [t, locale] = await Promise.all([getTranslations('Home'), getLocale()]);

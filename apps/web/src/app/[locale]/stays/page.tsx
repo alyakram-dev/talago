@@ -3,13 +3,14 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { ExperienceCard } from '@/components/experience-card';
 import { SimpleHeader } from '@/components/site-header';
 import { listExperiences } from '@/lib/data/catalog';
+import { languageAlternates } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('Stays')]);
   return {
     title: t('title'),
     description: t('subtitle'),
-    alternates: { canonical: `/${locale}/stays` },
+    alternates: languageAlternates('/stays', locale),
   };
 }
 

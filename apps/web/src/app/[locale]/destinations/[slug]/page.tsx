@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getDestination, listExperiences } from '@/lib/data/catalog';
+import { languageAlternates } from '@/lib/seo';
 
 const FALLBACK_IMAGES: Record<string, string> = {
   hurghada:
@@ -39,7 +40,7 @@ export async function generateMetadata({
   return {
     title: destination.name,
     description,
-    alternates: { canonical: `/${locale}/destinations/${slug}` },
+    alternates: languageAlternates(`/destinations/${slug}`, locale),
     openGraph: {
       title: destination.name,
       description,
