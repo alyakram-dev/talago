@@ -51,6 +51,10 @@ export const checkoutStatusEnum = pgEnum('checkout_status', [
   'cancelled',
 ]);
 
+export const couponTypeEnum = pgEnum('coupon_type', ['percent', 'fixed']);
+
+export const couponScopeEnum = pgEnum('coupon_scope', ['all', 'experiences', 'stays']);
+
 export const paymentStatusEnum = pgEnum('payment_status', [
   'created',
   'requires_action',

@@ -276,7 +276,19 @@
     "error_too_many_guests": "Too many guests for one of the options.",
     "error_payment_failed": "Payment could not be completed. Please try again.",
     "error_invalid_input": "Please check your details and try again.",
-    "error_generic": "Something went wrong. Please try again."
+    "error_generic": "Something went wrong. Please try again.",
+    "couponPlaceholder": "Discount code",
+    "applyCoupon": "Apply",
+    "removeCoupon": "Remove discount code",
+    "subtotal": "Subtotal",
+    "error_coupon_not_found": "This discount code does not exist.",
+    "error_coupon_inactive": "This discount code is no longer active.",
+    "error_coupon_expired": "This discount code has expired.",
+    "error_coupon_not_started": "This discount code is not active yet.",
+    "error_coupon_min_subtotal": "Your basket is below the minimum for this code.",
+    "error_coupon_used_up": "This discount code has reached its limit.",
+    "error_coupon_scope": "This code does not apply to the items in your basket.",
+    "error_coupon_currency": "This code works with a different currency."
   },
   "Cards": {
     "from": "From",

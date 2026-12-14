@@ -189,7 +189,19 @@
     "error_too_many_guests": "Zu viele Gäste für eine der Optionen.",
     "error_payment_failed": "Die Zahlung konnte nicht abgeschlossen werden. Bitte erneut versuchen.",
     "error_invalid_input": "Bitte prüfen Sie Ihre Angaben.",
-    "error_generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+    "error_generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "couponPlaceholder": "Rabattcode",
+    "applyCoupon": "Anwenden",
+    "removeCoupon": "Rabattcode entfernen",
+    "subtotal": "Zwischensumme",
+    "error_coupon_not_found": "Dieser Rabattcode existiert nicht.",
+    "error_coupon_inactive": "Dieser Rabattcode ist nicht mehr aktiv.",
+    "error_coupon_expired": "Dieser Rabattcode ist abgelaufen.",
+    "error_coupon_not_started": "Dieser Rabattcode ist noch nicht aktiv.",
+    "error_coupon_min_subtotal": "Ihr Warenkorb liegt unter dem Mindestwert für diesen Code.",
+    "error_coupon_used_up": "Dieser Rabattcode hat sein Limit erreicht.",
+    "error_coupon_scope": "Dieser Code gilt nicht für die Artikel in Ihrem Warenkorb.",
+    "error_coupon_currency": "Dieser Code gilt für eine andere Währung."
   },
   "Stays": {
     "checkInDate": "Check-in",

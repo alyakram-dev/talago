@@ -1,6 +1,6 @@
 'use client';
 
-import { BedDouble, LockKeyhole, ShoppingBag, Ticket } from 'lucide-react';
+import { BadgePercent, BedDouble, LockKeyhole, ShoppingBag, Ticket, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useActionState, useEffect, useState } from 'react';
 import { Link } from '@/i18n/navigation';
@@ -31,6 +31,14 @@ const ERROR_KEYS = new Set([
   'too_many_guests',
   'payment_failed',
   'invalid_input',
+  'coupon_not_found',
+  'coupon_inactive',
+  'coupon_expired',
+  'coupon_not_started',
+  'coupon_min_subtotal',
+  'coupon_used_up',
+  'coupon_scope',
+  'coupon_currency',
 ]);
 
 export function CartCheckout({ locale }: { locale: string }) {
@@ -42,10 +50,15 @@ export function CartCheckout({ locale }: { locale: string }) {
   const [items, setItems] = useState<CartItem[] | null>(null);
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [sessionId] = useState(() => crypto.randomUUID());
+  const [couponCleared, setCouponCleared] = useState(false);
 
   useEffect(() => {
     setItems(readCart());
   }, []);
+
+  useEffect(() => {
+    if (state.coupon) setCouponCleared(false);
+  }, [state.coupon]);
 
   useEffect(() => {
     if (state.redirectTo) window.location.assign(state.redirectTo);
@@ -74,6 +87,9 @@ export function CartCheckout({ locale }: { locale: string }) {
   const currency = items[0]?.currency ?? 'EUR';
   const experiences = items.filter((item) => item.type === 'experience');
   const stays = items.filter((item) => item.type === 'stay');
+  const appliedCoupon = !couponCleared && state.coupon ? state.coupon : null;
+  const discountMinor = appliedCoupon?.discountMinor ?? 0;
+  const payableMinor = Math.max(0, totalMinor - discountMinor);
 
   const errorText = state.error
     ? t.has(`error_${state.error}`) && ERROR_KEYS.has(state.error)
@@ -86,7 +102,10 @@ export function CartCheckout({ locale }: { locale: string }) {
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
       <input type="hidden" name="sessionId" value={sessionId} />
-      <input type="hidden" name="expectedTotalMinor" value={String(totalMinor)} />
+      <input type="hidden" name="expectedTotalMinor" value={String(payableMinor)} />
+      <input type="hidden" name="subtotalMinor" value={String(totalMinor)} />
+      <input type="hidden" name="currency" value={currency} />
+      <input type="hidden" name="couponCode" value={appliedCoupon?.code ?? ''} />
       <input
         type="hidden"
         name="items"
@@ -187,9 +206,56 @@ export function CartCheckout({ locale }: { locale: string }) {
           ))}
         </ul>
         <div className="my-5 border-t border-[var(--line)]" />
-        <div className="flex items-center justify-between">
+
+        {appliedCoupon ? (
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-[#eef7f1] px-3 py-2.5 text-sm">
+            <span className="flex items-center gap-2 font-semibold text-emerald-800">
+              <BadgePercent size={15} /> {appliedCoupon.code}
+            </span>
+            <span className="flex items-center gap-2">
+              <b className="text-emerald-800">
+                −{formatMoney(appliedCoupon.discountMinor, currency, locale)}
+              </b>
+              <button
+                type="button"
+                aria-label={t('removeCoupon')}
+                onClick={() => setCouponCleared(true)}
+                className="text-[var(--muted)] hover:text-red-500"
+              >
+                <X size={14} />
+              </button>
+            </span>
+          </div>
+        ) : (
+          <div className="mb-4 flex gap-2">
+            <input
+              name="couponInput"
+              placeholder={t('couponPlaceholder')}
+              className="field text-sm uppercase"
+              autoComplete="off"
+            />
+            <button
+              type="submit"
+              name="intent"
+              value="coupon"
+              disabled={pending}
+              className="btn btn-outline shrink-0 disabled:opacity-60"
+            >
+              {t('applyCoupon')}
+            </button>
+          </div>
+        )}
+
+        {discountMinor > 0 ? (
+          <div className="flex items-center justify-between text-sm text-[var(--muted)]">
+            <span>{t('subtotal')}</span>
+            <span>{formatMoney(totalMinor, currency, locale)}</span>
+          </div>
+        ) : null}
+
+        <div className="mt-1 flex items-center justify-between">
           <span className="font-bold">{t('total')}</span>
-          <span className="text-2xl font-bold">{formatMoney(totalMinor, currency, locale)}</span>
+          <span className="text-2xl font-bold">{formatMoney(payableMinor, currency, locale)}</span>
         </div>
         <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{t('priceNote')}</p>
 
@@ -199,8 +265,10 @@ export function CartCheckout({ locale }: { locale: string }) {
 
         <button
           type="submit"
+          name="intent"
+          value="pay"
           disabled={pending}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--coral)] py-4 font-bold text-white transition hover:bg-[#d85e40] disabled:opacity-60"
+          className="btn btn-primary btn-lg mt-5 w-full disabled:opacity-60"
         >
           <LockKeyhole size={16} />
           {pending ? t('paying') : t('pay')}

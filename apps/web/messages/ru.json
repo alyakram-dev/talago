@@ -58,7 +58,19 @@
     "error_too_many_guests": "Слишком много гостей для одного из вариантов.",
     "error_payment_failed": "Не удалось завершить оплату. Попробуйте снова.",
     "error_invalid_input": "Проверьте свои данные и попробуйте снова.",
-    "error_generic": "Что-то пошло не так. Попробуйте снова."
+    "error_generic": "Что-то пошло не так. Попробуйте снова.",
+    "couponPlaceholder": "Промокод",
+    "applyCoupon": "Применить",
+    "removeCoupon": "Удалить промокод",
+    "subtotal": "Подытог",
+    "error_coupon_not_found": "Такого промокода не существует.",
+    "error_coupon_inactive": "Этот промокод больше не активен.",
+    "error_coupon_expired": "Срок действия промокода истёк.",
+    "error_coupon_not_started": "Этот промокод ещё не активен.",
+    "error_coupon_min_subtotal": "Сумма корзины ниже минимума для этого кода.",
+    "error_coupon_used_up": "Этот промокод достиг лимита использований.",
+    "error_coupon_scope": "Этот код не применяется к товарам в корзине.",
+    "error_coupon_currency": "Этот код действует в другой валюте."
   },
   "Stays": {
     "checkInDate": "Заезд",

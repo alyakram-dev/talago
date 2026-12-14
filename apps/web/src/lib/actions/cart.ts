@@ -5,8 +5,13 @@ import { routing } from '@/i18n/routing';
 import { getSession } from '@/lib/auth';
 import type { CartQuoteInput } from '@/lib/data/cart';
 import { createCartCheckout } from '@/lib/data/cart';
+import { evaluateCoupon } from '@/lib/data/coupons';
 
-export type CartCheckoutState = { error?: string; redirectTo?: string };
+export type CartCheckoutState = {
+  error?: string;
+  redirectTo?: string;
+  coupon?: { code: string; discountMinor: number; description: string | null };
+};
 
 function field(formData: FormData, key: string): string {
   return String(formData.get(key) ?? '').trim();
@@ -44,6 +49,26 @@ export async function submitCartCheckoutAction(
   const items = parseItems(field(formData, 'items'));
   if (!items) return { error: 'empty_cart' };
 
+  const intent = field(formData, 'intent');
+  if (intent === 'coupon') {
+    const subtotalMinor = Number(field(formData, 'subtotalMinor'));
+    const evaluation = await evaluateCoupon({
+      code: field(formData, 'couponInput') || field(formData, 'couponCode'),
+      subtotalMinor: Number.isFinite(subtotalMinor) ? subtotalMinor : 0,
+      currency: field(formData, 'currency') || 'EUR',
+      hasExperience: items.some((item) => item.type === 'experience'),
+      hasStay: items.some((item) => item.type === 'stay'),
+    });
+    if (!evaluation.ok) return { error: `coupon_${evaluation.error}` };
+    return {
+      coupon: {
+        code: evaluation.code,
+        discountMinor: evaluation.discountMinor,
+        description: evaluation.description,
+      },
+    };
+  }
+
   const localeRaw = field(formData, 'locale');
   const locale = (routing.locales as readonly string[]).includes(localeRaw) ? localeRaw : 'en';
   const idempotencyKey = field(formData, 'idempotencyKey');
@@ -65,6 +90,7 @@ export async function submitCartCheckoutAction(
       specialRequests: field(formData, 'specialRequests') || undefined,
       idempotencyKey,
       expectedTotalMinor: Number.isFinite(expectedTotal) ? expectedTotal : undefined,
+      couponCode: field(formData, 'couponCode') || undefined,
       items,
     },
     {

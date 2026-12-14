@@ -4,6 +4,8 @@ import {
   availabilitySlots,
   bookings,
   checkoutGroups,
+  couponRedemptions,
+  coupons,
   destinations,
   getDb,
   payments,
@@ -18,6 +20,12 @@ import {
 import { and, asc, desc, eq, gte, lte, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { confirmBooking, getCheckoutQuote } from '@/lib/data/booking';
+import {
+  distributeDiscount,
+  evaluateCoupon,
+  normalizeCouponCode,
+  recordCouponRedemption,
+} from '@/lib/data/coupons';
 import { loadPaymentProvider } from '@/lib/payments';
 
 const pt = alias(productTranslations, 'cart_pt');
@@ -78,7 +86,15 @@ export type CartQuoteError =
   | 'too_many_items'
   | 'currency_mismatch'
   | 'price_changed'
-  | 'payment_failed';
+  | 'payment_failed'
+  | 'coupon_not_found'
+  | 'coupon_inactive'
+  | 'coupon_expired'
+  | 'coupon_not_started'
+  | 'coupon_min_subtotal'
+  | 'coupon_used_up'
+  | 'coupon_scope'
+  | 'coupon_currency';
 
 export type CartLineResult =
   { ok: true; quote: CartLineQuote } | { ok: false; error: CartQuoteError; index: number };
@@ -351,6 +367,7 @@ export type CreateCartCheckoutInput = {
   specialRequests?: string;
   idempotencyKey: string;
   expectedTotalMinor?: number;
+  couponCode?: string;
   items: CartQuoteInput[];
 };
 
@@ -362,6 +379,7 @@ export type CreateCartCheckoutResult =
       redirectUrl: string | null;
       status: 'confirmed' | 'requires_action';
       totalMinor: number;
+      discountMinor: number;
       currency: string;
     }
   | { ok: false; error: CartQuoteError | 'invalid_input' };
@@ -416,6 +434,7 @@ export async function createCartCheckout(
       redirectUrl: raw?.redirectUrl ?? null,
       status: existingGroup.status === 'paid' ? 'confirmed' : 'requires_action',
       totalMinor: existingGroup.totalMinor,
+      discountMinor: existingGroup.discountMinor,
       currency: existingGroup.currency,
     };
   }
@@ -432,7 +451,34 @@ export async function createCartCheckout(
     return { ok: false, error: 'currency_mismatch' };
   }
 
-  const totalMinor = quotes.reduce((sum, quote) => sum + quote.totalMinor, 0);
+  const subtotalMinor = quotes.reduce((sum, quote) => sum + quote.totalMinor, 0);
+
+  let coupon: { id: string; code: string; discountMinor: number } | null = null;
+  if (input.couponCode && normalizeCouponCode(input.couponCode)) {
+    const evaluation = await evaluateCoupon({
+      code: input.couponCode,
+      subtotalMinor,
+      currency,
+      hasExperience: quotes.some((quote) => quote.type === 'experience'),
+      hasStay: quotes.some((quote) => quote.type === 'stay'),
+    });
+    if (!evaluation.ok) return { ok: false, error: `coupon_${evaluation.error}` };
+    if (evaluation.discountMinor > 0) {
+      coupon = {
+        id: evaluation.couponId,
+        code: evaluation.code,
+        discountMinor: evaluation.discountMinor,
+      };
+    }
+  }
+
+  const discountMinor = coupon?.discountMinor ?? 0;
+  const totalMinor = subtotalMinor - discountMinor;
+  const discountShares = distributeDiscount(
+    quotes.map((quote) => quote.totalMinor),
+    discountMinor,
+  );
+
   if (
     typeof input.expectedTotalMinor === 'number' &&
     Number.isFinite(input.expectedTotalMinor) &&
@@ -465,6 +511,8 @@ export async function createCartCheckout(
           status: 'pending',
           currency,
           totalMinor,
+          discountMinor,
+          couponCode: coupon?.code ?? null,
           idempotencyKey: input.idempotencyKey,
           specialRequests: input.specialRequests,
         })
@@ -503,9 +551,12 @@ export async function createCartCheckout(
           });
         }
 
-        const bookingReference = preparedReferences[bookingIndex++]!;
-        const commissionMinor = Math.round((quote.totalMinor * quote.commissionBps) / 10_000);
-        const supplierAmountMinor = Math.max(0, quote.totalMinor - commissionMinor);
+        const bookingReference = preparedReferences[bookingIndex]!;
+        const lineDiscount = discountShares[bookingIndex] ?? 0;
+        bookingIndex += 1;
+        const lineTotalMinor = quote.totalMinor - lineDiscount;
+        const commissionMinor = Math.round((lineTotalMinor * quote.commissionBps) / 10_000);
+        const supplierAmountMinor = Math.max(0, lineTotalMinor - commissionMinor);
 
         const [booking] = await tx
           .insert(bookings)
@@ -530,7 +581,9 @@ export async function createCartCheckout(
             productTitleSnapshot: quote.productTitle,
             optionNameSnapshot: quote.optionName,
             currency: quote.currency,
-            totalMinor: quote.totalMinor,
+            totalMinor: lineTotalMinor,
+            discountMinor: lineDiscount,
+            couponCode: coupon?.code ?? null,
             commissionMinor,
             supplierAmountMinor,
             taxMinor: 0,
@@ -558,11 +611,41 @@ export async function createCartCheckout(
         groupBookingReferences.push(bookingReference);
       }
 
+      if (coupon) {
+        const [updated] = await tx
+          .update(coupons)
+          .set({
+            redemptionsCount: sql`${coupons.redemptionsCount} + 1`,
+            updatedAt: new Date(),
+          })
+          .where(
+            and(
+              eq(coupons.id, coupon.id),
+              eq(coupons.isActive, true),
+              sql`(${coupons.maxRedemptions} is null or ${coupons.redemptionsCount} < ${coupons.maxRedemptions})`,
+            ),
+          )
+          .returning();
+        if (!updated) throw new Error('coupon_used_up');
+
+        await tx.insert(couponRedemptions).values({
+          couponId: coupon.id,
+          checkoutGroupId: groupId,
+          codeSnapshot: coupon.code,
+          customerEmail: email,
+          amountMinor: coupon.discountMinor,
+          currency,
+        });
+      }
+
       return { groupId, bookingIds, bookingReferences: groupBookingReferences };
     });
   } catch (error) {
     if (error instanceof Error && error.message === 'sold_out') {
       return { ok: false, error: 'sold_out' };
+    }
+    if (error instanceof Error && error.message === 'coupon_used_up') {
+      return { ok: false, error: 'coupon_used_up' };
     }
     const cause = (error as { cause?: unknown })?.cause;
     console.error(
@@ -637,6 +720,7 @@ export async function createCartCheckout(
       redirectUrl: null,
       status: 'confirmed',
       totalMinor,
+      discountMinor,
       currency,
     };
   }
@@ -657,6 +741,7 @@ export async function createCartCheckout(
       redirectUrl: paymentResult.redirectUrl,
       status: 'requires_action',
       totalMinor,
+      discountMinor,
       currency,
     };
   }

@@ -297,7 +297,7 @@ async function seed() {
     { key: 'platform.name', value: 'TALAGO' },
     { key: 'platform.defaultLocale', value: 'en' },
     { key: 'platform.defaultCurrency', value: 'EUR' },
-    { key: 'platform.supportEmail', value: 'support@example.com' },
+    { key: 'platform.supportEmail', value: 'support@talago.travel' },
     { key: 'platform.commissionBps', value: 1500 },
     { key: 'company.legalName', value: '' },
     { key: 'company.registrationNumber', value: '' },
@@ -310,6 +310,29 @@ async function seed() {
   ];
   await db.insert(schema.settings).values(settings).onConflictDoNothing();
   console.log(`  ✔ ${settings.length} settings`);
+
+  const couponsSeed: (typeof schema.coupons.$inferInsert)[] = [
+    {
+      code: 'WELCOME10',
+      description: '10% off your first booking',
+      type: 'percent',
+      value: 10,
+      scope: 'all',
+      isActive: true,
+    },
+    {
+      code: 'REDSEA25',
+      description: '€25 off baskets over €150',
+      type: 'fixed',
+      value: 2500,
+      currency: 'EUR',
+      scope: 'all',
+      minSubtotalMinor: 15000,
+      isActive: true,
+    },
+  ];
+  await db.insert(schema.coupons).values(couponsSeed).onConflictDoNothing();
+  console.log(`  ✔ ${couponsSeed.length} discount codes`);
 
   console.log('✅ seed complete');
 }

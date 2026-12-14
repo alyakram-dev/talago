@@ -76,6 +76,9 @@ export const bookings = pgTable(
     supplierAmountMinor: integer('supplier_amount_minor').notNull().default(0),
     /** الضريبة إن وُجدت */
     taxMinor: integer('tax_minor').notNull().default(0),
+    /** الخصم المنسوب لهذا الحجز من كود السلة */
+    discountMinor: integer('discount_minor').notNull().default(0),
+    couponCode: text('coupon_code'),
     /** سعر الصرف المثبّت وقت الحجز */
     fxRateUsed: numeric('fx_rate_used', { precision: 18, scale: 8 }),
     fxBaseCurrency: text('fx_base_currency'),
@@ -125,6 +128,9 @@ export const checkoutGroups = pgTable(
     status: checkoutStatusEnum('status').notNull().default('pending'),
     currency: text('currency').notNull(),
     totalMinor: integer('total_minor').notNull(),
+    /** الخصم المطبَّق على السلة كلها */
+    discountMinor: integer('discount_minor').notNull().default(0),
+    couponCode: text('coupon_code'),
     idempotencyKey: text('idempotency_key'),
     specialRequests: text('special_requests'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

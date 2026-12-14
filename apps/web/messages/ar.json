@@ -189,7 +189,19 @@
     "error_too_many_guests": "عدد الضيوف أكبر من المسموح لأحد الخيارات.",
     "error_payment_failed": "تعذّر إتمام الدفع. حاول مرة أخرى.",
     "error_invalid_input": "راجع بياناتك وحاول مرة أخرى.",
-    "error_generic": "حدث خطأ ما. حاول مرة أخرى."
+    "error_generic": "حدث خطأ ما. حاول مرة أخرى.",
+    "couponPlaceholder": "كود الخصم",
+    "applyCoupon": "تطبيق",
+    "removeCoupon": "إزالة كود الخصم",
+    "subtotal": "المجموع الفرعي",
+    "error_coupon_not_found": "كود الخصم غير موجود.",
+    "error_coupon_inactive": "كود الخصم لم يعد مفعّلًا.",
+    "error_coupon_expired": "انتهت صلاحية كود الخصم.",
+    "error_coupon_not_started": "كود الخصم لم يبدأ بعد.",
+    "error_coupon_min_subtotal": "مجموع سلتك أقل من الحد الأدنى لهذا الكود.",
+    "error_coupon_used_up": "وصل كود الخصم للحد الأقصى للاستخدام.",
+    "error_coupon_scope": "هذا الكود لا ينطبق على عناصر سلتك.",
+    "error_coupon_currency": "هذا الكود يعمل بعملة مختلفة."
   },
   "Stays": {
     "checkInDate": "تسجيل الوصول",

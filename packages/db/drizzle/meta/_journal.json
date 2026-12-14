@@ -15,6 +15,13 @@
       "when": 1797199165636,
       "tag": "0001_sticky_catseye",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797240750541,
+      "tag": "0002_naive_maestro",
+      "breakpoints": true
     }
   ]
 }
