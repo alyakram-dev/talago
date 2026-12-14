@@ -1,1 +1,14 @@
-{}
+{
+  "Destinations": {
+    "staysCount": "{count} ubytování",
+    "staysEyebrow": "Zůstaňte o něco déle"
+  },
+  "Experience": {
+    "goodToKnow": "Dobré vědět",
+    "meeting": "Místo setkání",
+    "groupSize": "Velikost skupiny",
+    "freeCancelHours": "Bezplatné zrušení až {hours} h předem",
+    "maxGuests": "Až {count} hostů",
+    "instantBook": "Okamžité potvrzení"
+  }
+}

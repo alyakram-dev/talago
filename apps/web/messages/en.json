@@ -59,7 +59,13 @@
     "secure": "Secure your place",
     "guests": "Guests",
     "adults": "Adults",
-    "children": "Children"
+    "children": "Children",
+    "goodToKnow": "Good to know",
+    "meeting": "Meeting point",
+    "groupSize": "Group size",
+    "freeCancelHours": "Free cancellation up to {hours}h before",
+    "maxGuests": "Up to {count} guests",
+    "instantBook": "Instant confirmation"
   },
   "Footer": {
     "tagline": "Travel, made personal.",
@@ -184,7 +190,9 @@
     "egypt": "Egypt",
     "turkey": "Türkiye",
     "uae": "United Arab Emirates",
-    "experiencesCount": "{count} experiences"
+    "experiencesCount": "{count} experiences",
+    "staysCount": "{count} stays",
+    "staysEyebrow": "Stay a little longer"
   },
   "Explore": {
     "searchPlaceholder": "Search experiences, places, or activities",

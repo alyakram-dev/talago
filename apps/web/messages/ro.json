@@ -1,1 +1,14 @@
-{}
+{
+  "Destinations": {
+    "staysCount": "{count} sejururi",
+    "staysEyebrow": "Rămâi puțin mai mult"
+  },
+  "Experience": {
+    "goodToKnow": "Bine de știut",
+    "meeting": "Punct de întâlnire",
+    "groupSize": "Dimensiunea grupului",
+    "freeCancelHours": "Anulare gratuită cu până la {hours} ore înainte",
+    "maxGuests": "Până la {count} oaspeți",
+    "instantBook": "Confirmare instantanee"
+  }
+}

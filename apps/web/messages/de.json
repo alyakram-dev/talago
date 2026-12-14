@@ -58,7 +58,13 @@
     "secure": "Platz sichern",
     "guests": "Gäste",
     "adults": "Erwachsene",
-    "children": "Kinder"
+    "children": "Kinder",
+    "goodToKnow": "Gut zu wissen",
+    "meeting": "Treffpunkt",
+    "groupSize": "Gruppengröße",
+    "freeCancelHours": "Kostenlose Stornierung bis {hours} Std. vorher",
+    "maxGuests": "Bis zu {count} Gäste",
+    "instantBook": "Sofortige Bestätigung"
   },
   "Footer": {
     "tagline": "Reisen, persönlich gemacht.",
@@ -250,6 +256,8 @@
     "error_generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
   },
   "Destinations": {
-    "experiencesCount": "{count} Erlebnisse"
+    "experiencesCount": "{count} Erlebnisse",
+    "staysCount": "{count} Unterkünfte",
+    "staysEyebrow": "Bleiben Sie etwas länger"
   }
 }

@@ -1,1 +1,14 @@
-{}
+{
+  "Destinations": {
+    "staysCount": "{count} места за настаняване",
+    "staysEyebrow": "Останете малко по-дълго"
+  },
+  "Experience": {
+    "goodToKnow": "Добре е да знаете",
+    "meeting": "Място на среща",
+    "groupSize": "Размер на групата",
+    "freeCancelHours": "Безплатна отмяна до {hours} ч. преди",
+    "maxGuests": "До {count} гости",
+    "instantBook": "Мигновено потвърждение"
+  }
+}

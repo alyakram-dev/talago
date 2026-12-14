@@ -1,1 +1,14 @@
-{}
+{
+  "Destinations": {
+    "staysCount": "{count} pobytów",
+    "staysEyebrow": "Zostań na dłużej"
+  },
+  "Experience": {
+    "goodToKnow": "Warto wiedzieć",
+    "meeting": "Miejsce spotkania",
+    "groupSize": "Wielkość grupy",
+    "freeCancelHours": "Bezpłatna anulacja do {hours} godz. przed",
+    "maxGuests": "Do {count} gości",
+    "instantBook": "Natychmiastowe potwierdzenie"
+  }
+}

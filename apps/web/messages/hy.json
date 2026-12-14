@@ -1,1 +1,14 @@
-{}
+{
+  "Destinations": {
+    "staysCount": "{count} բնակատեղի",
+    "staysEyebrow": "Մնացեք մի փոքր ավելի երկար"
+  },
+  "Experience": {
+    "goodToKnow": "Լավ է իմանալ",
+    "meeting": "Հանդիպման վայր",
+    "groupSize": "Խմբի չափը",
+    "freeCancelHours": "Անվճար չեղարկում մինչև {hours} ժամ առաջ",
+    "maxGuests": "Մինչև {count} հյուր",
+    "instantBook": "Ակնթարթային հաստատում"
+  }
+}

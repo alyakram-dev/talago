@@ -1,4 +1,4 @@
-import { MapPin } from 'lucide-react';
+import { ArrowRight, Compass, MapPin, Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -61,66 +61,128 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   ]);
 
   const image = destination.heroImage ?? FALLBACK_IMAGES[slug] ?? FALLBACK_IMAGES.hurghada;
+  const country = COUNTRY[destination.countryCode] ?? destination.countryCode;
 
   return (
     <main id="main" className="flex min-h-screen flex-col">
       <SimpleHeader />
-      <section className="relative h-[440px] overflow-hidden text-white">
+
+      <section className="relative flex min-h-[520px] items-end overflow-hidden bg-[var(--deep)] text-white">
         <img
           src={image}
-          alt={destination.name}
+          alt={`${destination.name}, ${country}`}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-[#07344d]/55" />
-        <div className="container relative flex h-full flex-col justify-end pb-12">
-          <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[#ffad91]">
-            <MapPin size={15} /> {COUNTRY[destination.countryCode] ?? destination.countryCode}
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(4,30,45,0.88)_0%,rgba(7,52,77,0.55)_55%,rgba(7,52,77,0.15)_100%)]" />
+        <div className="container relative pb-14 pt-28">
+          <nav className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-white/65">
+            <Link href="/destinations" className="hover:text-white">
+              {t('title')}
+            </Link>
+            <span>/</span>
+            <span className="text-white">{destination.name}</span>
+          </nav>
+          <p className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[.22em] text-[#ffb499]">
+            <MapPin size={14} /> {country}
           </p>
-          <h1 className="display mt-3 text-6xl font-bold">{destination.name}</h1>
-          <p className="mt-3 max-w-xl text-white/80">
+          <h1 className="display mt-3 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            {destination.name}
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-white/80">
             {destination.intro ?? 'Sea days, desert nights, and the kind of welcome you remember.'}
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#things-to-do" className="btn btn-primary">
+              {t('thingsToDo', { name: destination.name })} <ArrowRight size={16} />
+            </a>
+            <Link href="/experiences" className="btn btn-ghost-light">
+              {t('viewAll')}
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="container py-16">
-        <div className="mb-10 flex items-end justify-between">
-          <div>
-            <p className="text-sm text-[var(--muted)]">{t('explore')}</p>
-            <h2 className="display mt-2 text-4xl font-bold">
-              {t('thingsToDo', { name: destination.name })}
-            </h2>
-          </div>
-          <Link href="/experiences" className="text-sm font-bold text-[var(--coral)]">
-            {t('viewAll')}
-          </Link>
+      <section className="border-b border-[var(--line)] bg-[var(--surface)]">
+        <div className="container grid gap-6 py-8 sm:grid-cols-3">
+          <Fact
+            icon={<Compass size={18} />}
+            value={String(destination.productCount)}
+            label={t('experiencesCount', { count: destination.productCount })}
+          />
+          <Fact
+            icon={<Sparkles size={18} />}
+            value={String(stays.length)}
+            label={t('staysCount', { count: stays.length })}
+          />
+          <Fact icon={<MapPin size={18} />} value={country} label={t('eyebrow')} />
         </div>
-        {experiences.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-[var(--line)] bg-white p-10 text-center text-sm text-[var(--muted)]">
-            {t('empty')}
-          </p>
-        ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {experiences.map((experience) => (
-              <ExperienceCard key={experience.slug} experience={experience} />
-            ))}
-          </div>
-        )}
+      </section>
 
-        {stays.length > 0 ? (
-          <>
-            <h2 className="display mt-16 text-3xl font-bold">
-              {t('stays', { name: destination.name })}
-            </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section id="things-to-do" className="section">
+        <div className="container">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div className="max-w-xl">
+              <p className="eyebrow">{t('explore')}</p>
+              <h2 className="mt-4 text-4xl sm:text-5xl">
+                {t('thingsToDo', { name: destination.name })}
+              </h2>
+            </div>
+            <Link href="/experiences" className="btn btn-outline">
+              {t('viewAll')} <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          {experiences.length === 0 ? (
+            <p className="mt-10 rounded-2xl border border-dashed border-[var(--line)] bg-white p-10 text-center text-sm text-[var(--muted)]">
+              {t('empty')}
+            </p>
+          ) : (
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {experiences.map((experience) => (
+                <ExperienceCard key={experience.slug} experience={experience} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {stays.length > 0 ? (
+        <section className="section-tight bg-[var(--sand)]">
+          <div className="container">
+            <p className="eyebrow">{t('staysEyebrow')}</p>
+            <h2 className="mt-4 text-4xl sm:text-5xl">{t('stays', { name: destination.name })}</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {stays.map((stay) => (
                 <ExperienceCard key={stay.slug} experience={stay} basePath="/stays" />
               ))}
             </div>
-          </>
-        ) : null}
-      </section>
+          </div>
+        </section>
+      ) : null}
+
       <SiteFooter />
     </main>
+  );
+}
+
+function Fact({
+  icon,
+  value,
+  label,
+}: {
+  icon: React.ReactNode;
+  value: string;
+  label: string;
+}) {
+  return (
+    <div className="flex items-center gap-4">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--sand)] text-[var(--coral)]">
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <div className="truncate text-xl font-bold text-[var(--deep)]">{value}</div>
+        <div className="truncate text-xs text-[var(--muted)]">{label}</div>
+      </div>
+    </div>
   );
 }

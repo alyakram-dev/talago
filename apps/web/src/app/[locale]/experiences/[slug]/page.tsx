@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Clock3, MapPin, Star, X } from 'lucide-react';
+import { ArrowLeft, Check, Clock3, MapPin, ShieldCheck, Star, Users, X } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -131,14 +131,27 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
               ) : null}
             </div>
 
-            {experience.meetingPoint ? (
-              <div className="mt-10 rounded-2xl border border-[var(--line)] bg-white p-5">
-                <h2 className="flex items-center gap-2 font-bold">
-                  <MapPin size={17} className="text-[var(--coral)]" /> Meeting point
-                </h2>
-                <p className="mt-2 text-sm text-[var(--muted)]">{experience.meetingPoint}</p>
-              </div>
-            ) : null}
+            <div className="mt-12">
+              <h2 className="text-2xl">{t('goodToKnow')}</h2>
+              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                <FactRow icon={<Clock3 size={17} />} label={t('duration')}>
+                  {experience.duration} {t('hours')}
+                </FactRow>
+                {experience.freeCancellationHours > 0 ? (
+                  <FactRow icon={<ShieldCheck size={17} />} label={t('instant')}>
+                    {t('freeCancelHours', { hours: experience.freeCancellationHours })}
+                  </FactRow>
+                ) : null}
+                <FactRow icon={<Users size={17} />} label={t('groupSize')}>
+                  {t('maxGuests', { count: experience.maxParticipants })}
+                </FactRow>
+                {experience.meetingPoint ? (
+                  <FactRow icon={<MapPin size={17} />} label={t('meeting')}>
+                    {experience.meetingPoint}
+                  </FactRow>
+                ) : null}
+              </dl>
+            </div>
           </div>
 
           {options.length > 0 ? (
@@ -193,6 +206,30 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
       </div>
       <SiteFooter />
     </main>
+  );
+}
+
+function FactRow({
+  icon,
+  label,
+  children,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex gap-3 rounded-xl border border-[var(--line)] bg-white p-4">
+      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--sand)] text-[var(--coral)]">
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <dt className="text-[11px] font-bold uppercase tracking-wide text-[var(--muted)]">
+          {label}
+        </dt>
+        <dd className="mt-0.5 text-sm font-semibold text-[var(--ink)]">{children}</dd>
+      </div>
+    </div>
   );
 }
 

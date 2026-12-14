@@ -58,7 +58,13 @@
     "secure": "احجز مكانك",
     "guests": "الضيوف",
     "adults": "بالغون",
-    "children": "أطفال"
+    "children": "أطفال",
+    "goodToKnow": "معلومات تهمك",
+    "meeting": "نقطة اللقاء",
+    "groupSize": "حجم المجموعة",
+    "freeCancelHours": "إلغاء مجاني حتى {hours} ساعة قبل",
+    "maxGuests": "حتى {count} ضيوف",
+    "instantBook": "تأكيد فوري"
   },
   "Footer": {
     "tagline": "السفر بطريقتك.",
@@ -283,6 +289,8 @@
     "error_generic": "حدث خطأ ما. حاول مرة أخرى."
   },
   "Destinations": {
-    "experiencesCount": "{count} تجربة"
+    "experiencesCount": "{count} تجربة",
+    "staysCount": "{count} إقامة",
+    "staysEyebrow": "ابقَ مدة أطول"
   }
 }

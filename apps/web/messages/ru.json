@@ -151,6 +151,16 @@
     "error_generic": "Что-то пошло не так. Попробуйте снова."
   },
   "Destinations": {
-    "experiencesCount": "{count} впечатлений"
+    "experiencesCount": "{count} впечатлений",
+    "staysCount": "{count} вариантов проживания",
+    "staysEyebrow": "Останьтесь подольше"
+  },
+  "Experience": {
+    "goodToKnow": "Полезно знать",
+    "meeting": "Место встречи",
+    "groupSize": "Размер группы",
+    "freeCancelHours": "Бесплатная отмена за {hours} ч.",
+    "maxGuests": "До {count} гостей",
+    "instantBook": "Мгновенное подтверждение"
   }
 }
