@@ -1,6 +1,7 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { listDestinations } from '@/lib/data/catalog';
@@ -28,7 +29,7 @@ export default async function DestinationsPage() {
   const destinations = await listDestinations(locale);
 
   return (
-    <main>
+    <main id="main" className="flex min-h-screen flex-col">
       <SimpleHeader />
       <section className="bg-[var(--sand)] py-16">
         <div className="container">
@@ -75,6 +76,7 @@ export default async function DestinationsPage() {
           ))}
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ExperienceCard } from '@/components/experience-card';
+import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getDestination, listExperiences } from '@/lib/data/catalog';
@@ -61,7 +62,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const image = destination.heroImage ?? FALLBACK_IMAGES[slug] ?? FALLBACK_IMAGES.hurghada;
 
   return (
-    <main>
+    <main id="main" className="flex min-h-screen flex-col">
       <SimpleHeader />
       <section className="relative h-[440px] overflow-hidden text-white">
         <img
@@ -118,6 +119,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
           </>
         ) : null}
       </section>
+      <SiteFooter />
     </main>
   );
 }

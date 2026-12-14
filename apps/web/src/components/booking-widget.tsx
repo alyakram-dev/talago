@@ -157,7 +157,7 @@ export function BookingWidget({
           <select
             value={optionId}
             onChange={(e) => changeOption(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-[var(--line)] px-4 py-3 font-normal"
+            className="field mt-2 font-normal"
           >
             {options.map((o) => (
               <option key={o.id} value={o.id}>
@@ -175,7 +175,7 @@ export function BookingWidget({
         id="bw-date"
         value={date}
         onChange={(e) => changeDate(e.target.value)}
-        className="mt-2 w-full rounded-xl border border-[var(--line)] px-4 py-3"
+        className="field mt-2"
       >
         {dates.length === 0 ? <option value="">{labels.soldOut}</option> : null}
         {dates.map((d) => (
@@ -247,7 +247,7 @@ export function BookingWidget({
         type="button"
         onClick={continueToCheckout}
         disabled={!isAvailable}
-        className="mt-4 w-full rounded-xl bg-[var(--coral)] py-4 font-bold text-white transition hover:bg-[#d85e40] disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn btn-primary btn-lg mt-4 w-full disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isAvailable ? labels.book : labels.soldOut}
       </button>
@@ -255,7 +255,7 @@ export function BookingWidget({
         type="button"
         onClick={addCurrentToCart}
         disabled={!isAvailable}
-        className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--deep)] py-3.5 text-sm font-bold text-[var(--deep)] transition hover:bg-[#f2f7f6] disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn btn-outline mt-2 w-full disabled:cursor-not-allowed disabled:opacity-50"
       >
         <ShoppingBag size={16} />
         {added ? tCart('added') : tCart('addToCart')}

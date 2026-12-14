@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ReviewList } from '@/components/review-list';
+import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { StayBookingPanel } from '@/components/stay-booking-panel';
 import { Link } from '@/i18n/navigation';
@@ -60,7 +61,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
   const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
 
   return (
-    <main>
+    <main id="main" className="flex min-h-screen flex-col">
       <SimpleHeader />
       <div className="container py-8">
         <Link
@@ -160,6 +161,7 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           <ReviewList reviews={reviews} locale={locale} empty={tr('empty')} reply={tr('reply')} />
         </section>
       </div>
+      <SiteFooter />
     </main>
   );
 }

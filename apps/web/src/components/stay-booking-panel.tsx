@@ -97,7 +97,7 @@ export function StayBookingPanel({
             value={checkIn}
             min={checkInDefault}
             onChange={(e) => changeCheckIn(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[var(--line)] px-3 py-2.5 text-sm font-normal text-[var(--ink)]"
+            className="field mt-1.5 text-sm font-normal text-[var(--ink)]"
           />
         </label>
         <label className="block text-xs font-bold text-[var(--muted)]">
@@ -109,7 +109,7 @@ export function StayBookingPanel({
             value={checkOut}
             min={addDays(checkIn, 1)}
             onChange={(e) => setCheckOut(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[var(--line)] px-3 py-2.5 text-sm font-normal text-[var(--ink)]"
+            className="field mt-1.5 text-sm font-normal text-[var(--ink)]"
           />
         </label>
       </div>
@@ -150,7 +150,7 @@ export function StayBookingPanel({
         type="button"
         onClick={bookStay}
         disabled={!valid}
-        className="mt-4 w-full rounded-xl bg-[var(--coral)] py-4 font-bold text-white transition hover:bg-[#d85e40] disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn btn-primary btn-lg mt-4 w-full disabled:cursor-not-allowed disabled:opacity-50"
       >
         {t('bookStay')}
       </button>
@@ -158,7 +158,7 @@ export function StayBookingPanel({
         type="button"
         onClick={addStay}
         disabled={!valid}
-        className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--deep)] py-3.5 text-sm font-bold text-[var(--deep)] transition hover:bg-[#f2f7f6] disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn btn-outline mt-2 w-full disabled:cursor-not-allowed disabled:opacity-50"
       >
         <ShoppingBag size={16} />
         {added ? tCart('added') : tCart('addToCart')}

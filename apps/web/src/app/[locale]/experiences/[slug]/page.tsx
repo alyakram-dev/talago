@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { BookingWidget } from '@/components/booking-widget';
 import { ReviewList } from '@/components/review-list';
+import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getExperienceDetail } from '@/lib/data/catalog';
@@ -58,7 +59,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
     .filter((option) => option.adultMinor > 0);
 
   return (
-    <main>
+    <main id="main" className="flex min-h-screen flex-col">
       <SimpleHeader />
       <div className="container py-8">
         <Link
@@ -173,6 +174,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
           <ReviewList reviews={reviews} locale={locale} empty={tr('empty')} reply={tr('reply')} />
         </section>
       </div>
+      <SiteFooter />
     </main>
   );
 }
