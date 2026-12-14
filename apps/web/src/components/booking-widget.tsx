@@ -54,6 +54,14 @@ export function BookingWidget({
     adults: string;
     children: string;
     soldOut: string;
+    from: string;
+    perPerson: string;
+    option: string;
+    time: string;
+    left: string;
+    total: string;
+    instant: string;
+    freeCancel: string;
   };
 }) {
   const router = useRouter();
@@ -143,17 +151,17 @@ export function BookingWidget({
     <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-5 shadow-soft sm:p-7 lg:sticky lg:top-8">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <div className="text-sm text-[var(--muted)]">From</div>
+          <div className="text-sm text-[var(--muted)]">{labels.from}</div>
           <div className="text-2xl font-bold sm:text-3xl">
             {option ? formatMoney(option.adultMinor, currency, locale) : '—'}{' '}
-            <span className="text-sm font-normal text-[var(--muted)]">/ person</span>
+            <span className="text-sm font-normal text-[var(--muted)]">/ {labels.perPerson}</span>
           </div>
         </div>
       </div>
 
       {options.length > 1 ? (
         <label className="mt-6 block text-sm font-bold">
-          Option
+          {labels.option}
           <select
             value={optionId}
             onChange={(e) => changeOption(e.target.value)}
@@ -192,7 +200,7 @@ export function BookingWidget({
       {times.length > 0 ? (
         <div className="mt-4">
           <div className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
-            Time
+            {labels.time}
           </div>
           <div className="flex flex-wrap gap-2">
             {times.map((s) => (
@@ -207,7 +215,7 @@ export function BookingWidget({
                 }`}
               >
                 {s.startTime?.slice(0, 5) ?? '—'}
-                <span className="ms-1 text-[10px] opacity-70">{s.remaining} left</span>
+                <span className="ms-1 text-[10px] opacity-70">{s.remaining} {labels.left}</span>
               </button>
             ))}
           </div>
@@ -242,7 +250,7 @@ export function BookingWidget({
       </div>
 
       <div className="mt-5 flex items-center justify-between rounded-xl bg-[#f7f8f8] px-4 py-3 text-sm">
-        <span className="text-[var(--muted)]">Total</span>
+        <span className="text-[var(--muted)]">{labels.total}</span>
         <b className="text-lg">{formatMoney(totalMinor, currency, locale)}</b>
       </div>
 
@@ -266,12 +274,11 @@ export function BookingWidget({
       <div className="mt-5 space-y-3 text-sm text-[var(--muted)]">
         {instantConfirmation ? (
           <p className="flex gap-2">
-            <ShieldCheck size={17} className="shrink-0 text-[var(--coral)]" /> Instant confirmation
+            <ShieldCheck size={17} className="shrink-0 text-[var(--coral)]" /> {labels.instant}
           </p>
         ) : null}
         <p className="flex gap-2">
-          <Check size={17} className="shrink-0 text-[var(--coral)]" /> Free cancellation up to{' '}
-          {freeCancellationHours}h before
+          <Check size={17} className="shrink-0 text-[var(--coral)]" /> {labels.freeCancel}
         </p>
       </div>
     </aside>

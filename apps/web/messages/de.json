@@ -64,7 +64,15 @@
     "groupSize": "Gruppengröße",
     "freeCancelHours": "Kostenlose Stornierung bis {hours} Std. vorher",
     "maxGuests": "Bis zu {count} Gäste",
-    "instantBook": "Sofortige Bestätigung"
+    "instantBook": "Sofortige Bestätigung",
+    "backToAll": "Alle Erlebnisse",
+    "date": "Datum",
+    "soldOut": "Ausverkauft",
+    "option": "Option",
+    "time": "Uhrzeit",
+    "spotsLeft": "frei",
+    "total": "Gesamt",
+    "freeCancelWidget": "Kostenlose Stornierung bis {hours} Std. vorher"
   },
   "Footer": {
     "tagline": "Reisen, persönlich gemacht.",

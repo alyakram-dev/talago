@@ -9,6 +9,14 @@
     "groupSize": "Dimensiunea grupului",
     "freeCancelHours": "Anulare gratuită cu până la {hours} ore înainte",
     "maxGuests": "Până la {count} oaspeți",
-    "instantBook": "Confirmare instantanee"
+    "instantBook": "Confirmare instantanee",
+    "backToAll": "Toate experiențele",
+    "date": "Data",
+    "soldOut": "Epuizat",
+    "option": "Opțiune",
+    "time": "Ora",
+    "spotsLeft": "locuri",
+    "total": "Total",
+    "freeCancelWidget": "Anulare gratuită cu până la {hours} ore înainte"
   }
 }

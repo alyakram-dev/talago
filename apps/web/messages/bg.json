@@ -9,6 +9,14 @@
     "groupSize": "Размер на групата",
     "freeCancelHours": "Безплатна отмяна до {hours} ч. преди",
     "maxGuests": "До {count} гости",
-    "instantBook": "Мигновено потвърждение"
+    "instantBook": "Мигновено потвърждение",
+    "backToAll": "Всички преживявания",
+    "date": "Дата",
+    "soldOut": "Разпродадено",
+    "option": "Опция",
+    "time": "Час",
+    "spotsLeft": "свободни",
+    "total": "Общо",
+    "freeCancelWidget": "Безплатна отмяна до {hours} ч. преди"
   }
 }

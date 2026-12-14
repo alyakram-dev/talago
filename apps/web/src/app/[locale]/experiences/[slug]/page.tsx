@@ -83,7 +83,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
           href="/experiences"
           className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--deep)] sm:mb-8"
         >
-          <ArrowLeft size={16} /> All experiences
+          <ArrowLeft size={16} /> {t('backToAll')}
         </Link>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-12 lg:items-start">
           <div className="min-w-0">
@@ -174,11 +174,19 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
               freeCancellationHours={experience.freeCancellationHours}
               labels={{
                 book: t('book'),
-                date: 'Date',
+                date: t('date'),
                 guests: t('guests'),
                 adults: t('adults'),
                 children: t('children'),
-                soldOut: 'Sold out',
+                soldOut: t('soldOut'),
+                from: t('from'),
+                perPerson: t('perPerson'),
+                option: t('option'),
+                time: t('time'),
+                left: t('spotsLeft'),
+                total: t('total'),
+                instant: t('instant'),
+                freeCancel: t('freeCancelWidget', { hours: experience.freeCancellationHours }),
               }}
             />
           ) : (

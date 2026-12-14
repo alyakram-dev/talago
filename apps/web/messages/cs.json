@@ -9,6 +9,14 @@
     "groupSize": "Velikost skupiny",
     "freeCancelHours": "Bezplatné zrušení až {hours} h předem",
     "maxGuests": "Až {count} hostů",
-    "instantBook": "Okamžité potvrzení"
+    "instantBook": "Okamžité potvrzení",
+    "backToAll": "Všechny zážitky",
+    "date": "Datum",
+    "soldOut": "Vyprodáno",
+    "option": "Možnost",
+    "time": "Čas",
+    "spotsLeft": "volných",
+    "total": "Celkem",
+    "freeCancelWidget": "Bezplatné zrušení až {hours} h předem"
   }
 }

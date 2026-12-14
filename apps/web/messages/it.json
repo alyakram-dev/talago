@@ -9,6 +9,14 @@
     "groupSize": "Dimensione del gruppo",
     "freeCancelHours": "Cancellazione gratuita fino a {hours} h prima",
     "maxGuests": "Fino a {count} ospiti",
-    "instantBook": "Conferma immediata"
+    "instantBook": "Conferma immediata",
+    "backToAll": "Tutte le esperienze",
+    "date": "Data",
+    "soldOut": "Esaurito",
+    "option": "Opzione",
+    "time": "Ora",
+    "spotsLeft": "posti",
+    "total": "Totale",
+    "freeCancelWidget": "Cancellazione gratuita fino a {hours} h prima"
   }
 }

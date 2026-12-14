@@ -9,6 +9,14 @@
     "groupSize": "Խմբի չափը",
     "freeCancelHours": "Անվճար չեղարկում մինչև {hours} ժամ առաջ",
     "maxGuests": "Մինչև {count} հյուր",
-    "instantBook": "Ակնթարթային հաստատում"
+    "instantBook": "Ակնթարթային հաստատում",
+    "backToAll": "Բոլոր փորձառությունները",
+    "date": "Ամսաթիվ",
+    "soldOut": "Վաճառված է",
+    "option": "Տարբերակ",
+    "time": "Ժամ",
+    "spotsLeft": "ազատ",
+    "total": "Ընդամենը",
+    "freeCancelWidget": "Անվճար չեղարկում մինչև {hours} ժամ առաջ"
   }
 }

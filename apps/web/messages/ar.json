@@ -64,7 +64,15 @@
     "groupSize": "حجم المجموعة",
     "freeCancelHours": "إلغاء مجاني حتى {hours} ساعة قبل",
     "maxGuests": "حتى {count} ضيوف",
-    "instantBook": "تأكيد فوري"
+    "instantBook": "تأكيد فوري",
+    "backToAll": "كل التجارب",
+    "date": "التاريخ",
+    "soldOut": "غير متاح",
+    "option": "الخيار",
+    "time": "الوقت",
+    "spotsLeft": "متبقٍ",
+    "total": "الإجمالي",
+    "freeCancelWidget": "إلغاء مجاني حتى {hours} ساعة قبل الموعد"
   },
   "Footer": {
     "tagline": "السفر بطريقتك.",

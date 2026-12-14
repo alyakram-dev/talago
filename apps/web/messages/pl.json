@@ -9,6 +9,14 @@
     "groupSize": "Wielkość grupy",
     "freeCancelHours": "Bezpłatna anulacja do {hours} godz. przed",
     "maxGuests": "Do {count} gości",
-    "instantBook": "Natychmiastowe potwierdzenie"
+    "instantBook": "Natychmiastowe potwierdzenie",
+    "backToAll": "Wszystkie przeżycia",
+    "date": "Data",
+    "soldOut": "Brak miejsc",
+    "option": "Opcja",
+    "time": "Godzina",
+    "spotsLeft": "wolnych",
+    "total": "Razem",
+    "freeCancelWidget": "Bezpłatna anulacja do {hours} godz. przed"
   }
 }

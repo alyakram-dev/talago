@@ -65,7 +65,15 @@
     "groupSize": "Group size",
     "freeCancelHours": "Free cancellation up to {hours}h before",
     "maxGuests": "Up to {count} guests",
-    "instantBook": "Instant confirmation"
+    "instantBook": "Instant confirmation",
+    "backToAll": "All experiences",
+    "date": "Date",
+    "soldOut": "Sold out",
+    "option": "Option",
+    "time": "Time",
+    "spotsLeft": "left",
+    "total": "Total",
+    "freeCancelWidget": "Free cancellation up to {hours}h before"
   },
   "Footer": {
     "tagline": "Travel, made personal.",
