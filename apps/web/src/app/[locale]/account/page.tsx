@@ -32,14 +32,14 @@ export default async function AccountPage() {
   return (
     <main id="main" className="flex min-h-screen flex-col bg-[#faf9f6]">
       <SimpleHeader />
-      <div className="container max-w-5xl flex-1 py-12 lg:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+      <div className="container max-w-5xl flex-1 py-8 sm:py-12 lg:py-16">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+          <div className="min-w-0">
             <p className="eyebrow">{t('eyebrow')}</p>
-            <h1 className="display mt-2 text-4xl font-bold">{session.fullName || t('title')}</h1>
-            <p className="mt-2 text-sm text-[var(--muted)]">{session.email}</p>
+            <h1 className="display mt-2 text-[clamp(2rem,6vw,2.8rem)] font-bold break-words">{session.fullName || t('title')}</h1>
+            <p className="mt-2 break-all text-sm text-[var(--muted)]">{session.email}</p>
           </div>
-          <Link href="/experiences" className="btn btn-dark">
+          <Link href="/experiences" className="btn btn-dark w-full sm:w-auto">
             {t('browse')}
           </Link>
         </div>

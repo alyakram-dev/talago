@@ -8,12 +8,12 @@ export async function SiteFooter() {
 
   return (
     <footer className="mt-auto border-t border-[var(--line)] bg-[var(--sand)]">
-      <div className="container grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-8">
+      <div className="container grid gap-10 py-12 sm:py-16 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-8">
         <div>
           <div className="display text-3xl font-bold tracking-[-.08em] text-[var(--deep)]">
             TALAGO<span className="text-[var(--coral)]">.</span>
           </div>
-          <p className="mt-3 max-w-xs text-sm leading-6 text-[var(--muted)]">{t('tagline')}</p>
+          <p className="mt-3 max-w-xs text-sm leading-7 text-[var(--muted)]">{t('tagline')}</p>
         </div>
 
         <div>

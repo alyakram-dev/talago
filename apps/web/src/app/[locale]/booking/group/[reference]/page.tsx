@@ -1,6 +1,7 @@
 import { BedDouble, CalendarDays, CheckCircle2, Clock3, Ticket, XCircle } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getCheckoutGroupByReference } from '@/lib/data/cart';
@@ -34,10 +35,10 @@ export default async function GroupBookingPage({
   const pending = !confirmed && !cancelled;
 
   return (
-    <main className="bg-[#f7f8f8]">
+    <main id="main" className="flex min-h-screen flex-col bg-[#f7f8f8]">
       <SimpleHeader />
-      <div className="container max-w-4xl py-10 lg:py-16">
-        <div className="rounded-[1.5rem] border border-[var(--line)] bg-white p-7 shadow-soft sm:p-10">
+      <div className="container max-w-4xl flex-1 py-8 sm:py-10 lg:py-16">
+        <div className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5 shadow-soft sm:p-8 lg:p-10">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             {confirmed ? (
               <CheckCircle2 size={54} className="text-emerald-600" />
@@ -47,7 +48,7 @@ export default async function GroupBookingPage({
               <Ticket size={54} className="text-[var(--coral)]" />
             )}
             <div>
-              <h1 className="display text-3xl font-bold sm:text-4xl">
+              <h1 className="display text-[clamp(1.9rem,5.5vw,2.6rem)] font-bold leading-[1.1]">
                 {confirmed
                   ? t('confirmedTitle')
                   : cancelled
@@ -120,7 +121,7 @@ export default async function GroupBookingPage({
                   <img
                     src={booking.image}
                     alt={booking.productTitle}
-                    className="h-24 w-full rounded-xl object-cover sm:w-32"
+                    className="h-40 w-full rounded-xl object-cover sm:h-24 sm:w-32 sm:shrink-0"
                   />
                 ) : null}
                 <div className="min-w-0 flex-1">
@@ -172,22 +173,17 @@ export default async function GroupBookingPage({
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/experiences"
-              className="rounded-full bg-[var(--deep)] px-6 py-3 text-sm font-bold text-white"
-            >
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/experiences" className="btn btn-dark w-full sm:w-auto">
               {tCart('browse')}
             </Link>
-            <Link
-              href="/account"
-              className="rounded-full border border-[var(--line)] px-6 py-3 text-sm font-bold text-[var(--deep)]"
-            >
+            <Link href="/account" className="btn btn-outline w-full sm:w-auto">
               {tCart('myBookings')}
             </Link>
           </div>
         </div>
       </div>
+      <SiteFooter />
     </main>
   );
 }

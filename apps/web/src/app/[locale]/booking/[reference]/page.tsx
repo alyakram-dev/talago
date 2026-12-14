@@ -44,8 +44,8 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
   return (
     <main id="main" className="flex min-h-screen flex-col bg-[#faf9f6]">
       <SimpleHeader />
-      <div className="container max-w-4xl py-10 lg:py-16">
-        <div className="rounded-[1.5rem] border border-[var(--line)] bg-white p-7 shadow-soft sm:p-10">
+      <div className="container max-w-4xl py-8 sm:py-10 lg:py-16">
+        <div className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5 shadow-soft sm:p-8 lg:p-10">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             {confirmed ? (
               <CheckCircle2 size={54} className="text-emerald-600" />
@@ -55,14 +55,14 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
               <Ticket size={54} className="text-[var(--coral)]" />
             )}
             <div>
-              <h1 className="display text-3xl font-bold sm:text-4xl">
+              <h1 className="display text-[clamp(1.9rem,5.5vw,2.6rem)] font-bold leading-[1.1]">
                 {confirmed
                   ? t('confirmedTitle')
                   : cancelled
                     ? t('status_cancelled')
                     : t('pendingTitle')}
               </h1>
-              <p className="mt-2 text-sm text-[var(--muted)]">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 {confirmed ? t('confirmedText') : cancelled ? t('nonRefundable') : t('pendingText')}
               </p>
             </div>
@@ -132,7 +132,7 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 border-t border-[var(--line)] pt-6 text-sm sm:grid-cols-2">
+          <div className="mt-8 grid gap-8 border-t border-[var(--line)] pt-6 text-sm sm:grid-cols-2 sm:gap-6">
             <div>
               <h3 className="font-bold">{tb('summary')}</h3>
               <ul className="mt-3 space-y-2 text-[var(--muted)]">

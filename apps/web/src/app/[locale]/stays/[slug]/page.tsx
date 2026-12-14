@@ -80,22 +80,22 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SimpleHeader />
-      <div className="container py-8">
+      <div className="container py-6 sm:py-8">
         <Link
           href="/stays"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-[var(--muted)]"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--deep)] sm:mb-8"
         >
           <ArrowLeft size={16} /> {t('back')}
         </Link>
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_.85fr]">
-          <div>
-            <div className="aspect-[1.4] overflow-hidden rounded-[1.5rem] bg-[#dce8e8]">
-              <img src={stay.image} alt={stay.title} className="h-full w-full object-cover" />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:items-start lg:gap-12">
+          <div className="min-w-0">
+            <div className="overflow-hidden rounded-[1.25rem] bg-[#dce8e8] sm:rounded-[1.5rem]">
+              <img src={stay.image} alt={stay.title} className="aspect-[4/3] h-full w-full object-cover sm:aspect-[5/4] lg:aspect-[4/3]" />
             </div>
-            <h1 className="display mt-7 text-4xl font-bold sm:text-5xl">{stay.title}</h1>
-            <div className="mt-4 flex flex-wrap gap-5 text-sm text-[var(--muted)]">
+            <h1 className="display mt-6 text-[clamp(2rem,6vw,3.25rem)] font-bold leading-[1.06] sm:mt-7">{stay.title}</h1>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--muted)]">
               <span className="flex items-center gap-2">
-                <MapPin size={16} /> {stay.destinationName}
+                <MapPin size={16} className="shrink-0" /> {stay.destinationName}
               </span>
               {stay.ratingCount > 0 ? (
                 <span className="flex items-center gap-1 text-[var(--ink)]">
@@ -105,10 +105,10 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
                 </span>
               ) : null}
               <span className="flex items-center gap-2">
-                <Clock3 size={16} /> {t('checkIn')}
+                <Clock3 size={16} className="shrink-0" /> {t('checkIn')}
               </span>
             </div>
-            <p className="mt-8 text-lg leading-8 text-[var(--muted)]">{stay.description}</p>
+            <p className="mt-6 max-w-3xl text-base leading-7 text-[var(--muted)] sm:mt-8 sm:text-lg sm:leading-8">{stay.description}</p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {stay.included.length > 0 ? (
@@ -142,9 +142,9 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
               checkInDefault={tomorrow}
             />
           ) : (
-            <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-7 shadow-soft lg:sticky lg:top-8">
+            <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-5 shadow-soft sm:p-7 lg:sticky lg:top-8">
               <div className="text-sm text-[var(--muted)]">{t('from')}</div>
-              <div className="mt-1 text-3xl font-bold">
+              <div className="mt-1 text-2xl font-bold sm:text-3xl">
                 {from ? formatMoney(from.amountMinor, from.currency, locale) : '—'}{' '}
                 <span className="text-sm font-normal text-[var(--muted)]">/ {t('night')}</span>
               </div>

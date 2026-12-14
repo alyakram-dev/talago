@@ -80,14 +80,14 @@ export function StayBookingPanel({
   }
 
   return (
-    <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-7 shadow-soft lg:sticky lg:top-8">
+    <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-5 shadow-soft sm:p-7 lg:sticky lg:top-8">
       <div className="text-sm text-[var(--muted)]">{t('from')}</div>
-      <div className="mt-1 text-3xl font-bold">
+      <div className="mt-1 text-2xl font-bold sm:text-3xl">
         {formatMoney(option.adultMinor, option.currency, locale)}{' '}
         <span className="text-sm font-normal text-[var(--muted)]">/ {t('night')}</span>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-3">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <label className="block text-xs font-bold text-[var(--muted)]">
           <span className="flex items-center gap-1.5">
             <CalendarDays size={13} className="text-[var(--coral)]" /> {t('checkInDate')}
@@ -185,27 +185,27 @@ function Quantity({
   onChange: (value: number) => void;
 }) {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm">
-      <span>{label}</span>
-      <div className="flex items-center gap-3">
+    <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--line)] px-4 py-3 text-sm">
+      <span className="min-w-0">{label}</span>
+      <div className="flex shrink-0 items-center gap-3">
         <button
           type="button"
           aria-label={`Decrease ${label}`}
           disabled={value <= min}
           onClick={() => onChange(Math.max(min, value - 1))}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line)] disabled:opacity-40"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] transition hover:border-[var(--deep)] disabled:opacity-40"
         >
-          <Minus size={13} />
+          <Minus size={14} />
         </button>
-        <span className="w-4 text-center font-bold">{value}</span>
+        <span className="w-5 text-center font-bold tabular-nums">{value}</span>
         <button
           type="button"
           aria-label={`Increase ${label}`}
           disabled={value >= max}
           onClick={() => onChange(Math.min(max, value + 1))}
-          className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line)] disabled:opacity-40"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] transition hover:border-[var(--deep)] disabled:opacity-40"
         >
-          <Plus size={13} />
+          <Plus size={14} />
         </button>
       </div>
     </div>
