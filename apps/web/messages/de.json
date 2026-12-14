@@ -221,5 +221,12 @@
     "perNight": "/ Nacht",
     "topRated": "Top bewertet",
     "hoursShort": "Std."
+  },
+  "Account": {
+    "basketsTitle": "Ihre Warenkörbe",
+    "basketsHint": "Warenkörbe mit mehreren Buchungen in einer Zahlung.",
+    "basketItems": "{count} Buchungen",
+    "basketDiscount": "Rabatt",
+    "viewBasket": "Warenkorb öffnen"
   }
 }

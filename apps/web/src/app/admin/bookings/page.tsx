@@ -1,4 +1,4 @@
-import { CalendarDays, CircleCheck, Clock3, WalletCards } from 'lucide-react';
+import { CalendarDays, CircleCheck, Clock3, Download, WalletCards } from 'lucide-react';
 import Link from 'next/link';
 import { bookingStats, listBookings } from '@/lib/data/admin';
 import { AdminBar, EmptyState, formatMoney, StatCard, StatusBadge } from '../_ui';
@@ -13,6 +13,14 @@ export default async function AdminBookings() {
       <AdminBar
         title="Bookings"
         subtitle="Every reservation, payment status, and supplier reference."
+        action={
+          <a
+            href="/api/admin/bookings/export"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-bold text-[var(--deep)] transition hover:border-[var(--deep)]"
+          >
+            <Download size={15} /> Export CSV
+          </a>
+        }
       />
       <div className="p-6 lg:p-10">
         <div className="grid gap-4 sm:grid-cols-3">

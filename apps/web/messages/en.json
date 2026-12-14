@@ -139,7 +139,12 @@
     "emptyTitle": "No trips yet",
     "emptyText": "Your bookings will appear here as soon as you reserve an experience.",
     "browse": "Browse experiences",
-    "total": "Total"
+    "total": "Total",
+    "basketsTitle": "Your baskets",
+    "basketsHint": "Baskets that contain more than one booking in a single payment.",
+    "basketItems": "{count} bookings",
+    "basketDiscount": "Discount",
+    "viewBasket": "Open basket"
   },
   "Stays": {
     "eyebrow": "Stay a little longer",

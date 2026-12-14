@@ -17,7 +17,7 @@ import {
   slotHolds,
   suppliers,
 } from '@talago/db';
-import { and, asc, desc, eq, gte, lte, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, inArray, lte, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { confirmBooking, getCheckoutQuote } from '@/lib/data/booking';
 import {
@@ -849,18 +849,101 @@ export async function cancelCheckoutGroup(groupId: string, reason: string) {
     .where(eq(checkoutGroups.id, groupId));
 }
 
-export async function listCustomerCheckoutGroups(customerId: string) {
+export type CustomerBasket = {
+  reference: string;
+  status: string;
+  totalMinor: number;
+  discountMinor: number;
+  couponCode: string | null;
+  currency: string;
+  createdAt: Date;
+  items: Array<{
+    reference: string;
+    title: string;
+    image: string | null;
+    serviceDate: string;
+    serviceEndDate: string | null;
+    nights: number | null;
+    type: 'experience' | 'stay' | 'transfer';
+    totalMinor: number;
+  }>;
+};
+
+/** سلات العميل الكاملة (المجموعة + عناصرها) — للحساب الشخصي */
+export async function listCustomerBaskets(input: {
+  customerId?: string;
+  email?: string;
+}): Promise<CustomerBasket[]> {
   const db = getDb();
-  return db
+  const condition = input.customerId
+    ? eq(checkoutGroups.customerId, input.customerId)
+    : input.email
+      ? eq(checkoutGroups.customerEmail, input.email.toLowerCase())
+      : sql`false`;
+
+  const groups = await db
     .select({
+      id: checkoutGroups.id,
       reference: checkoutGroups.reference,
       status: checkoutGroups.status,
       totalMinor: checkoutGroups.totalMinor,
+      discountMinor: checkoutGroups.discountMinor,
+      couponCode: checkoutGroups.couponCode,
       currency: checkoutGroups.currency,
       createdAt: checkoutGroups.createdAt,
     })
     .from(checkoutGroups)
-    .where(eq(checkoutGroups.customerId, customerId))
+    .where(condition)
     .orderBy(desc(checkoutGroups.createdAt))
     .limit(20);
+
+  if (groups.length === 0) return [];
+
+  const items = await db
+    .select({
+      checkoutGroupId: bookings.checkoutGroupId,
+      reference: bookings.reference,
+      title: bookings.productTitleSnapshot,
+      serviceDate: bookings.serviceDate,
+      serviceEndDate: bookings.serviceEndDate,
+      nights: bookings.nights,
+      totalMinor: bookings.totalMinor,
+      type: products.type,
+      image: sql<string | null>`(
+        select pm.url from product_media pm
+        where pm.product_id = ${bookings.productId} and pm.kind = 'image'
+        order by pm.is_cover desc, pm.sort_order asc limit 1
+      )`,
+    })
+    .from(bookings)
+    .innerJoin(products, eq(products.id, bookings.productId))
+    .where(
+      inArray(
+        bookings.checkoutGroupId,
+        groups.map((group) => group.id),
+      ),
+    )
+    .orderBy(asc(bookings.createdAt));
+
+  return groups.map((group) => ({
+    reference: group.reference,
+    status: group.status,
+    totalMinor: group.totalMinor,
+    discountMinor: group.discountMinor,
+    couponCode: group.couponCode,
+    currency: group.currency,
+    createdAt: group.createdAt,
+    items: items
+      .filter((item) => item.checkoutGroupId === group.id)
+      .map((item) => ({
+        reference: item.reference,
+        title: item.title,
+        image: item.image,
+        serviceDate: item.serviceDate,
+        serviceEndDate: item.serviceEndDate,
+        nights: item.nights,
+        type: item.type,
+        totalMinor: item.totalMinor,
+      })),
+  }));
 }

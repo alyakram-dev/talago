@@ -122,5 +122,12 @@
   },
   "Booking": {
     "discount": "Скидка"
+  },
+  "Account": {
+    "basketsTitle": "Ваши корзины",
+    "basketsHint": "Корзины с несколькими бронями в одном платеже.",
+    "basketItems": "{count} броней",
+    "basketDiscount": "Скидка",
+    "viewBasket": "Открыть корзину"
   }
 }

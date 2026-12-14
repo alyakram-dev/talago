@@ -6,6 +6,7 @@ import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getSession } from '@/lib/auth';
 import { listCustomerBookings } from '@/lib/data/booking';
+import { listCustomerBaskets } from '@/lib/data/cart';
 import { listReviewableBookings } from '@/lib/data/reviews';
 import { formatMoney } from '@/lib/format';
 import { ReviewForm } from './review-form';
@@ -19,12 +20,13 @@ export default async function AccountPage() {
     redirect(`/login?next=${encodeURIComponent(`/${locale}/account`)}`);
   }
 
-  const [t, tb, tr, bookings, reviewable] = await Promise.all([
+  const [t, tb, tr, bookings, reviewable, baskets] = await Promise.all([
     getTranslations('Account'),
     getTranslations('Booking'),
     getTranslations('Reviews'),
     listCustomerBookings({ customerId: session.id, email: session.email }),
     listReviewableBookings({ customerId: session.id, email: session.email }),
+    listCustomerBaskets({ customerId: session.id, email: session.email }),
   ]);
 
   return (
@@ -61,6 +63,70 @@ export default async function AccountPage() {
                   </div>
                   <ReviewForm bookingId={trip.id} reference={trip.reference} locale={locale} />
                 </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {baskets.length > 0 ? (
+          <section className="mt-10">
+            <h2 className="text-xl font-bold">{t('basketsTitle')}</h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">{t('basketsHint')}</p>
+            <div className="mt-4 space-y-4">
+              {baskets.map((basket) => (
+                <Link
+                  key={basket.reference}
+                  href={`/booking/group/${basket.reference}`}
+                  className="lift card block p-5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-[var(--coral)]">
+                        {basket.reference}
+                      </span>
+                      <span className="rounded-full bg-[#eef4f6] px-2 py-0.5 text-[11px] font-semibold capitalize text-[var(--deep)]">
+                        {basket.status}
+                      </span>
+                      <span className="text-xs text-[var(--muted)]">
+                        {t('basketItems', { count: basket.items.length })}
+                      </span>
+                    </div>
+                    <div className="text-end">
+                      {basket.discountMinor > 0 ? (
+                        <div className="text-xs text-emerald-700">
+                          {t('basketDiscount')} −
+                          {formatMoney(basket.discountMinor, basket.currency, locale)}
+                        </div>
+                      ) : null}
+                      <div className="text-lg font-bold">
+                        {formatMoney(basket.totalMinor, basket.currency, locale)}
+                      </div>
+                    </div>
+                  </div>
+                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {basket.items.map((item) => (
+                      <li key={item.reference} className="flex items-center gap-3">
+                        {item.image ? (
+                          <img
+                            src={item.image}
+                            alt=""
+                            className="h-12 w-16 shrink-0 rounded-lg object-cover"
+                          />
+                        ) : null}
+                        <div className="min-w-0">
+                          <div className="truncate text-sm font-semibold">{item.title}</div>
+                          <div className="text-xs text-[var(--muted)]">
+                            {item.serviceDate}
+                            {item.nights ? ` · ${item.nights} nights` : ''}
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 text-xs font-bold text-[var(--deep)]">
+                    {t('viewBasket')} →
+                  </div>
+                </Link>
               ))}
             </div>
           </section>
