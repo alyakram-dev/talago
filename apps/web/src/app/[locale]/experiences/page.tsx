@@ -2,6 +2,7 @@ import { Search, SlidersHorizontal } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ExperienceCard } from '@/components/experience-card';
+import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { listDestinations, listExperiences } from '@/lib/data/catalog';
@@ -52,25 +53,23 @@ export default async function ExperiencesPage({
   const hasFilters = Boolean(q || destination || maxPrice || sort !== 'recommended');
 
   return (
-    <main>
+    <main id="main" className="flex min-h-screen flex-col">
       <SimpleHeader />
-      <section className="bg-[var(--sand)] py-16">
-        <div className="container">
-          <p className="text-xs font-bold uppercase tracking-[.2em] text-[var(--coral)]">
-            Hurghada · Sharm El Sheikh · Marsa Alam
-          </p>
-          <h1 className="display mt-3 text-5xl font-bold">{t('title')}</h1>
-          <p className="mt-4 max-w-lg text-[var(--muted)]">
+      <section className="border-b border-[var(--line)] bg-[var(--sand)]">
+        <div className="container py-14 lg:py-20">
+          <p className="eyebrow">Hurghada · Sharm El Sheikh · Marsa Alam</p>
+          <h1 className="display mt-4 text-4xl sm:text-5xl">{t('title')}</h1>
+          <p className="mt-4 max-w-xl text-[var(--muted)]">
             Handpicked ways to see the Red Sea, from local hosts who know every hidden corner.
           </p>
         </div>
       </section>
 
-      <section className="container py-10 lg:py-14">
+      <section className="container flex-1 py-10 lg:py-14">
         <form
           action=""
           method="get"
-          className="mb-10 grid gap-3 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-soft lg:grid-cols-[2fr_1fr_1fr_1fr_auto]"
+          className="mb-10 grid gap-3 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-[var(--shadow-sm)] lg:grid-cols-[2fr_1fr_1fr_1fr_auto]"
         >
           <label className="relative block">
             <span className="sr-only">{t('searchPlaceholder')}</span>
@@ -130,10 +129,7 @@ export default async function ExperiencesPage({
             </select>
           </label>
 
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--deep)] px-5 py-3 text-sm font-bold text-white"
-          >
+          <button type="submit" className="btn btn-dark">
             <SlidersHorizontal size={16} /> {t('apply')}
           </button>
         </form>
@@ -153,10 +149,7 @@ export default async function ExperiencesPage({
           <div className="rounded-2xl border border-dashed border-[var(--line)] bg-white px-6 py-16 text-center">
             <h2 className="font-bold">{t('noResults')}</h2>
             <p className="mt-2 text-sm text-[var(--muted)]">{t('noResultsHint')}</p>
-            <Link
-              href="/experiences"
-              className="mt-5 inline-flex rounded-full bg-[var(--coral)] px-5 py-2.5 text-sm font-bold text-white"
-            >
+            <Link href="/experiences" className="btn btn-primary mt-5">
               {t('clear')}
             </Link>
           </div>
@@ -168,6 +161,7 @@ export default async function ExperiencesPage({
           </div>
         )}
       </section>
+      <SiteFooter />
     </main>
   );
 }

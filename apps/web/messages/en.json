@@ -5,7 +5,8 @@
     "destinations": "Destinations",
     "suppliers": "List your business",
     "signIn": "Sign in",
-    "myAccount": "My account"
+    "myAccount": "My account",
+    "skipToContent": "Skip to content"
   },
   "Home": {
     "eyebrow": "Travel with meaning",
@@ -25,7 +26,23 @@
     "futureText": "From the Red Sea to every place you dream of.",
     "ctaTitle": "Your next story starts here",
     "ctaText": "Discover a different side of Hurghada.",
-    "browse": "Browse Hurghada"
+    "browse": "Browse Hurghada",
+    "featuredEyebrow": "Hurghada, Egypt",
+    "trustInstant": "Instant confirmation",
+    "trustCancel": "Free cancellation on most tours",
+    "trustLocal": "Run by local partners",
+    "destinationsEyebrow": "Where to next",
+    "destinationsTitle": "Places we know by heart",
+    "destinationsSubtitle": "Start with the Red Sea, then follow us along the Mediterranean and the Gulf.",
+    "destinationsViewAll": "All destinations",
+    "places": "{count} things to book",
+    "staysEyebrow": "Stay a little longer",
+    "staysTitle": "Stays worth the trip",
+    "staysSubtitle": "Beachfront resorts and city hotels, booked the same way as our tours.",
+    "staysViewAll": "All stays",
+    "whyEyebrow": "Why TALAGO",
+    "ctaExperiences": "Browse experiences",
+    "ctaDestinations": "See destinations"
   },
   "Experience": {
     "from": "From",
@@ -53,7 +70,14 @@
     "help": "Help centre",
     "terms": "Terms & conditions",
     "privacy": "Privacy policy",
-    "rights": "© 2026 TALAGO. All rights reserved."
+    "rights": "© 2026 TALAGO. All rights reserved.",
+    "explore": "Explore",
+    "experiences": "Experiences",
+    "stays": "Stays",
+    "destinations": "Destinations",
+    "contact": "Contact",
+    "address": "Hurghada, Red Sea, Egypt",
+    "madeIn": "Registered in Egypt"
   },
   "Checkout": {
     "title": "Checkout",
@@ -253,5 +277,45 @@
     "error_payment_failed": "Payment could not be completed. Please try again.",
     "error_invalid_input": "Please check your details and try again.",
     "error_generic": "Something went wrong. Please try again."
+  },
+  "Cards": {
+    "from": "From",
+    "perPerson": "/ person",
+    "perNight": "/ night",
+    "topRated": "Top rated",
+    "hoursShort": "h"
+  },
+  "Legal": {
+    "eyebrow": "TALAGO",
+    "aboutTitle": "About TALAGO",
+    "aboutIntro": "TALAGO is a travel company based in Hurghada, on Egypt's Red Sea coast. We plan and sell experiences and stays directly, and we work with local partners we know by name.",
+    "aboutS1Title": "What we do",
+    "aboutS1Body": "We sell day trips, tickets, activities and hotel stays in the destinations we cover, starting with Hurghada and expanding along the Red Sea and the Mediterranean. Every listing on the site is a product we can actually deliver, not a catalogue entry.",
+    "aboutS2Title": "How we choose partners",
+    "aboutS2Body": "We start with people who live and work in the destination. Before a tour goes live we ride it ourselves, check the vehicles, the guides and the meeting points, and agree clear cancellation rules in writing. If we would not send a friend, it does not go on the site.",
+    "aboutS3Title": "How booking works",
+    "aboutS3Body": "You book online and pay in your own currency. You get a confirmation and a voucher by email, and a real person on WhatsApp if anything changes. Prices are in the currency shown at checkout and fixed at the moment you pay.",
+    "aboutS4Title": "Talk to us",
+    "aboutS4Body": "Questions before you book, changes to a booking, or a partnership idea: write to hello@talago.travel and we will answer within a working day.",
+    "termsTitle": "Terms & conditions",
+    "termsIntro": "These terms explain how bookings, payments and cancellations work when you book through TALAGO.",
+    "termsS1Title": "Your booking",
+    "termsS1Body": "A booking is confirmed when payment is completed and you receive a booking reference and voucher. The product description, price, date and cancellation policy are those shown at checkout and repeated in your confirmation email.",
+    "termsS2Title": "Payment and prices",
+    "termsS2Body": "Prices are shown in the currency at checkout and include the amounts stated on the product page. Card payments are processed by our payment providers; TALAGO never stores your card details.",
+    "termsS3Title": "Changes and cancellations",
+    "termsS3Body": "Each product states its free cancellation window before the service starts. Inside that window you can cancel for free; after it, the penalty stated on the product applies. To change or cancel a booking, contact us with your reference.",
+    "termsS4Title": "Responsibility",
+    "termsS4Body": "Suppliers deliver the service and are responsible for its safe delivery. TALAGO is your point of contact, holds your payment and handles the contract with the supplier. These terms are governed by the laws of Egypt.",
+    "privacyTitle": "Privacy policy",
+    "privacyIntro": "This policy explains what personal data we collect, why we collect it and what we do with it.",
+    "privacyS1Title": "What we collect",
+    "privacyS1Body": "We collect the details you give us when you book or create an account: your name, email address, phone number and the details of your booking. We also keep basic technical logs needed to run and secure the site.",
+    "privacyS2Title": "Payments",
+    "privacyS2Body": "Card payments are handled by our payment providers. TALAGO does not receive or store your full card number, only a reference from the provider so we can match your payment to your booking.",
+    "privacyS3Title": "Who we share it with",
+    "privacyS3Body": "We share only what a supplier needs to deliver your booking — typically your name, the number of travellers and contact details. We do not sell personal data.",
+    "privacyS4Title": "Your rights",
+    "privacyS4Body": "You can ask to see, correct or delete the personal data we hold about you, and you can ask us to stop sending you messages. Write to hello@talago.travel and we will respond within a working day."
   }
 }

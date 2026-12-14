@@ -4,7 +4,8 @@
     "stays": "Unterkünfte",
     "destinations": "Reiseziele",
     "suppliers": "Partner werden",
-    "signIn": "Anmelden"
+    "signIn": "Anmelden",
+    "skipToContent": "Zum Inhalt springen"
   },
   "Home": {
     "eyebrow": "Reisen mit Bedeutung",
@@ -24,7 +25,23 @@
     "futureText": "Vom Roten Meer zu jedem Ort, von dem du träumst.",
     "ctaTitle": "Deine nächste Geschichte beginnt hier",
     "ctaText": "Entdecke eine andere Seite von Hurghada.",
-    "browse": "Hurghada entdecken"
+    "browse": "Hurghada entdecken",
+    "featuredEyebrow": "Hurghada, Ägypten",
+    "trustInstant": "Sofortige Bestätigung",
+    "trustCancel": "Kostenlose Stornierung bei den meisten Touren",
+    "trustLocal": "Von lokalen Partnern geführt",
+    "destinationsEyebrow": "Wohin als Nächstes",
+    "destinationsTitle": "Orte, die wir gut kennen",
+    "destinationsSubtitle": "Beginnen Sie am Roten Meer und folgen Sie uns ans Mittelmeer und an den Golf.",
+    "destinationsViewAll": "Alle Reiseziele",
+    "places": "{count} Erlebnisse",
+    "staysEyebrow": "Bleiben Sie etwas länger",
+    "staysTitle": "Unterkünfte, die sich lohnen",
+    "staysSubtitle": "Strandresorts und Stadthotels — genauso einfach buchbar wie unsere Touren.",
+    "staysViewAll": "Alle Unterkünfte",
+    "whyEyebrow": "Warum TALAGO",
+    "ctaExperiences": "Erlebnisse entdecken",
+    "ctaDestinations": "Reiseziele ansehen"
   },
   "Experience": {
     "from": "Ab",
@@ -52,7 +69,14 @@
     "help": "Hilfezentrum",
     "terms": "AGB",
     "privacy": "Datenschutz",
-    "rights": "© 2026 TALAGO. Alle Rechte vorbehalten."
+    "rights": "© 2026 TALAGO. Alle Rechte vorbehalten.",
+    "explore": "Entdecken",
+    "experiences": "Erlebnisse",
+    "stays": "Unterkünfte",
+    "destinations": "Reiseziele",
+    "contact": "Kontakt",
+    "address": "Hurghada, Rotes Meer, Ägypten",
+    "madeIn": "In Ägypten registriert"
   },
   "Checkout": {
     "title": "Buchung",
@@ -177,5 +201,12 @@
     "selectDates": "Daten wählen",
     "rateNote": "Zimmerpreis für den gesamten Aufenthalt. Extras zahlen Sie im Hotel.",
     "bookStay": "Aufenthalt buchen"
+  },
+  "Cards": {
+    "from": "Ab",
+    "perPerson": "/ Person",
+    "perNight": "/ Nacht",
+    "topRated": "Top bewertet",
+    "hoursShort": "Std."
   }
 }

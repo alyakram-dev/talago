@@ -1,73 +1,102 @@
-import { Menu, UserRound } from 'lucide-react';
+import { UserRound } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getSession } from '@/lib/auth';
 import { CartBadge } from './cart-badge';
 import { LocaleSwitcher } from './locale-switcher';
+import { MobileMenu, type NavItem } from './mobile-menu';
 
-export async function SiteHeader() {
+async function navContext() {
   const [t, session] = await Promise.all([getTranslations('Navigation'), getSession()]);
+  const items: NavItem[] = [
+    { href: '/experiences', label: t('experiences') },
+    { href: '/stays', label: t('stays') },
+    { href: '/destinations', label: t('destinations') },
+    { href: '/supplier', label: t('suppliers') },
+  ];
+  const account = {
+    href: session ? '/account' : '/login',
+    label: session ? (session.fullName?.split(' ')[0] ?? t('myAccount')) : t('signIn'),
+  };
+  return { t, items, account };
+}
+
+function Logo({ className }: { className: string }) {
   return (
-    <header className="absolute inset-x-0 top-0 z-20 border-b border-white/20 text-white">
-      <div className="container flex h-[78px] items-center justify-between">
-        <Link href="/" className="display text-3xl font-bold tracking-[-.08em]">
-          TALAGO<span className="text-[var(--coral)]">.</span>
-        </Link>
+    <Link href="/" className={`display text-[1.7rem] font-bold tracking-[-.08em] ${className}`}>
+      TALAGO<span className="text-[var(--coral)]">.</span>
+    </Link>
+  );
+}
+
+/** شفّاف فوق صورة الهيرو في الصفحة الرئيسية */
+export async function SiteHeader() {
+  const { items, account } = await navContext();
+  return (
+    <header className="absolute inset-x-0 top-0 z-40 text-white">
+      <div className="container flex h-[86px] items-center justify-between gap-6">
+        <Logo className="text-white" />
         <nav className="hidden items-center gap-8 text-sm font-medium lg:flex">
-          <Link href="/experiences" className="transition hover:text-[var(--coral)]">
-            {t('experiences')}
-          </Link>
-          <Link href="/stays" className="transition hover:text-[var(--coral)]">
-            {t('stays')}
-          </Link>
-          <Link href="/destinations" className="transition hover:text-[var(--coral)]">
-            {t('destinations')}
-          </Link>
-          <Link href="/supplier" className="transition hover:text-[var(--coral)]">
-            {t('suppliers')}
-          </Link>
+          {items.map((item) => (
+            <Link key={item.href} href={item.href} className="link-underline transition">
+              {item.label}
+            </Link>
+          ))}
         </nav>
-        <div className="flex items-center gap-4">
-          <LocaleSwitcher tone="light" />
+        <div className="flex items-center gap-3">
+          <div className="hidden md:block">
+            <LocaleSwitcher tone="light" />
+          </div>
+          <CartBadge invert />
           <Link
-            href={session ? '/account' : '/login'}
-            className="hidden items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm md:flex"
+            href={account.href}
+            className="hidden items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm font-semibold transition hover:bg-white/10 md:inline-flex"
           >
-            <UserRound size={15} />{' '}
-            {session ? (session.fullName?.split(' ')[0] ?? t('myAccount')) : t('signIn')}
+            <UserRound size={15} /> {account.label}
           </Link>
-          <button type="button" aria-label="Open menu" className="lg:hidden">
-            <Menu />
-          </button>
+          <MobileMenu items={items} accountHref={account.href} accountLabel={account.label} />
         </div>
       </div>
     </header>
   );
 }
 
+/** خلفية بيضاء ثابتة لصفحات الداخل */
 export async function SimpleHeader() {
-  const [t, session] = await Promise.all([getTranslations('Navigation'), getSession()]);
+  const { items, account } = await navContext();
   return (
-    <header className="border-b border-[var(--line)] bg-white">
-      <div className="container flex h-[78px] items-center justify-between">
-        <Link href="/" className="display text-3xl font-bold tracking-[-.08em] text-[var(--deep)]">
-          TALAGO<span className="text-[var(--coral)]">.</span>
-        </Link>
-        <nav className="flex items-center gap-6 text-sm text-[var(--muted)]">
-          <Link href="/experiences">{t('experiences')}</Link>
-          <Link href="/stays">{t('stays')}</Link>
-          <Link href="/destinations" className="hidden sm:inline">
-            {t('destinations')}
-          </Link>
-          <CartBadge />
-          <LocaleSwitcher tone="dark" />
-          <Link
-            href={session ? '/account' : '/login'}
-            className="rounded-full bg-[var(--deep)] px-4 py-2 text-white"
-          >
-            {session ? (session.fullName?.split(' ')[0] ?? t('myAccount')) : t('signIn')}
-          </Link>
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(252,251,248,0.88)] backdrop-blur-md">
+      <div className="container flex h-[76px] items-center justify-between gap-6">
+        <Logo className="text-[var(--deep)]" />
+        <nav className="hidden items-center gap-8 text-sm font-medium text-[var(--ink-soft)] lg:flex">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="link-underline transition hover:text-[var(--deep)]"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
+        <div className="flex items-center gap-3">
+          <div className="hidden md:block">
+            <LocaleSwitcher tone="dark" />
+          </div>
+          <CartBadge />
+          <Link
+            href={account.href}
+            className="hidden items-center gap-2 rounded-full bg-[var(--deep)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--deep-2)] md:inline-flex"
+          >
+            <UserRound size={15} /> {account.label}
+          </Link>
+          <MobileMenu
+            items={items}
+            accountHref={account.href}
+            accountLabel={account.label}
+            tone="dark"
+          />
+        </div>
       </div>
     </header>
   );

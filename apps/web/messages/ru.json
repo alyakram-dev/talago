@@ -70,5 +70,42 @@
     "selectDates": "Выберите даты",
     "rateNote": "Цена номера за всё проживание. Доплаты — в отеле.",
     "bookStay": "Забронировать проживание"
+  },
+  "Home": {
+    "featuredEyebrow": "Хургада, Египет",
+    "trustInstant": "Мгновенное подтверждение",
+    "trustCancel": "Бесплатная отмена на большинстве туров",
+    "trustLocal": "Местные партнёры",
+    "destinationsEyebrow": "Куда дальше",
+    "destinationsTitle": "Места, которые мы знаем",
+    "destinationsSubtitle": "Начните с Красного моря, а затем — Средиземное море и залив.",
+    "destinationsViewAll": "Все направления",
+    "places": "{count} вариантов",
+    "staysEyebrow": "Останьтесь подольше",
+    "staysTitle": "Проживание, ради которого стоит ехать",
+    "staysSubtitle": "Курорты у моря и городские отели — бронируются так же, как туры.",
+    "staysViewAll": "Все отели",
+    "whyEyebrow": "Почему TALAGO",
+    "ctaExperiences": "Смотреть впечатления",
+    "ctaDestinations": "Направления"
+  },
+  "Cards": {
+    "from": "От",
+    "perPerson": "/ человек",
+    "perNight": "/ ночь",
+    "topRated": "Высокий рейтинг",
+    "hoursShort": "ч"
+  },
+  "Footer": {
+    "explore": "Смотреть",
+    "experiences": "Впечатления",
+    "stays": "Проживание",
+    "destinations": "Направления",
+    "contact": "Контакты",
+    "address": "Хургада, Красное море, Египет",
+    "madeIn": "Зарегистрировано в Египте"
+  },
+  "Navigation": {
+    "skipToContent": "Перейти к содержимому"
   }
 }

@@ -155,7 +155,7 @@ function toCard(row: {
     featured: row.featured,
     tags: (row.highlights ?? []).slice(0, 3),
     destinationName: row.destinationName,
-    rating: Number(row.ratingAvg ?? 0) || 4.9,
+    rating: Number(row.ratingAvg ?? 0),
     ratingCount: row.ratingCount,
   };
 }
