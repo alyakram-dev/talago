@@ -67,35 +67,35 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     <main id="main" className="flex min-h-screen flex-col">
       <SimpleHeader />
 
-      <section className="relative flex min-h-[520px] items-end overflow-hidden bg-[var(--deep)] text-white">
+      <section className="relative flex min-h-[420px] items-end overflow-hidden bg-[var(--deep)] text-white sm:min-h-[520px]">
         <img
           src={image}
           alt={`${destination.name}, ${country}`}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(4,30,45,0.88)_0%,rgba(7,52,77,0.55)_55%,rgba(7,52,77,0.15)_100%)]" />
-        <div className="container relative pb-14 pt-28">
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(4,30,45,0.9)_0%,rgba(7,52,77,0.58)_52%,rgba(7,52,77,0.2)_100%)]" />
+        <div className="container relative pb-10 pt-24 sm:pb-14 sm:pt-28">
           <nav className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-white/65">
             <Link href="/destinations" className="hover:text-white">
               {t('title')}
             </Link>
             <span>/</span>
-            <span className="text-white">{destination.name}</span>
+            <span className="truncate text-white">{destination.name}</span>
           </nav>
           <p className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[.22em] text-[#ffb499]">
             <MapPin size={14} /> {country}
           </p>
-          <h1 className="display mt-3 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+          <h1 className="display mt-3 text-[clamp(2.4rem,9vw,4.5rem)] leading-[1.02]">
             {destination.name}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-white/80">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-white/82 sm:text-lg sm:leading-8">
             {destination.intro ?? 'Sea days, desert nights, and the kind of welcome you remember.'}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#things-to-do" className="btn btn-primary">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="#things-to-do" className="btn btn-primary w-full sm:w-auto">
               {t('thingsToDo', { name: destination.name })} <ArrowRight size={16} />
             </a>
-            <Link href="/experiences" className="btn btn-ghost-light">
+            <Link href="/experiences" className="btn btn-ghost-light w-full sm:w-auto">
               {t('viewAll')}
             </Link>
           </div>
@@ -103,7 +103,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       </section>
 
       <section className="border-b border-[var(--line)] bg-[var(--surface)]">
-        <div className="container grid gap-6 py-8 sm:grid-cols-3">
+        <div className="container grid gap-5 py-7 sm:grid-cols-3 sm:gap-6 sm:py-8">
           <Fact
             icon={<Compass size={18} />}
             value={String(destination.productCount)}

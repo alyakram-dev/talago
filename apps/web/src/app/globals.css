@@ -131,13 +131,13 @@
 
 @layer components {
   .container {
-    width: min(var(--container), calc(100% - 44px));
+    width: min(var(--container), calc(100% - 48px));
     margin-inline: auto;
   }
 
   @media (max-width: 640px) {
     .container {
-      width: calc(100% - 28px);
+      width: min(var(--container), calc(100% - 32px));
     }
   }
 
@@ -159,11 +159,11 @@
   }
 
   .section {
-    padding-block: clamp(72px, 8.5vw, 128px);
+    padding-block: clamp(64px, 7.5vw, 120px);
   }
 
   .section-tight {
-    padding-block: clamp(52px, 6vw, 84px);
+    padding-block: clamp(48px, 5.5vw, 80px);
   }
 
   .skip-link {
@@ -191,11 +191,13 @@
     gap: 0.55rem;
     border: 1px solid transparent;
     border-radius: 999px;
-    padding: 0.82rem 1.5rem;
+    padding: 0.88rem 1.5rem;
     font-size: 0.95rem;
     font-weight: 700;
     line-height: 1;
+    min-height: 48px;
     cursor: pointer;
+    white-space: nowrap;
     transition:
       transform 0.16s var(--ease),
       box-shadow 0.2s var(--ease),
@@ -309,6 +311,7 @@
 
   .field {
     width: 100%;
+    min-height: 48px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     background: var(--surface);

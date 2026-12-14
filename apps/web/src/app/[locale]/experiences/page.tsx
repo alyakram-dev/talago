@@ -57,20 +57,20 @@ export default async function ExperiencesPage({
     <main id="main" className="flex min-h-screen flex-col">
       <SimpleHeader />
       <section className="border-b border-[var(--line)] bg-[var(--sand)]">
-        <div className="container py-14 lg:py-20">
+        <div className="container py-10 sm:py-14 lg:py-20">
           <p className="eyebrow">Hurghada · Sharm El Sheikh · Marsa Alam</p>
-          <h1 className="display mt-4 text-4xl sm:text-5xl">{t('title')}</h1>
-          <p className="mt-4 max-w-xl text-[var(--muted)]">
+          <h1 className="display mt-4 text-[clamp(2rem,6vw,3.2rem)] leading-[1.05]">{t('title')}</h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-7 text-[var(--muted)] sm:text-base">
             Handpicked ways to see the Red Sea, from local hosts who know every hidden corner.
           </p>
         </div>
       </section>
 
-      <section className="container flex-1 py-10 lg:py-14">
+      <section className="container flex-1 py-8 sm:py-10 lg:py-14">
         <form
           action=""
           method="get"
-          className="mb-10 grid gap-3 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-[var(--shadow-sm)] lg:grid-cols-[2fr_1fr_1fr_1fr_auto]"
+          className="mb-8 grid gap-3 rounded-2xl border border-[var(--line)] bg-white p-3 shadow-[var(--shadow-sm)] sm:p-4 lg:mb-10 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto] lg:items-center"
         >
           <label className="relative block">
             <span className="sr-only">{t('searchPlaceholder')}</span>
@@ -82,7 +82,7 @@ export default async function ExperiencesPage({
               name="q"
               defaultValue={q}
               placeholder={t('searchPlaceholder')}
-              className="w-full rounded-xl border border-[var(--line)] py-3 pe-4 ps-11 text-sm outline-none focus:border-[var(--deep)]"
+              className="min-h-[48px] w-full rounded-xl border border-[var(--line)] py-3 pe-4 ps-11 text-sm outline-none focus:border-[var(--deep)]"
             />
           </label>
 
@@ -91,7 +91,7 @@ export default async function ExperiencesPage({
             <select
               name="destination"
               defaultValue={destination}
-              className="w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none focus:border-[var(--deep)]"
+              className="min-h-[48px] w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none focus:border-[var(--deep)]"
             >
               <option value="">{t('allDestinations')}</option>
               {destinations.map((item) => (
@@ -107,7 +107,7 @@ export default async function ExperiencesPage({
             <select
               name="max"
               defaultValue={priceRaw}
-              className="w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none focus:border-[var(--deep)]"
+              className="min-h-[48px] w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none focus:border-[var(--deep)]"
             >
               <option value="">{t('anyPrice')}</option>
               <option value="50">{t('budget')}</option>
@@ -121,7 +121,7 @@ export default async function ExperiencesPage({
             <select
               name="sort"
               defaultValue={sort}
-              className="w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none focus:border-[var(--deep)]"
+              className="min-h-[48px] w-full rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-sm outline-none focus:border-[var(--deep)]"
             >
               <option value="recommended">{t('recommended')}</option>
               <option value="price_asc">{t('priceLow')}</option>
@@ -130,7 +130,7 @@ export default async function ExperiencesPage({
             </select>
           </label>
 
-          <button type="submit" className="btn btn-dark">
+          <button type="submit" className="btn btn-dark w-full lg:w-auto">
             <SlidersHorizontal size={16} /> {t('apply')}
           </button>
         </form>

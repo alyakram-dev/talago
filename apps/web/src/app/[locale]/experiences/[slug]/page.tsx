@@ -78,36 +78,36 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SimpleHeader />
-      <div className="container py-8">
+      <div className="container py-6 sm:py-8">
         <Link
           href="/experiences"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-[var(--muted)]"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--deep)] sm:mb-8"
         >
           <ArrowLeft size={16} /> All experiences
         </Link>
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_.85fr]">
-          <div>
-            <div className="aspect-[1.25] overflow-hidden rounded-[1.5rem] bg-[#dce8e8]">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-12 lg:items-start">
+          <div className="min-w-0">
+            <div className="overflow-hidden rounded-[1.25rem] bg-[#dce8e8] sm:rounded-[1.5rem]">
               <img
                 src={experience.image}
                 alt={experience.title}
-                className="h-full w-full object-cover"
+                className="aspect-[4/3] h-full w-full object-cover sm:aspect-[5/4] lg:aspect-[4/3]"
               />
             </div>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
               {experience.highlights.slice(0, 4).map((tag) => (
-                <span key={tag} className="rounded-full bg-[var(--sand)] px-4 py-2 text-sm">
+                <span key={tag} className="rounded-full bg-[var(--sand)] px-3.5 py-2 text-sm sm:px-4">
                   {tag}
                 </span>
               ))}
             </div>
-            <h1 className="display mt-6 text-4xl font-bold sm:text-5xl">{experience.title}</h1>
-            <div className="mt-4 flex flex-wrap gap-5 text-sm text-[var(--muted)]">
+            <h1 className="display mt-5 text-[clamp(2rem,6vw,3.25rem)] font-bold leading-[1.06] sm:mt-6">{experience.title}</h1>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--muted)]">
               <span className="flex items-center gap-2">
-                <MapPin size={16} /> {experience.destinationName}
+                <MapPin size={16} className="shrink-0" /> {experience.destinationName}
               </span>
               <span className="flex items-center gap-2">
-                <Clock3 size={16} /> {experience.duration} {t('hours')}
+                <Clock3 size={16} className="shrink-0" /> {experience.duration} {t('hours')}
               </span>
               {experience.ratingCount > 0 ? (
                 <span className="flex items-center gap-1 text-[var(--ink)]">
@@ -117,7 +117,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
                 </span>
               ) : null}
             </div>
-            <p className="mt-8 text-lg leading-8 text-[var(--muted)]">{experience.description}</p>
+            <p className="mt-6 max-w-3xl text-base leading-7 text-[var(--muted)] sm:mt-8 sm:text-lg sm:leading-8">{experience.description}</p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {experience.included.length > 0 ? (

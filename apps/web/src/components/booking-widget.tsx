@@ -140,11 +140,11 @@ export function BookingWidget({
   }
 
   return (
-    <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-7 shadow-soft lg:sticky lg:top-8">
-      <div className="flex items-end justify-between">
+    <aside className="h-fit rounded-2xl border border-[var(--line)] bg-white p-5 shadow-soft sm:p-7 lg:sticky lg:top-8">
+      <div className="flex items-end justify-between gap-4">
         <div>
           <div className="text-sm text-[var(--muted)]">From</div>
-          <div className="text-3xl font-bold">
+          <div className="text-2xl font-bold sm:text-3xl">
             {option ? formatMoney(option.adultMinor, currency, locale) : '—'}{' '}
             <span className="text-sm font-normal text-[var(--muted)]">/ person</span>
           </div>
@@ -236,6 +236,9 @@ export function BookingWidget({
             />
           ) : null}
         </div>
+        <p className="mt-2 text-xs text-[var(--muted)]">
+          {totalGuests} / {Math.max(0, remaining || maxParticipants)}
+        </p>
       </div>
 
       <div className="mt-5 flex items-center justify-between rounded-xl bg-[#f7f8f8] px-4 py-3 text-sm">

@@ -28,7 +28,7 @@ export default async function HomePage() {
   return (
     <main id="main">
       {/* ---------------- hero: one screen ---------------- */}
-      <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[var(--deep)] text-white">
+      <section className="relative flex min-h-[min(92svh,920px)] items-center overflow-hidden bg-[var(--deep)] text-white">
         <img
           src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=2400&q=85"
           alt="Reef and turquoise water on the Red Sea coast near Hurghada"
@@ -37,34 +37,34 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(5,39,58,0.94)_0%,rgba(7,52,77,0.72)_42%,rgba(7,52,77,0.22)_100%)]" />
         <SiteHeader />
 
-        <div className="container relative py-32 lg:py-36">
+        <div className="container relative pb-16 pt-32 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
           <div className="max-w-[780px]">
             <p className="eyebrow !text-[#ffb499]">{t('eyebrow')}</p>
-            <h1 className="display mt-6 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="display mt-6 text-[clamp(2.4rem,8vw,4.5rem)] leading-[1.02]">
               {t('title')}
             </h1>
-            <p className="mt-6 max-w-[520px] text-lg leading-8 text-white/80">{t('subtitle')}</p>
+            <p className="mt-6 max-w-[560px] text-base leading-7 text-white/82 sm:text-lg sm:leading-8">{t('subtitle')}</p>
 
             <form
               action={`/${locale}/experiences`}
               method="get"
-              className="mt-9 flex max-w-[640px] flex-col gap-2 rounded-2xl bg-white p-2.5 text-[var(--ink)] shadow-lg sm:flex-row"
+              className="mt-8 flex max-w-[660px] flex-col gap-3 rounded-2xl bg-white p-2.5 text-[var(--ink)] shadow-lg sm:mt-10 sm:flex-row sm:items-stretch"
             >
-              <label className="flex flex-1 items-center gap-3 rounded-xl bg-[#f5f7f6] px-4 py-3">
+              <label className="flex min-h-[52px] flex-1 items-center gap-3 rounded-xl bg-[#f5f7f6] px-4 py-3">
                 <Search size={19} className="shrink-0 text-[var(--coral)]" />
                 <span className="sr-only">{t('searchPlaceholder')}</span>
                 <input
                   name="q"
-                  className="w-full bg-transparent outline-none placeholder:text-[var(--muted)]"
+                  className="w-full bg-transparent text-[15px] outline-none placeholder:text-[var(--muted)]"
                   placeholder={t('searchPlaceholder')}
                 />
               </label>
-              <button type="submit" className="btn btn-primary btn-lg shrink-0">
+              <button type="submit" className="btn btn-primary btn-lg w-full sm:w-auto sm:shrink-0">
                 {t('searchButton')} <ArrowRight size={17} />
               </button>
             </form>
 
-            <dl className="mt-9 flex flex-wrap gap-x-9 gap-y-4 text-sm text-white/85">
+            <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/85 sm:mt-10">
               {[
                 { icon: <Sparkles size={16} />, label: t('trustInstant') },
                 { icon: <ShieldCheck size={16} />, label: t('trustCancel') },
@@ -94,7 +94,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {experiences.map((experience) => (
               <ExperienceCard key={experience.slug} experience={experience} />
             ))}
@@ -117,14 +117,14 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {destinations.slice(0, 6).map((destination) => (
                 <Link
                   key={destination.slug}
                   href={`/destinations/${destination.slug}`}
                   className="group relative overflow-hidden rounded-[var(--radius-lg)] border border-white/10"
                 >
-                  <div className="media aspect-[16/10]">
+                  <div className="media aspect-[4/5] sm:aspect-[16/10]">
                     {destination.heroImage ? (
                       <img
                         src={destination.heroImage}
@@ -136,16 +136,16 @@ export default async function HomePage() {
                       <div className="h-full w-full bg-[var(--deep-2)]" />
                     )}
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[rgba(4,28,42,0.88)] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[rgba(4,28,42,0.9)] via-[rgba(4,28,42,0.15)] to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
                     <div>
-                      <h3 className="display text-2xl">{destination.name}</h3>
+                      <h3 className="display text-2xl sm:text-[1.7rem]">{destination.name}</h3>
                       <p className="mt-1 text-xs text-white/75">
                         {t('places', { count: destination.productCount })}
                       </p>
                     </div>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 backdrop-blur transition group-hover:bg-[var(--coral)]">
-                      <ArrowRight size={17} className="-rotate-45" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur transition group-hover:bg-[var(--coral)]">
+                      <ArrowRight size={17} className="-rotate-45 rtl:rotate-[135deg]" />
                     </span>
                   </div>
                 </Link>

@@ -58,10 +58,10 @@ export default async function CheckoutPage({
   return (
     <main id="main" className="bg-[#faf9f6]">
       <SimpleHeader />
-      <div className="container py-10 lg:py-14">
-        <h1 className="display text-4xl font-bold">{t('title')}</h1>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_.85fr]">
-          <section className="card p-6 shadow-[var(--shadow-sm)] sm:p-8">
+      <div className="container py-8 sm:py-10 lg:py-14">
+        <h1 className="display text-[clamp(2rem,6vw,2.8rem)] font-bold">{t('title')}</h1>
+        <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] lg:items-start">
+          <section className="card min-w-0 p-5 shadow-[var(--shadow-sm)] sm:p-8">
             <div className="flex items-start gap-4 rounded-xl bg-[#f7f8f8] p-4">
               {quote.image ? (
                 <img
@@ -89,7 +89,7 @@ export default async function CheckoutPage({
             />
           </section>
 
-          <aside className="card h-fit p-6 shadow-[var(--shadow-sm)] sm:p-8">
+          <aside className="card h-fit min-w-0 p-5 shadow-[var(--shadow-sm)] sm:p-8">
             <h2 className="text-lg font-bold">{t('summary')}</h2>
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex items-start justify-between gap-4">

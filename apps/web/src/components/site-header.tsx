@@ -34,23 +34,23 @@ export async function SiteHeader() {
   const { items, account } = await navContext();
   return (
     <header className="absolute inset-x-0 top-0 z-40 text-white">
-      <div className="container flex h-[86px] items-center justify-between gap-6">
+      <div className="container flex h-[76px] items-center justify-between gap-4 sm:h-[86px] sm:gap-6">
         <Logo className="text-white" />
-        <nav className="hidden items-center gap-8 text-sm font-medium lg:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium lg:flex xl:gap-8">
           {items.map((item) => (
             <Link key={item.href} href={item.href} className="link-underline transition">
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden md:block">
             <LocaleSwitcher tone="light" />
           </div>
           <CartBadge invert />
           <Link
             href={account.href}
-            className="hidden items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm font-semibold transition hover:bg-white/10 md:inline-flex"
+            className="hidden items-center gap-2 rounded-full border border-white/40 px-4 py-2.5 text-sm font-semibold transition hover:bg-white/10 md:inline-flex"
           >
             <UserRound size={15} /> {account.label}
           </Link>
@@ -65,10 +65,10 @@ export async function SiteHeader() {
 export async function SimpleHeader() {
   const { items, account } = await navContext();
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(252,251,248,0.88)] backdrop-blur-md">
-      <div className="container flex h-[76px] items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(252,251,248,0.92)] backdrop-blur-md">
+      <div className="container flex h-[72px] items-center justify-between gap-4 sm:h-[76px] sm:gap-6">
         <Logo className="text-[var(--deep)]" />
-        <nav className="hidden items-center gap-8 text-sm font-medium text-[var(--ink-soft)] lg:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-[var(--ink-soft)] lg:flex xl:gap-8">
           {items.map((item) => (
             <Link
               key={item.href}
@@ -79,14 +79,14 @@ export async function SimpleHeader() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden md:block">
             <LocaleSwitcher tone="dark" />
           </div>
           <CartBadge />
           <Link
             href={account.href}
-            className="hidden items-center gap-2 rounded-full bg-[var(--deep)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--deep-2)] md:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-[var(--deep)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--deep-2)] md:inline-flex"
           >
             <UserRound size={15} /> {account.label}
           </Link>
