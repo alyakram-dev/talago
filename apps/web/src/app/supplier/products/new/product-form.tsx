@@ -19,7 +19,7 @@ export function ProductForm({
 
   return (
     <form action={action} className="grid gap-6">
-      <div className="grid gap-5 rounded-2xl border border-[var(--line)] bg-white p-6">
+      <div className="grid gap-5 card p-6">
         <h2 className="font-bold">The experience</h2>
         <label className={label}>
           Title
@@ -39,7 +39,7 @@ export function ProductForm({
         </label>
       </div>
 
-      <div className="grid gap-5 rounded-2xl border border-[var(--line)] bg-white p-6 sm:grid-cols-2">
+      <div className="grid gap-5 card p-6 sm:grid-cols-2">
         <h2 className="font-bold sm:col-span-2">Logistics</h2>
         <label className={label}>
           Destination
@@ -92,7 +92,7 @@ export function ProductForm({
         </label>
       </div>
 
-      <div className="grid gap-5 rounded-2xl border border-[var(--line)] bg-white p-6 sm:grid-cols-2">
+      <div className="grid gap-5 card p-6 sm:grid-cols-2">
         <h2 className="font-bold sm:col-span-2">Price per person</h2>
         <label className={label}>
           Adult price

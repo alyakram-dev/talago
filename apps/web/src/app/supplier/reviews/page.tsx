@@ -47,10 +47,7 @@ export default async function SupplierReviewsPage() {
         ) : (
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {items.map((review) => (
-              <article
-                key={review.id}
-                className="rounded-2xl border border-[var(--line)] bg-white p-5"
-              >
+              <article key={review.id} className="card p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -103,10 +100,7 @@ export default async function SupplierReviewsPage() {
                     placeholder="Public reply from your team…"
                     className="min-w-0 flex-1 rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm outline-none focus:border-[var(--deep)]"
                   />
-                  <button
-                    type="submit"
-                    className="rounded-xl bg-[var(--deep)] px-4 py-2.5 text-sm font-bold text-white"
-                  >
+                  <button type="submit" className="btn btn-dark">
                     {review.supplierReply ? 'Update reply' : 'Save reply'}
                   </button>
                 </form>

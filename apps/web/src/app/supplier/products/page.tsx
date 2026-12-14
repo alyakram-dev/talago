@@ -23,7 +23,7 @@ export default async function SupplierProductsPage() {
         action={
           <Link
             href="/supplier/products/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--coral)] px-4 py-2.5 text-sm font-bold text-white"
+            className="inline-flex items-center gap-2 btn btn-primary"
           >
             <PackagePlus size={16} /> New product
           </Link>
@@ -31,14 +31,14 @@ export default async function SupplierProductsPage() {
       />
       <div className="p-6 lg:p-10">
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--line)] bg-white">
+          <div className="card">
             <EmptyState
               title="No products yet"
               hint="Add your first experience — our team reviews it before it goes live."
             />
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
+          <div className="overflow-hidden card">
             <table className="w-full text-sm">
               <thead className="bg-[#f7f8f8] text-left text-xs uppercase tracking-wide text-[var(--muted)]">
                 <tr>

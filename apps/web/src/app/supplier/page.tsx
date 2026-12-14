@@ -47,14 +47,18 @@ export default async function SupplierDashboardPage() {
           />
           <StatCard
             label="Traveller rating"
-            value="4.9"
-            hint="Across your published experiences"
+            value={data.rating.count > 0 ? data.rating.average.toFixed(1) : '—'}
+            hint={
+              data.rating.count > 0
+                ? `${data.rating.count} published review${data.rating.count === 1 ? '' : 's'}`
+                : 'No published reviews yet'
+            }
             icon={Sparkles}
           />
         </div>
 
         <div className="grid gap-6 xl:grid-cols-[1.2fr_.8fr]">
-          <section className="rounded-2xl border border-[var(--line)] bg-white">
+          <section className="card">
             <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4">
               <h2 className="font-bold">Recent bookings</h2>
               <Link href="/supplier/bookings" className="text-xs font-bold text-[var(--coral)]">
@@ -93,7 +97,7 @@ export default async function SupplierDashboardPage() {
             )}
           </section>
 
-          <section className="rounded-2xl border border-[var(--line)] bg-white">
+          <section className="card">
             <div className="border-b border-[var(--line)] px-5 py-4">
               <h2 className="font-bold">Next departures</h2>
             </div>

@@ -9,7 +9,7 @@ import {
   reviews,
   suppliers,
 } from '@talago/db';
-import { and, count, desc, eq, gte, sql } from 'drizzle-orm';
+import { and, avg, count, desc, eq, gte, sql } from 'drizzle-orm';
 import { redirect } from 'next/navigation';
 import { getSession, type SessionUser } from '@/lib/auth';
 
@@ -96,9 +96,22 @@ export async function supplierDashboard(supplierId: string) {
     .orderBy(desc(bookings.createdAt))
     .limit(6);
 
+  const [ratingStats] = await db
+    .select({
+      average: avg(reviews.rating),
+      total: count(reviews.id),
+    })
+    .from(reviews)
+    .innerJoin(products, eq(products.id, reviews.productId))
+    .where(and(eq(products.supplierId, supplierId), eq(reviews.status, 'published')));
+
   return {
     products: productStats ?? { total: 0, published: 0, drafts: 0 },
     bookings: bookingStats ?? { total: 0, upcoming: 0, revenue: 0, currency: 'EUR' },
+    rating: {
+      average: ratingStats?.average ? Number(ratingStats.average) : 0,
+      count: Number(ratingStats?.total ?? 0),
+    },
     recent,
   };
 }

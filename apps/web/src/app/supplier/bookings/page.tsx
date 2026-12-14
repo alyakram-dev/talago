@@ -12,14 +12,14 @@ export default async function SupplierBookingsPage() {
       <AdminBar title="Bookings" subtitle="Every reservation for your products, newest first." />
       <div className="p-6 lg:p-10">
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--line)] bg-white">
+          <div className="card">
             <EmptyState
               title="No bookings yet"
               hint="Share your TALAGO product links to start receiving reservations."
             />
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-[var(--line)] bg-white">
+          <div className="overflow-x-auto card">
             <table className="w-full min-w-[840px] text-sm">
               <thead className="bg-[#f7f8f8] text-left text-xs uppercase tracking-wide text-[var(--muted)]">
                 <tr>
