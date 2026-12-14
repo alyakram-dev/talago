@@ -228,5 +228,25 @@
     "basketItems": "{count} Buchungen",
     "basketDiscount": "Rabatt",
     "viewBasket": "Warenkorb öffnen"
+  },
+  "Cancel": {
+    "open": "Stornierung anfragen",
+    "title": "Diese Buchung stornieren",
+    "freeWindow": "Sie sind innerhalb der kostenlosen Stornofrist — der volle Betrag ist erstattbar.",
+    "outsideWindow": "Sie sind außerhalb der kostenlosen Stornofrist; der gezeigte Betrag entspricht unserer Richtlinie.",
+    "refundable": "Erstattbarer Betrag",
+    "nonRefundable": "Diese Buchung ist laut Richtlinie nicht mehr erstattbar.",
+    "reason": "Warum stornieren Sie?",
+    "reasonPlaceholder": "Kurz erklären, damit wir helfen und besser werden können.",
+    "submit": "Stornierung senden",
+    "submitting": "Wird gesendet…",
+    "cancel": "Buchung behalten",
+    "success": "Anfrage erhalten. Unser Team prüft sie und erstattet den fälligen Betrag.",
+    "error_invalid_input": "Bitte einen kurzen Grund angeben (mindestens 5 Zeichen).",
+    "error_not_allowed": "Diese Buchung kann hier nicht storniert werden.",
+    "error_already_requested": "Für diese Buchung liegt bereits eine Stornierung vor.",
+    "error_no_payment": "Für diese Buchung wurde keine erfasste Zahlung gefunden.",
+    "error_not_found": "Buchung nicht gefunden.",
+    "error_generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
   }
 }

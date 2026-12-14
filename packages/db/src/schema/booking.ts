@@ -178,6 +178,8 @@ export const refunds = pgTable(
     paymentId: uuid('payment_id')
       .notNull()
       .references(() => payments.id, { onDelete: 'cascade' }),
+    /** الحجز المعني — قد تكون الدفعة لسلة كاملة */
+    bookingId: uuid('booking_id').references(() => bookings.id, { onDelete: 'set null' }),
     amountMinor: integer('amount_minor').notNull(),
     reason: text('reason'),
     status: refundStatusEnum('status').notNull().default('requested'),

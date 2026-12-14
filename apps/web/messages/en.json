@@ -335,5 +335,25 @@
     "privacyS3Body": "We share only what a supplier needs to deliver your booking — typically your name, the number of travellers and contact details. We do not sell personal data.",
     "privacyS4Title": "Your rights",
     "privacyS4Body": "You can ask to see, correct or delete the personal data we hold about you, and you can ask us to stop sending you messages. Write to hello@talago.travel and we will respond within a working day."
+  },
+  "Cancel": {
+    "open": "Request cancellation",
+    "title": "Cancel this booking",
+    "freeWindow": "You are inside the free cancellation window, so the full amount is refundable.",
+    "outsideWindow": "You are outside the free cancellation window; the amount shown is what our policy allows.",
+    "refundable": "Refundable amount",
+    "nonRefundable": "This booking is no longer refundable under its policy.",
+    "reason": "Why are you cancelling?",
+    "reasonPlaceholder": "Tell us briefly so we can help and improve.",
+    "submit": "Send cancellation request",
+    "submitting": "Sending…",
+    "cancel": "Keep booking",
+    "success": "Request received. Our team will review it and process any refund.",
+    "error_invalid_input": "Please write a short reason (at least 5 characters).",
+    "error_not_allowed": "This booking cannot be cancelled from here.",
+    "error_already_requested": "A cancellation request already exists for this booking.",
+    "error_no_payment": "No captured payment was found for this booking.",
+    "error_not_found": "We could not find this booking.",
+    "error_generic": "Something went wrong. Please try again."
   }
 }

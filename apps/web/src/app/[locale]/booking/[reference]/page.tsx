@@ -1,10 +1,12 @@
 import { CalendarDays, CheckCircle2, Clock3, Mail, MapPin, Ticket, XCircle } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { CancelRequestForm } from '@/components/cancel-request-form';
 import { SiteFooter } from '@/components/site-footer';
 import { SimpleHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { getBookingByReference } from '@/lib/data/booking';
+import { bookingRefundState, refundableMinor } from '@/lib/data/refunds';
 import { formatMoney } from '@/lib/format';
 
 function formatDate(value: string, locale: string) {
@@ -25,6 +27,7 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
   ]);
   const booking = await getBookingByReference(reference.toUpperCase());
   if (!booking) notFound();
+  const refundState = await bookingRefundState(booking.id);
 
   const confirmed = booking.status === 'confirmed' || booking.status === 'fulfilled';
   const cancelled = booking.status.startsWith('cancelled');
@@ -169,6 +172,23 @@ export default async function BookingPage({ params }: { params: Promise<{ refere
                   : t('nonRefundable')}
               </p>
               <p className="mt-3 text-[var(--muted)]">{t('support')}</p>
+
+              {booking.status === 'confirmed' && refundState.canRequest ? (
+                <CancelRequestForm
+                  reference={booking.reference}
+                  locale={locale}
+                  refundableMinor={refundableMinor(booking)}
+                  currency={booking.currency}
+                  freeWindow={Boolean(
+                    booking.cancellationPolicy?.freeUntil &&
+                      new Date() <= new Date(booking.cancellationPolicy.freeUntil),
+                  )}
+                />
+              ) : refundState.status === 'requested' || refundState.status === 'processing' ? (
+                <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                  Cancellation requested — our team is reviewing it.
+                </p>
+              ) : null}
             </div>
           </div>
 

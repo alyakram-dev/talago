@@ -171,6 +171,32 @@ export function renderNotification(
         }),
       };
 
+    case 'booking_cancelled_supplier':
+      return {
+        subject: `Booking ${reference} cancelled — ${productTitle}`,
+        text: plain([
+          `Booking ${reference} was cancelled and refunded.`,
+          `Experience: ${productTitle}`,
+          date ? `Original date: ${date}` : '',
+          str(payload, 'reason') ? `Reason: ${str(payload, 'reason')}` : '',
+          'Please remove it from your schedule.',
+        ]),
+        html: layout({
+          locale: 'en',
+          preheader: `Booking ${reference} cancelled`,
+          heading: 'A booking was cancelled',
+          intro: `<strong>${productTitle}</strong> for ${reference} was cancelled and refunded to the traveller.`,
+          rows: [
+            ['Reference', reference],
+            ['Experience', productTitle],
+            ['Original date', date],
+            ['Reason', str(payload, 'reason')],
+          ],
+          footer:
+            'You are receiving this because you are a TALAGO supplier. No action is needed beyond updating your schedule.',
+        }),
+      };
+
     case 'booking_review_request':
       return {
         subject: `How was ${productTitle}?`,
