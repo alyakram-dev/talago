@@ -255,7 +255,7 @@ export function CartCheckout({ locale }: { locale: string }) {
 
         <div className="mt-1 flex items-center justify-between">
           <span className="font-bold">{t('total')}</span>
-          <span className="text-2xl font-bold">{formatMoney(payableMinor, currency, locale)}</span>
+          <span className="text-xl font-bold sm:text-2xl">{formatMoney(payableMinor, currency, locale)}</span>
         </div>
         <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{t('priceNote')}</p>
 

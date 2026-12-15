@@ -114,9 +114,9 @@ export function CartView({ locale }: { locale: string }) {
           </div>
         </dl>
         <div className="my-5 border-t border-[var(--line)]" />
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <span className="font-bold">{t('total')}</span>
-          <span className="text-2xl font-bold">{formatMoney(totalMinor, currency, locale)}</span>
+          <span className="text-xl font-bold sm:text-2xl">{formatMoney(totalMinor, currency, locale)}</span>
         </div>
         <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{t('priceNote')}</p>
         <button

@@ -9,6 +9,8 @@ import { Link } from '@/i18n/navigation';
 import { getDestination, listExperiences } from '@/lib/data/catalog';
 import { languageAlternates } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 const FALLBACK_IMAGES: Record<string, string> = {
   hurghada:
     'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=2000&q=85',
@@ -180,8 +182,8 @@ function Fact({
         {icon}
       </span>
       <div className="min-w-0">
-        <div className="truncate text-xl font-bold text-[var(--deep)]">{value}</div>
-        <div className="truncate text-xs text-[var(--muted)]">{label}</div>
+        <div className="text-xl font-bold text-[var(--deep)] sm:truncate">{value}</div>
+        <div className="text-xs leading-5 text-[var(--muted)] sm:truncate">{label}</div>
       </div>
     </div>
   );

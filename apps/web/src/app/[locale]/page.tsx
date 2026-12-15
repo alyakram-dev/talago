@@ -8,6 +8,8 @@ import { Link } from '@/i18n/navigation';
 import { listDestinations, listExperiences } from '@/lib/data/catalog';
 import { languageAlternates } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations('Home')]);
   return {

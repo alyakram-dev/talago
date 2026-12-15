@@ -11,6 +11,8 @@ import { getExperienceDetail } from '@/lib/data/catalog';
 import { listPublishedReviews } from '@/lib/data/reviews';
 import { languageAlternates, productJsonLd, siteUrl } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {

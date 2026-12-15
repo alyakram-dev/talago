@@ -7,6 +7,8 @@ import { Link } from '@/i18n/navigation';
 import { listDestinations } from '@/lib/data/catalog';
 import { languageAlternates } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 const FALLBACK_IMAGES: Record<string, string> = {
   hurghada:
     'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85',

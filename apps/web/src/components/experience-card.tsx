@@ -58,7 +58,7 @@ export async function ExperienceCard({
           {experience.summary}
         </p>
 
-        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-5">
           <div>
             <div className="text-[11px] uppercase tracking-wide text-[var(--muted)]">
               {t('from')}

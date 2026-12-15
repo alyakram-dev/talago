@@ -78,7 +78,7 @@ export function MobileMenu({
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-[rgba(7,52,77,0.55)] backdrop-blur-sm"
           />
-          <nav className="absolute inset-y-0 end-0 flex w-[min(86vw,24rem)] max-w-full flex-col overflow-y-auto bg-[var(--paper)] p-5 shadow-lg sm:p-6">
+          <nav className="absolute inset-y-0 end-0 flex w-[min(86vw,24rem)] max-w-full flex-col overflow-y-auto bg-[var(--paper)] p-5 pb-8 shadow-lg sm:p-6 sm:pb-8">
             <div className="flex items-center justify-between gap-4">
               <span className="display text-2xl font-bold text-[var(--deep)]">
                 TALAGO<span className="text-[var(--coral)]">.</span>

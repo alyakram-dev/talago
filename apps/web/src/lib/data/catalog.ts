@@ -172,6 +172,26 @@ export async function listExperiences(
     sort?: 'recommended' | 'price_asc' | 'price_desc' | 'rating';
   } = {},
 ): Promise<CatalogExperience[]> {
+  try {
+    return await listExperiencesInner(locale, options);
+  } catch (error) {
+    console.error('[catalog] listExperiences failed', error);
+    return [];
+  }
+}
+
+async function listExperiencesInner(
+  locale: string,
+  options: {
+    destinationSlug?: string;
+    featuredOnly?: boolean;
+    limit?: number;
+    type?: 'experience' | 'stay' | 'transfer';
+    search?: string;
+    maxPrice?: number;
+    sort?: 'recommended' | 'price_asc' | 'price_desc' | 'rating';
+  } = {},
+): Promise<CatalogExperience[]> {
   const { rows } = baseSelect(locale);
   const conditions = [
     eq(products.status, 'published'),
@@ -216,6 +236,18 @@ export async function listExperiences(
 }
 
 export async function getExperienceDetail(
+  locale: string,
+  slug: string,
+): Promise<ExperienceDetail | null> {
+  try {
+    return await getExperienceDetailInner(locale, slug);
+  } catch (error) {
+    console.error('[catalog] getExperienceDetail failed', error);
+    return null;
+  }
+}
+
+async function getExperienceDetailInner(
   locale: string,
   slug: string,
 ): Promise<ExperienceDetail | null> {
@@ -340,6 +372,15 @@ export type DestinationSummary = {
 };
 
 export async function listDestinations(locale: string): Promise<DestinationSummary[]> {
+  try {
+    return await listDestinationsInner(locale);
+  } catch (error) {
+    console.error('[catalog] listDestinations failed', error);
+    return [];
+  }
+}
+
+async function listDestinationsInner(locale: string): Promise<DestinationSummary[]> {
   const db = getDb();
   const rows = await db
     .select({
@@ -362,6 +403,15 @@ export async function listDestinations(locale: string): Promise<DestinationSumma
 }
 
 export async function getDestination(locale: string, slug: string) {
+  try {
+    return await getDestinationInner(locale, slug);
+  } catch (error) {
+    console.error('[catalog] getDestination failed', error);
+    return null;
+  }
+}
+
+async function getDestinationInner(locale: string, slug: string) {
   const all = await listDestinations(locale);
   return all.find((d) => d.slug === slug) ?? null;
 }

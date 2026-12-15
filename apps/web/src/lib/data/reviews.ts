@@ -28,24 +28,29 @@ export async function listPublishedReviews(
   productId: string,
   limit = 12,
 ): Promise<ProductReview[]> {
-  const db = getDb();
-  return db
-    .select({
-      id: reviews.id,
-      authorName: reviews.authorName,
-      authorCountry: reviews.authorCountry,
-      rating: reviews.rating,
-      title: reviews.title,
-      body: reviews.body,
-      locale: reviews.locale,
-      supplierReply: reviews.supplierReply,
-      supplierRepliedAt: reviews.supplierRepliedAt,
-      createdAt: reviews.createdAt,
-    })
-    .from(reviews)
-    .where(and(eq(reviews.productId, productId), eq(reviews.status, 'published')))
-    .orderBy(desc(reviews.createdAt))
-    .limit(limit);
+  try {
+    const db = getDb();
+    return await db
+      .select({
+        id: reviews.id,
+        authorName: reviews.authorName,
+        authorCountry: reviews.authorCountry,
+        rating: reviews.rating,
+        title: reviews.title,
+        body: reviews.body,
+        locale: reviews.locale,
+        supplierReply: reviews.supplierReply,
+        supplierRepliedAt: reviews.supplierRepliedAt,
+        createdAt: reviews.createdAt,
+      })
+      .from(reviews)
+      .where(and(eq(reviews.productId, productId), eq(reviews.status, 'published')))
+      .orderBy(desc(reviews.createdAt))
+      .limit(limit);
+  } catch (error) {
+    console.error('[reviews] listPublishedReviews failed', error);
+    return [];
+  }
 }
 
 /** الحجوزات المكتملة التي لم يُقيَّمها العميل بعد */

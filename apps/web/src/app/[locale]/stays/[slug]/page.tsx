@@ -12,6 +12,8 @@ import { listPublishedReviews } from '@/lib/data/reviews';
 import { formatMoney } from '@/lib/format';
 import { languageAlternates, productJsonLd, siteUrl } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {
