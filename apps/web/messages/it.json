@@ -26,5 +26,13 @@
   },
   "Navigation": {
     "language": "Lingua"
+  },
+  "Common": {
+    "errorTitle": "Qualcosa è andato storto",
+    "errorBody": "Impossibile caricare la pagina in questo momento. Riprova.",
+    "retry": "Riprova",
+    "notFoundTitle": "Pagina non trovata",
+    "notFoundBody": "La pagina che cerchi non esiste o è stata spostata.",
+    "goHome": "Torna alla home"
   }
 }

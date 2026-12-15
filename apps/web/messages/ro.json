@@ -26,5 +26,13 @@
   },
   "Navigation": {
     "language": "Limbă"
+  },
+  "Common": {
+    "errorTitle": "Ceva nu a mers bine",
+    "errorBody": "Pagina nu a putut fi încărcată acum. Încearcă din nou.",
+    "retry": "Încearcă din nou",
+    "notFoundTitle": "Pagina nu a fost găsită",
+    "notFoundBody": "Pagina pe care o cauți nu există sau a fost mutată.",
+    "goHome": "Acasă"
   }
 }

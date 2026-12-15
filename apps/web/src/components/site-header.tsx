@@ -23,7 +23,7 @@ async function navContext() {
 
 function Logo({ className }: { className: string }) {
   return (
-    <Link href="/" className={`display text-[1.7rem] font-bold tracking-[-.08em] ${className}`}>
+    <Link href="/" className={`display text-[1.55rem] font-bold tracking-[-.08em] sm:text-[1.7rem] ${className}`}>
       TALAGO<span className="text-[var(--coral)]">.</span>
     </Link>
   );

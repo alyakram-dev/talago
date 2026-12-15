@@ -26,5 +26,13 @@
   },
   "Navigation": {
     "language": "Langue"
+  },
+  "Common": {
+    "errorTitle": "Un problème est survenu",
+    "errorBody": "Cette page n’a pas pu se charger pour le moment. Veuillez réessayer.",
+    "retry": "Réessayer",
+    "notFoundTitle": "Page introuvable",
+    "notFoundBody": "La page que vous cherchez n’existe pas ou a été déplacée.",
+    "goHome": "Retour à l’accueil"
   }
 }

@@ -273,5 +273,13 @@
   },
   "Explore": {
     "subtitle": "Handverlesene Erlebnisse am Roten Meer – mit lokalen Gastgebern, die jeden besonderen Ort kennen."
+  },
+  "Common": {
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorBody": "Diese Seite konnte gerade nicht geladen werden. Bitte versuche es erneut.",
+    "retry": "Erneut versuchen",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundBody": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "goHome": "Zur Startseite"
   }
 }

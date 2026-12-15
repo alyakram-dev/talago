@@ -26,5 +26,13 @@
   },
   "Navigation": {
     "language": "Język"
+  },
+  "Common": {
+    "errorTitle": "Coś poszło nie tak",
+    "errorBody": "Nie udało się teraz załadować tej strony. Spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "notFoundTitle": "Nie znaleziono strony",
+    "notFoundBody": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+    "goHome": "Strona główna"
   }
 }

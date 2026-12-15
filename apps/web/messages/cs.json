@@ -26,5 +26,13 @@
   },
   "Navigation": {
     "language": "Jazyk"
+  },
+  "Common": {
+    "errorTitle": "Něco se pokazilo",
+    "errorBody": "Tuto stránku se teď nepodařilo načíst. Zkuste to znovu.",
+    "retry": "Zkusit znovu",
+    "notFoundTitle": "Stránka nenalezena",
+    "notFoundBody": "Stránka, kterou hledáte, neexistuje nebo byla přesunuta.",
+    "goHome": "Domů"
   }
 }
