@@ -1,15 +1,15 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { migrate as migratePglite } from 'drizzle-orm/pglite/migrator';
 import { migrate as migrateNode } from 'drizzle-orm/postgres-js/migrator';
-import { getDb, isLocalDatabase, type NodeDb, type PgliteDb } from './client.js';
+import { getDb, isLocalDatabase, type NodeDb } from './client.js';
 
 const migrationsFolder = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'drizzle');
 
 export async function runMigrations(): Promise<void> {
   const db = getDb();
   if (isLocalDatabase()) {
-    await migratePglite(db as PgliteDb, { migrationsFolder });
+    const { migrate } = await import('drizzle-orm/pglite/migrator');
+    await migrate(db as unknown as Parameters<typeof migrate>[0], { migrationsFolder });
   } else {
     await migrateNode(db as NodeDb, { migrationsFolder });
   }
